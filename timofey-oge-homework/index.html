@@ -134,7 +134,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
   </section>
 </div>
 
-<script src="../timofey-oge/oge-data.js?v=20261024"></script>
+<script src="../timofey-oge/oge-data.js?v=20261129"></script>
 <script src="../timofey-oge/oge-book.js?v=20261024"></script>
 <script>
 (function(){
@@ -167,7 +167,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
     var blob=new Blob([lines.join("\\n")],{type:"text/plain;charset=utf-8"});
     var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="timofey-issued-homework.txt";a.click();setTimeout(function(){URL.revokeObjectURL(url);},1000);
   });
-  var T="../timofey-oge/?from=hw&v=20261112b#";
+  var T="../timofey-oge/?from=hw&v=20261129#";
   var P="../timofey-homework/oge-practice.html?v=20261112b#";
 
   /* ---- what Timofey has done: read from this device ---- */
@@ -226,6 +226,12 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
   function build(){
   $("list").innerHTML="";assignments.length=0;
   var DAYS=[
+    {date:"29 November",rows:[
+      ["Reading · T/F/NS",[8,9,10].map(function(n){return {label:"Text "+(n-7),href:T+"tf/"+n,st:trainer("tf",n)};})],
+      ["Reading · Matching",[8,9,10].map(function(n){return {label:"Set "+(n-7),href:T+"mt/"+n,st:trainer("mt",n)};})],
+      ["Speaking",[["Reading aloud","s1"],["Interview","s2"],["Monologue","s3"]].map(function(c){return {label:c[0],href:T+c[1]+"/8",st:trainer(c[1],8)};})],
+      ["Writing",[8,9,10].map(function(n){return {label:"Email "+(n-7),href:T+"wr/"+n,st:trainer("wr",n)};})]
+    ]},
     {date:"20 November",rows:[
       ["Grammar",[{label:"Task 07",href:T+"gr/7",st:trainer("gr",7)}]],
       ["Word formation",[{label:"Task 07",href:T+"wf/7",st:trainer("wf",7)}]],
