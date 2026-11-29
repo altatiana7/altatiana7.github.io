@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Language Paradox — Lesson for Nikita (B2–C1)</title>
+<title>The Language Paradox — Interactive Lesson</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -18,6 +18,12 @@ h1{font-size:18px;letter-spacing:.2px}
 .badge{background:rgba(255,255,255,.12);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:0;color:#fff}
 .badge.progress{background:#0d9488}
 .badge.reset{background:transparent;border:1px solid rgba(255,255,255,.3);cursor:pointer;color:#cbd5e1}
+.badge.eye{background:transparent;border:1px solid rgba(255,255,255,.18);cursor:pointer;color:rgba(255,255,255,.45);padding:3px 8px}
+.badge.eye:hover{color:#fff}
+body.teacher .badge.eye{background:#7c3aed;border-color:#7c3aed;color:#fff}
+body:not(.teacher) .tabbtn.done:not(.active) .n{background:#e2e8f0;color:#334155}
+body:not(.teacher) .chap.new,body:not(.teacher) .chap.seen{background:#f8fafc;border-color:#e2e8f0;color:#334155;text-decoration:none}
+body:not(.teacher) .fbcol+.card{grid-column:1/-1}
 /* TABS */
 nav{flex:0 0 auto;background:#fff;box-shadow:0 2px 10px rgba(15,23,42,.08)}
 .tabrow{max-width:1280px;margin:0 auto;display:flex;overflow-x:auto;padding:5px 12px;gap:5px}
@@ -222,6 +228,8 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
   .debgrid{grid-template-columns:1fr}
   .olist.cols{grid-template-columns:1fr}
 }
+/* TEACHER MODE — keep last */
+body:not(.teacher) .t-only{display:none!important}
 </style>
 </head>
 <body>
@@ -233,10 +241,11 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
       <div class="gq">“If we all spoke the same language, would we really understand each other better?”</div>
     </div>
     <div class="badges">
-      <span class="badge">🎯 B2–C1 · Nikita</span>
-      <span class="badge">⏱ 60 min</span>
-      <span class="badge progress" id="progressBadge">0 / 7 complete</span>
-      <button class="badge reset" id="resetBtn" title="Clear saved progress">↺ reset</button>
+      <span class="badge t-only">🎯 B2–C1</span>
+      <span class="badge t-only">⏱ 60 min</span>
+      <span class="badge progress t-only" id="progressBadge">0 / 7 complete</span>
+      <button class="badge reset t-only" id="resetBtn" title="Clear saved progress">↺ reset</button>
+      <button class="badge eye" id="teacherBtn" title="Teacher mode" aria-pressed="false">👁</button>
     </div>
   </div>
 </header>
@@ -246,9 +255,9 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 <main>
 <!-- ================= 01 LEAD-IN ================= -->
 <section class="pane" id="pane-1">
-  <div class="phead"><span class="stagechip">01 · LEAD-IN · <em>5 MIN</em></span><h2>Warm-up: Talking About Language</h2><span class="mission">Big questions first — about languages in general, not about you. Then a listening game.</span>
-    <button class="notesbtn" data-notes="n1">🧑‍🏫 Notes</button><button class="donebtn" data-stage="1">✓ Stage complete</button></div>
-  <div class="tpop" id="n1"><b>Заметки учителя.</b><ul><li>Вопросы — общие, не личные: Никита рассуждает о языках «вообще», личное оставляем на финал.</li><li>2–3 вопроса на выбор достаточно (≈2 мин). Кнопка «💡 Ideas» — подсказки, если ему нужен разгон.</li><li>Игра Mystery Voices — требуйте обоснование: <i>What gave it away — rhythm, intonation or sounds?</i></li></ul></div>
+  <div class="phead"><span class="stagechip">01 · LEAD-IN<em class="t-only"> · 5 MIN</em></span><h2>Warm-up: Talking About Language</h2><span class="mission">Big questions about languages — then a listening game.</span>
+    <button class="notesbtn t-only" data-notes="n1">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="1">✓ Stage complete</button></div>
+  <div class="tpop" id="n1"><b>Заметки учителя.</b><ul><li>Вопросы — общие, не личные: ученик рассуждает о языках «вообще», личное оставляем на финал.</li><li>2–3 вопроса на выбор достаточно (≈2 мин). Кнопка «💡 Ideas» — подсказки, если ему нужен разгон.</li><li>Игра Mystery Voices — требуйте обоснование: <i>What gave it away — rhythm, intonation or sounds?</i></li></ul></div>
   <div class="pbody">
     <div class="stepper">
       <div class="stepview">
@@ -300,9 +309,9 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 
 <!-- ================= 02 VOCABULARY ================= -->
 <section class="pane" id="pane-2">
-  <div class="phead"><span class="stagechip">02 · VOCABULARY LAB · <em>10 MIN</em></span><h2>12 Collocations — Your Toolkit</h2><span class="mission">Cards on the left, six click-only drills on the right. No typing.</span>
-    <button class="notesbtn" data-notes="n2">🧑‍🏫 Notes</button><button class="donebtn" data-stage="2">✓ Stage complete</button></div>
-  <div class="tpop" id="n2"><b>Заметки учителя.</b><ul><li>Карточки слева остаются на экране — Никита может подсматривать во время упражнений.</li><li>Перед каждым кликом — проговорить фразу целиком вслух.</li><li>Упражнения 4–6 ловят типичные ошибки русскоязычных: <i>hard accent, make communication, distinguished accent</i>.</li></ul></div>
+  <div class="phead"><span class="stagechip">02 · VOCABULARY LAB<em class="t-only"> · 10 MIN</em></span><h2>12 Collocations — Your Toolkit</h2><span class="mission">Cards on the left, six click-only drills on the right. No typing.</span>
+    <button class="notesbtn t-only" data-notes="n2">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="2">✓ Stage complete</button></div>
+  <div class="tpop" id="n2"><b>Заметки учителя.</b><ul><li>Карточки слева остаются на экране — ученик может подсматривать во время упражнений.</li><li>Перед каждым кликом — проговорить фразу целиком вслух.</li><li>Упражнения 4–6 ловят типичные ошибки русскоязычных: <i>hard accent, make communication, distinguished accent</i>.</li></ul></div>
   <div class="pbody l">
     <div class="card">
       <h3>🃏 Flashcards</h3>
@@ -366,8 +375,8 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 
 <!-- ================= 03 ACCENT DETECTIVE ================= -->
 <section class="pane" id="pane-3">
-  <div class="phead"><span class="stagechip">03 · ACCENT DETECTIVE · <em>6 MIN</em></span><h2>Accent Detective</h2><span class="mission">Play 4–5 rounds. Detective's rule: no “I just know” — name the clue.</span>
-    <button class="notesbtn" data-notes="n3">🧑‍🏫 Notes</button><button class="donebtn" data-stage="3">✓ Stage complete</button></div>
+  <div class="phead"><span class="stagechip">03 · ACCENT DETECTIVE<em class="t-only"> · 6 MIN</em></span><h2>Accent Detective</h2><span class="mission">Play 4–5 rounds. Detective's rule: no “I just know” — name the clue.</span>
+    <button class="notesbtn t-only" data-notes="n3">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="3">✓ Stage complete</button></div>
   <div class="tpop" id="n3"><b>Заметки учителя.</b><ul><li>Достаточно 4–5 раундов Wordwall. Genially не нужен (та же функция). Запасной вариант, если Wordwall не грузится: <a href="https://view.genially.com/65f75c59dc2f2c00143714d4" target="_blank" rel="noopener">Genially ↗</a>.</li><li>Цель дебрифа — accentism: <i>everyone has an accent</i>.</li></ul></div>
   <div class="pbody r">
     <div class="card blue vcard">
@@ -400,12 +409,12 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 
 <!-- ================= 04 NAS DAILY ================= -->
 <section class="pane" id="pane-4">
-  <div class="phead"><span class="stagechip">04 · THE SIMPLEST LANGUAGE · <em>9 MIN</em></span><h2>Nas Daily: One Language for Everyone?</h2><span class="mission">The thesis: more languages = less communication. Watch, check, then take it apart.</span>
-    <button class="notesbtn" data-notes="n4">🧑‍🏫 Notes</button><button class="donebtn" data-stage="4">✓ Stage complete</button></div>
+  <div class="phead"><span class="stagechip">04 · THE SIMPLEST LANGUAGE<em class="t-only"> · 9 MIN</em></span><h2>Nas Daily: One Language for Everyone?</h2><span class="mission">The thesis: more languages = less communication. Watch, check, then take it apart.</span>
+    <button class="notesbtn t-only" data-notes="n4">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="4">✓ Stage complete</button></div>
   <div class="tpop" id="n4"><b>Заметки учителя.</b><ul><li>Ролик 5:25, смотрим до 4:30 — дальше реклама.</li><li>Это <b>тезис</b> урока. TED (вкладка 05) — <b>антитезис</b>, дебаты (06) — синтез.</li><li>Шаг 4 — критическое мышление: отличить доказательство от сторителлинга.</li></ul></div>
   <div class="pbody r">
     <div class="card vcard">
-      <div class="vtitle">▶ Nas Daily — The Simplest Language <span>· 5:25 (stop at 4:30, then it's an ad)</span></div>
+      <div class="vtitle">▶ Nas Daily — The Simplest Language <span>· 5:25</span><span class="t-only"> (stop at 4:30 — then it's an ad)</span></div>
       <div class="embed-frame video-frame"><iframe id="nasPlayer" src="https://www.youtube-nocookie.com/embed/l5RUufmRsYc?rel=0&modestbranding=1&end=270" title="The Simplest Language — Nas Daily" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       <div class="row"><a class="openbtn" href="https://www.youtube.com/watch?v=l5RUufmRsYc" target="_blank" rel="noopener">Open on YouTube ↗</a><button class="openbtn ghost" data-frag="nasPlayer|l5RUufmRsYc|0|270">↺ Restart video</button></div>
     </div>
@@ -440,55 +449,55 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 
 <!-- ================= 05 TED TALK ================= -->
 <section class="pane" id="pane-5">
-  <div class="phead"><span class="stagechip">05 · TED TALK · <em>15 MIN</em></span><h2>Lera Boroditsky: How Language Shapes the Way We Think</h2><span class="mission">Space, colour and gender you know from Sprouts — today: the new facts.</span>
-    <button class="notesbtn" data-notes="n5">🧑‍🏫 Notes</button><button class="donebtn" data-stage="5">✓ Stage complete</button></div>
+  <div class="phead"><span class="stagechip">05 · TED TALK<em class="t-only"> · 15 MIN</em></span><h2>Lera Boroditsky: How Language Shapes the Way We Think</h2><span class="mission">Space, colour and gender you know from Sprouts — today: the new facts.</span>
+    <button class="notesbtn t-only" data-notes="n5">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="5">✓ Stage complete</button></div>
   <div class="tpop" id="n5"><b>Заметки учителя.</b><ul><li>Sprouts смотрели вчера → темы <i>space / colour / gender</i> только вспоминаем (шаг 1, 30 сек) и не пересматриваем.</li><li>Новые факты: числа, «кто разбил вазу» (вина и свидетели), 5 типов влияния, исчезновение языков, перекос науки.</li><li>Главы по официальной разметке YouTube: 1:43 · 2:31 · 4:40 · 5:51 · 6:47 · 8:02 · 9:03. Концовка (≈11:00–14:05) — примерно.</li><li>Если YouTube не работает — <a href="https://ed.ted.com/lessons/WzWvOfAY" target="_blank" rel="noopener">TED-Ed урок ↗</a>.</li></ul></div>
   <div class="pbody r">
     <div class="card vcard">
-      <div class="vtitle">▶ TED · Lera Boroditsky <span>· 14 min · tasks use fragments</span></div>
+      <div class="vtitle">▶ TED · Lera Boroditsky <span>· 14 min</span><span class="t-only"> · tasks use fragments</span></div>
       <div class="embed-frame video-frame"><iframe id="tedPlayer" src="https://www.youtube-nocookie.com/embed/RKK7wGAYP6k?rel=0&modestbranding=1" title="How language shapes the way we think — Lera Boroditsky" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       <div>
-        <div class="legend">Chapters — <b style="color:#6b21a8">★ new today</b> · <span style="text-decoration:line-through">seen in Sprouts</span></div>
+        <div class="legend t-only">Chapters — <b style="color:#6b21a8">★ new today</b> · <span style="text-decoration:line-through">seen in Sprouts</span></div>
         <div class="row" style="gap:4px;margin-top:4px" id="tedChapters"></div>
       </div>
       <div class="row"><a class="openbtn" href="https://www.youtube.com/watch?v=RKK7wGAYP6k" target="_blank" rel="noopener">YouTube ↗</a><a class="openbtn ghost" href="https://ed.ted.com/lessons/WzWvOfAY" target="_blank" rel="noopener">TED-Ed lesson ↗</a></div>
     </div>
     <div class="stepper">
       <div class="stepview">
-        <div class="step" data-title="Sprouts flashback (30 sec)">
+        <div class="step" data-title="Flashback">
           <h3>⚡ Flashback — you saw this in Sprouts yesterday</h3>
           <p class="sub">Three quick clicks, then we move on to the new facts.</p>
           <div id="tedRecall"></div>
         </div>
         <div class="step" data-title="Audio task 1 — The penguin trick">
-          <h3>🎧 Audio task 1 · The penguin trick <span class="chip hot">5:51–6:47</span></h3>
-          <div class="row" style="margin:4px 0 8px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|351|407">▶ Play fragment (56 s)</button><button class="btn sm" data-say="Some languages don't have exact number words. People who speak these languages don't count.">🔊 Key sentence</button></div>
+          <h3>🎧 Audio task 1 · The penguin trick <span class="chip hot t-only">5:51–6:47</span></h3>
+          <div class="row" style="margin:4px 0 8px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|351|407">▶ Play fragment<span class="t-only"> (56 s)</span></button><button class="btn sm" data-say="Some languages don't have exact number words. People who speak these languages don't count.">🔊 Key sentence</button></div>
           <div id="tedA1"></div>
         </div>
         <div class="step" data-title="Audio task 2 — Who broke the vase?">
-          <h3>🎧 Audio task 2 · Who broke the vase? <span class="chip hot">9:03–11:00</span></h3>
-          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|543|660">▶ Play fragment (2 min)</button><button class="btn sm" data-say="Two people watch the same event, witness the same crime, but end up remembering different things about that event.">🔊 Key sentence</button></div>
+          <h3>🎧 Audio task 2 · Who broke the vase? <span class="chip hot t-only">9:03–11:00</span></h3>
+          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|543|660">▶ Play fragment<span class="t-only"> (2 min)</span></button><button class="btn sm" data-say="Two people watch the same event, witness the same crime, but end up remembering different things about that event.">🔊 Key sentence</button></div>
           <p class="sub" style="margin-bottom:2px"><b>Part A.</b> Which language prefers each sentence for an <i>accident</i>?</p>
           <div id="tedA2sort"></div>
           <p class="sub" style="margin:8px 0 2px"><b>Part B.</b> What did the experiments show?</p>
           <div id="tedA2"></div>
         </div>
         <div class="step" data-title="Audio task 3 — The bad news & the final question">
-          <h3>🎧 Audio task 3 · The bad news <span class="chip hot">≈12:30–14:05</span></h3>
-          <div class="row" style="margin:4px 0 8px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|745|850">▶ Play fragment (≈1.5 min)</button><button class="btn sm" data-say="Human minds have invented not one cognitive universe, but seven thousand.">🔊 Key sentence</button></div>
+          <h3>🎧 Audio task 3 · The bad news <span class="chip hot t-only">≈12:30–14:05</span></h3>
+          <div class="row" style="margin:4px 0 8px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|745|850">▶ Play fragment<span class="t-only"> (≈1.5 min)</span></button><button class="btn sm" data-say="Human minds have invented not one cognitive universe, but seven thousand.">🔊 Key sentence</button></div>
           <div id="tedA3"></div>
           <p class="sub" style="margin:10px 0 4px"><b>Bonus.</b> Put her three final questions in order:</p>
           <div id="tedA3order"></div>
         </div>
         <div class="step" data-title="Comprehension — five kinds of effect">
-          <h3>🧠 Comprehension 1 · Five kinds of effect <span class="chip hot">≈11:00–12:35</span></h3>
-          <div class="row" style="margin:4px 0 8px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|655|760">▶ Play summary (≈1.5 min)</button></div>
+          <h3>🧠 Comprehension 1 · Five kinds of effect <span class="chip hot t-only">≈11:00–12:35</span></h3>
+          <div class="row" style="margin:4px 0 8px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|655|760">▶ Play summary<span class="t-only"> (≈1.5 min)</span></button></div>
           <p class="sub">Boroditsky sums up her examples. Match each type of effect to its example.</p>
           <div id="tedMatch"></div>
         </div>
         <div class="step" data-title="Comprehension — True / False / Not said">
           <h3>🧠 Comprehension 2 · True, False or Not said?</h3>
-          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|103|151">▶ 1:43 Opening</button><button class="btn sm" data-frag="tedPlayer|RKK7wGAYP6k|225|280">▶ ≈3:45 Point southeast</button><button class="btn sm" data-frag="tedPlayer|RKK7wGAYP6k|280|351">▶ 4:40 Time</button></div>
+          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|103|151">▶ <span class="t-only">1:43 </span>Opening</button><button class="btn sm" data-frag="tedPlayer|RKK7wGAYP6k|225|280">▶ <span class="t-only">≈3:45 </span>Point southeast</button><button class="btn sm" data-frag="tedPlayer|RKK7wGAYP6k|280|351">▶ <span class="t-only">4:40 </span>Time</button></div>
           <div id="tedTF"></div>
         </div>
         <div class="step" data-title="Nas vs Boroditsky">
@@ -504,9 +513,9 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 
 <!-- ================= 06 GRAMMAR & DEBATE ================= -->
 <section class="pane" id="pane-6">
-  <div class="phead"><span class="stagechip">06 · GRAMMAR &amp; DEBATE · <em>10 MIN</em></span><h2>Mixed Conditionals — the Language of Hypotheses</h2><span class="mission">Practise the form on today's facts, then argue.</span>
-    <button class="notesbtn" data-notes="n6">🧑‍🏫 Notes</button><button class="donebtn" data-stage="6">✓ Stage complete</button></div>
-  <div class="tpop" id="n6"><b>Заметки учителя.</b><ul><li>Если Никита уходит в простое настоящее время, возвращайте: <i>“Say that again as a mixed conditional.”</i></li><li>Арена: структура тезис → аргумент → уступка → опровержение. 2–3 вопроса достаточно.</li></ul></div>
+  <div class="phead"><span class="stagechip">06 · GRAMMAR &amp; DEBATE<em class="t-only"> · 10 MIN</em></span><h2>Mixed Conditionals — the Language of Hypotheses</h2><span class="mission">Practise the form on today's facts, then argue.</span>
+    <button class="notesbtn t-only" data-notes="n6">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="6">✓ Stage complete</button></div>
+  <div class="tpop" id="n6"><b>Заметки учителя.</b><ul><li>Если ученик уходит в простое настоящее время, возвращайте: <i>“Say that again as a mixed conditional.”</i></li><li>Арена: структура тезис → аргумент → уступка → опровержение. 2–3 вопроса достаточно.</li></ul></div>
   <div class="pbody">
     <div class="stepper">
       <div class="stepview">
@@ -553,8 +562,8 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 
 <!-- ================= 07 EXIT TICKET ================= -->
 <section class="pane" id="pane-7">
-  <div class="phead"><span class="stagechip">07 · EXIT TICKET · <em>5 MIN</em></span><h2>The 2-Minute Verdict</h2><span class="mission">Draw a topic, speak for two minutes, use at least five collocations.</span>
-    <button class="notesbtn" data-notes="n7">🧑‍🏫 Notes</button><button class="donebtn" data-stage="7">✓ Stage complete</button></div>
+  <div class="phead"><span class="stagechip">07 · EXIT TICKET<em class="t-only"> · 5 MIN</em></span><h2>The 2-Minute Verdict</h2><span class="mission">Draw a topic, speak for two minutes, use at least five collocations.</span>
+    <button class="notesbtn t-only" data-notes="n7">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="7">✓ Stage complete</button></div>
   <div class="tpop" id="n7"><b>Что слушать:</b><ul><li>Коллокации целиком (не <i>make a barrier</i> вместо <i>overcome a barrier</i>)</li><li>Хотя бы один mixed conditional</li><li>Уступка: Admittedly / That said / Even so</li><li>Факт из TED или Nas Daily как аргумент</li></ul></div>
   <div class="pbody">
     <div class="stepper">
@@ -584,9 +593,9 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
             </div>
           </div>
         </div>
-        <div class="step" data-title="Feedback & homework">
+        <div class="step" data-title="Homework">
           <div class="split">
-            <div>
+            <div class="t-only fbcol">
               <h3>📝 Feedback — tap, don't type</h3>
               <div id="fbChips"></div>
             </div>
@@ -605,34 +614,34 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 
 <!-- ================= ★ BONUS — MYTHS ================= -->
 <section class="pane" id="pane-8">
-  <div class="phead"><span class="stagechip">★ BONUS · <em>IF TIME</em></span><h2>Myth or Fact? — Fragment Hunt</h2><span class="mission">List25 in short fragments only. Predict, watch, check.</span>
-    <button class="notesbtn" data-notes="n8">🧑‍🏫 Notes</button></div>
+  <div class="phead"><span class="stagechip">★ BONUS<em class="t-only"> · IF TIME</em></span><h2>Myth or Fact? — Fragment Hunt</h2><span class="mission">Short fragments. Predict, watch, check.</span>
+    <button class="notesbtn t-only" data-notes="n8">🧑‍🏫 Notes</button></div>
   <div class="tpop" id="n8"><b>Заметки учителя.</b><ul><li>Бонус — если осталось время или для следующего урока.</li><li>Тайминги примерные; каждый факт объявлен номером («25…», «18…»), его легко найти.</li><li>Шаг 4 «Critical listening»: №24 — не новый факт, а вывод из №25 (сигнал — <i>This means that…</i>). Обсуждаем, почему каналам выгодно круглое число в заголовке.</li></ul></div>
   <div class="pbody r">
     <div class="card vcard">
-      <div class="vtitle">▶ List25 — 25 Unbelievable Things About Language <span>· fragments only</span></div>
+      <div class="vtitle">▶ List25 — 25 Unbelievable Things About Language <span class="t-only">· fragments only</span></div>
       <div class="embed-frame video-frame"><iframe id="mythPlayer" src="https://www.youtube-nocookie.com/embed/ceEzrjC6i0Y?rel=0&modestbranding=1" title="25 Unbelievable Things About Language" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       <div class="row"><a class="openbtn" href="https://www.youtube.com/watch?v=ceEzrjC6i0Y" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
     </div>
     <div class="stepper">
       <div class="stepview">
         <div class="step" data-title="Raid 1 — The child genius">
-          <h3>🕵️ Raid 1 · The child genius <span class="chip hot">≈0:08–1:14</span></h3>
+          <h3>🕵️ Raid 1 · The child genius <span class="chip hot t-only">≈0:08–1:14</span></h3>
           <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|8|74">▶ Play fragment</button></div>
           <div id="m1"></div>
         </div>
         <div class="step" data-title="Raid 2 — The silent majority">
-          <h3>🕵️ Raid 2 · The silent majority <span class="chip hot">≈1:06–1:52</span></h3>
+          <h3>🕵️ Raid 2 · The silent majority <span class="chip hot t-only">≈1:06–1:52</span></h3>
           <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|66|112">▶ Play fragment</button></div>
           <div id="m2"></div>
         </div>
         <div class="step" data-title="Raid 3 — Power & a silent farewell">
           <h3>🕵️ Raid 3 · Power & a silent farewell</h3>
-          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|130|152">▶ Fact 10 (≈2:10)</button><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|218|242">▶ Fact 1 (≈3:38)</button></div>
+          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|130|152">▶ Fact 10<span class="t-only"> (≈2:10)</span></button><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|218|242">▶ Fact 1<span class="t-only"> (≈3:38)</span></button></div>
           <div id="m3"></div>
         </div>
         <div class="step" data-title="Critical listening — is it really 25 facts?">
-          <h3>🧐 Critical listening · Is it really 25 facts? <span class="chip hot">≈0:08–0:30</span></h3>
+          <h3>🧐 Critical listening · Is it really 25 facts? <span class="chip hot t-only">≈0:08–0:30</span></h3>
           <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|8|30">▶ Facts 25 & 24</button><button class="btn sm" data-say="Twenty-four. This means that the primary constraint for a child concerning the number of languages it can learn isn't its brain power, but rather the amount of exposure it has to any given language.">🔊 Fact 24 text</button></div>
           <p class="sub">Listen to facts 25 and 24 again. Is No. 24 a separate fact — or just a conclusion from No. 25?</p>
           <div id="m24"></div>
@@ -648,8 +657,8 @@ table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 <script>
 /* ================= HELPERS ================= */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-let store={}; try{store=JSON.parse(localStorage.getItem('lpNikita2')||'{}')}catch(e){store={}}
-function save(){try{localStorage.setItem('lpNikita2',JSON.stringify(store))}catch(e){}}
+let store={}; try{store=JSON.parse(localStorage.getItem('lpLesson')||'{}')}catch(e){store={}}
+function save(){try{localStorage.setItem('lpLesson',JSON.stringify(store))}catch(e){}}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 /* speech */
@@ -665,7 +674,7 @@ function speak(text,code){if(!('speechSynthesis' in window))return false;speechS
 const STAGES=[["1","Lead-in","5"],["2","Vocabulary","10"],["3","Accent Detective","6"],["4","Simplest Language","9"],["5","TED Talk","15"],["6","Grammar & Debate","10"],["7","Exit Ticket","5"],["8","Myths","bonus"]];
 STAGES.forEach(s=>{
   const b=document.createElement('button');b.className='tabbtn'+(s[0]==='8'?' bonus':'');b.id='tab'+s[0];
-  b.innerHTML='<span class="n">'+(s[0]==='8'?'★':'0'+s[0])+'</span>'+s[1]+'<span class="m">· '+(s[2]==='bonus'?'bonus':s[2]+' min')+'</span>';
+  b.innerHTML='<span class="n">'+(s[0]==='8'?'★':'0'+s[0])+'</span>'+s[1]+'<span class="m t-only">· '+(s[2]==='bonus'?'bonus':s[2]+' min')+'</span>';
   b.onclick=()=>openTab(s[0]);$('#tabrow').appendChild(b);
 });
 function openTab(n){
@@ -686,7 +695,7 @@ $$('.donebtn').forEach(btn=>{
     btn.classList.toggle('isdone',i<0);save();refreshProgress()};
   if((store.done||[]).includes(btn.dataset.stage))btn.classList.add('isdone');
 });
-$('#resetBtn').onclick=()=>{if(confirm('Reset all saved progress?')){localStorage.removeItem('lpNikita2');location.reload()}};
+$('#resetBtn').onclick=()=>{if(confirm('Reset all saved progress?')){localStorage.removeItem('lpLesson');location.reload()}};
 $$('.notesbtn').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=document.getElementById(b.dataset.notes);const was=p.classList.contains('show');$$('.tpop').forEach(x=>x.classList.remove('show'));if(!was)p.classList.add('show')});
 document.addEventListener('click',e=>{if(!e.target.closest('.tpop')&&!e.target.closest('.notesbtn'))$$('.tpop').forEach(x=>x.classList.remove('show'))});
 
@@ -1038,7 +1047,7 @@ Sort('nasSort',[
 
 /* ================= 05 TED ================= */
 const CHAPS=[['0:00','Intro',0,103,0],['1:43','Second soul?',103,151,1],['2:31','Space',151,280,2],['4:40','Time',280,351,2],['5:51','Numbers',351,407,1],['6:47','Colour',407,482,2],['8:02','Gender',482,543,2],['9:03','Blame & memory',543,660,1],['≈11:00','Five effects',655,760,1],['≈12:30','Bad news & finale',745,850,1]];
-$('#tedChapters').innerHTML=CHAPS.map(c=>'<button class="chap'+(c[4]===1?' new':c[4]===2?' seen':'')+'" data-frag="tedPlayer|RKK7wGAYP6k|'+c[2]+'|'+c[3]+'">'+(c[4]===1?'★ ':'')+c[0]+' '+c[1]+'</button>').join('');
+$('#tedChapters').innerHTML=CHAPS.map(c=>'<button class="chap'+(c[4]===1?' new':c[4]===2?' seen':'')+'" data-frag="tedPlayer|RKK7wGAYP6k|'+c[2]+'|'+c[3]+'">'+(c[4]===1?'<span class="t-only">★ </span>':'')+c[0]+' '+c[1]+'</button>').join('');
 Quiz('tedRecall',[
  {q:'Kuuk Thaayorre speakers say “hello” by asking…',opts:['“Which way are you going?”','“How old are you?”','“Where are you from?”'],a:0,why:'Everything is north / south / east / west — even greetings.'},
  {q:'Russian has <i>goluboy</i> and <i>siniy</i>. In the lab, Russian speakers were…',opts:['faster at telling light and dark blue apart','unable to see the difference','slower than English speakers'],a:0,why:'Two words → a faster eye for the boundary.'},
@@ -1158,6 +1167,14 @@ Quiz('m24',[
  {q:'Why would a list channel do this?',opts:['A round, catchy number like 25 gets more clicks','Their editors couldn\'t count','YouTube requires exactly 25 items'],a:0,why:'A big round number in the title is a <b>clickbait</b> technique. Critical listening means checking whether the content matches the title.'}
 ],{label:'QUESTION'});
 
+/* teacher mode — always starts hidden (safe for screen sharing) */
+function setTeacher(on){
+  document.body.classList.toggle('teacher',on);
+  const b=$('#teacherBtn');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'👁 Teacher':'👁';
+  if(!on)$$('.tpop').forEach(x=>x.classList.remove('show'));
+}
+$('#teacherBtn').onclick=()=>setTeacher(!document.body.classList.contains('teacher'));
+setTeacher(false);
 /* restore last tab */
 refreshProgress();openTab(store.tab&&$('#pane-'+store.tab)?store.tab:'1');
 </script>
