@@ -1,4 +1,4 @@
-function hasTeacherCode(){try{return Boolean(localStorage.getItem("arina-teacher-code"));}catch(e){return false;}}
+function hasTeacherCode(){if(typeof TIMOFEY_CONFIG!=="undefined"&&TIMOFEY_CONFIG.hasTeacherCode)return TIMOFEY_CONFIG.hasTeacherCode();try{return Boolean(localStorage.getItem("arina-teacher-code"));}catch(e){return false;}}
 const TEACHER=/[?&]teacher=1\b/.test(location.search)&&hasTeacherCode(); // режим учителя: ничего не отправляется
 const KEY=TEACHER?SETKEY+".teacher":SETKEY;
 let state={answers:{},lastSubmission:null,feedback:null,audioName:null};

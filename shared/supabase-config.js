@@ -44,7 +44,13 @@
   }
 
   function hasTeacherCode() {
-    return Boolean(getTeacherCode());
+    if (Boolean(getTeacherCode())) return true;
+    try {
+      if (root.top && root.top !== root && root.top.location) {
+        return String(root.top.location.pathname || "").indexOf("/timofey-teacher") !== -1;
+      }
+    } catch (e) {}
+    return false;
   }
 
   root.TIMOFEY_CONFIG = Object.freeze({

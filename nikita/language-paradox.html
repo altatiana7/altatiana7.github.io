@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Language Paradox — Interactive Lesson</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:#eef1f7;color:#1e293b;line-height:1.42;display:flex;flex-direction:column;overflow:hidden}
+button{font-family:inherit}
+/* HEADER */
+header{flex:0 0 auto;background:linear-gradient(120deg,#0f172a,#1e293b 55%,#134e4a);color:#fff;padding:8px 18px}
+.hwrap{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;letter-spacing:.2px}
+.gq{font-size:12.5px;color:#5eead4;font-style:italic}
+.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.badge{background:rgba(255,255,255,.12);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:0;color:#fff}
+.badge.progress{background:#0d9488}
+.badge.reset{background:transparent;border:1px solid rgba(255,255,255,.3);cursor:pointer;color:#cbd5e1}
+.badge.eye{background:transparent;border:1px solid rgba(255,255,255,.18);cursor:pointer;color:rgba(255,255,255,.45);padding:3px 8px}
+.badge.eye:hover{color:#fff}
+body.teacher .badge.eye{background:#7c3aed;border-color:#7c3aed;color:#fff}
+body:not(.teacher) .tabbtn.done:not(.active) .n{background:#e2e8f0;color:#334155}
+body:not(.teacher) .chap.new,body:not(.teacher) .chap.seen{background:#f8fafc;border-color:#e2e8f0;color:#334155;text-decoration:none}
+body:not(.teacher) .fbcol+.card{grid-column:1/-1}
+/* TABS */
+nav{flex:0 0 auto;background:#fff;box-shadow:0 2px 10px rgba(15,23,42,.08)}
+.tabrow{max-width:1280px;margin:0 auto;display:flex;overflow-x:auto;padding:5px 12px;gap:5px}
+.tabbtn{border:1px solid #e2e8f0;background:#f8fafc;border-radius:11px;padding:6px 10px;cursor:pointer;font-weight:700;font-size:12.5px;white-space:nowrap;color:#475569;display:flex;gap:6px;align-items:center}
+.tabbtn .n{background:#e2e8f0;color:#334155;border-radius:7px;padding:1px 6px;font-size:11.5px}
+.tabbtn .m{font-weight:500;color:#94a3b8;font-size:11px}
+.tabbtn.active{background:linear-gradient(120deg,#0d9488,#0f766e);border-color:#0d9488;color:#fff}
+.tabbtn.active .n{background:rgba(255,255,255,.2);color:#fff}
+.tabbtn.active .m{color:#99f6e4}
+.tabbtn.done .n{background:#22c55e;color:#fff}
+.tabbtn.bonus{border-style:dashed}
+/* MAIN / PANES */
+main{flex:1 1 auto;min-height:0;max-width:1280px;width:100%;margin:0 auto}
+.pane{display:none;height:100%;padding:10px 16px;flex-direction:column;gap:8px;position:relative}
+.pane.active{display:flex}
+.phead{flex:0 0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.phead h2{font-size:18px}
+.phead .mission{font-size:12.5px;color:#64748b;flex:1;min-width:200px}
+.stagechip{background:#0f172a;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.6px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.stagechip em{font-style:normal;color:#5eead4}
+.pbody{flex:1 1 auto;min-height:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.pbody.l{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.pbody.r{grid-template-columns:minmax(0,7fr) minmax(0,6fr)}
+.col{min-height:0;display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 3px 14px rgba(15,23,42,.07);border-top:4px solid #0d9488;min-height:0}
+.card.violet{border-top-color:#7c3aed}.card.amber{border-top-color:#f59e0b}.card.blue{border-top-color:#3b82f6}.card.rose{border-top-color:#e11d48}
+.card h3,.step h3{font-size:15.5px;margin-bottom:3px}
+.sub{font-size:12.5px;color:#64748b;margin-bottom:8px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.split.wide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+/* STEPPER */
+.stepper{display:flex;flex-direction:column;min-height:0;height:100%;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(15,23,42,.07);border-top:4px solid #7c3aed}
+.stepview{flex:1 1 auto;min-height:0;overflow:auto;padding:12px 16px}
+.step{display:none}
+.step.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.stepnav{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid #e2e8f0;background:#fafbff;border-radius:0 0 14px 14px}
+.navmid{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.steptitle{font-size:11.5px;font-weight:800;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;font-size:10.5px;font-weight:800;cursor:pointer;color:#475569}
+.dot.seen{border-color:#5eead4}
+.dot.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+/* BUTTONS */
+.btn{border:1.5px solid #cbd5e1;background:#fff;padding:8px 13px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px;color:#0f172a}
+.btn:hover{border-color:#0d9488;color:#0d9488}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.btn.primary{background:#0d9488;border-color:#0d9488;color:#fff}
+.btn.primary:hover{background:#0f766e;color:#fff}
+.btn.dark{background:#0f172a;border-color:#0f172a;color:#fff}
+.btn.dark:hover{background:#1e293b;color:#fff}
+.btn.violet{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.openbtn{display:inline-flex;align-items:center;gap:6px;background:#0f172a;color:#fff;border:none;border-radius:10px;padding:6px 12px;font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:none}
+.openbtn.ghost{background:#fff;color:#0f172a;border:1.5px solid #cbd5e1}
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.donebtn{border:2px solid #22c55e;background:#f0fdf4;color:#166534;font-weight:800;border-radius:10px;padding:5px 11px;cursor:pointer;font-size:12.5px}
+.donebtn.isdone{background:#22c55e;color:#fff}
+.notesbtn{border:1.5px dashed #a78bfa;background:#faf5ff;color:#6b21a8;font-weight:800;border-radius:10px;padding:5px 11px;cursor:pointer;font-size:12.5px}
+.tpop{display:none;position:absolute;right:16px;top:48px;z-index:20;width:min(430px,92%);background:#fff;border:1.5px solid #c4b5fd;border-radius:14px;box-shadow:0 14px 40px rgba(15,23,42,.25);padding:12px 14px;font-size:12.8px;color:#334155}
+.tpop.show{display:block}
+.tpop b{color:#6b21a8}
+.tpop ul{padding-left:18px}.tpop li{margin:3px 0}
+.tpop a{color:#2563eb}
+/* EMBEDS */
+.embed-frame{width:100%;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.embed-frame iframe{display:block;width:100%;height:100%;border:0}
+.video-frame{aspect-ratio:16/9}
+.wordwall-frame{flex:1 1 auto;min-height:330px}
+.vcard{display:flex;flex-direction:column;gap:8px}
+.vtitle{font-size:14.5px;font-weight:800}
+.vtitle span{font-weight:500;color:#64748b;font-size:12.5px}
+.chap{border:1px solid #e2e8f0;background:#f8fafc;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;cursor:pointer;color:#334155}
+.chap:hover{border-color:#7c3aed;color:#6b21a8}
+.chap.new{background:#faf5ff;border-color:#c4b5fd;color:#6b21a8}
+.chap.seen{color:#94a3b8;text-decoration:line-through;text-decoration-color:#cbd5e1}
+.legend{font-size:11.5px;color:#64748b}
+/* QUIZ RUNNER */
+.qhead{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:#0d9488;margin-bottom:5px;letter-spacing:.3px}
+.qtext{font-size:14.5px;font-weight:700;margin:4px 0 9px}
+.olist{display:flex;flex-direction:column;gap:6px}
+.olist.cols{display:grid;grid-template-columns:1fr 1fr}
+.o{text-align:left;border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:8px 11px;font-size:13.3px;font-weight:600;cursor:pointer;color:#1e293b}
+.o:hover:not(:disabled){border-color:#7c3aed;background:#faf5ff}
+.o:disabled{cursor:default}
+.o.ok{border-color:#22c55e;background:#dcfce7;color:#166534}
+.o.bad{border-color:#ef4444;background:#fee2e2;color:#991b1b}
+.fb{min-height:19px;font-size:12.8px;margin-top:7px;color:#475569}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.hintbtn{background:none;border:none;color:#b45309;font-weight:700;font-size:12.5px;cursor:pointer;padding:0;text-decoration:underline}
+.qend{text-align:center;padding:18px 8px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0}
+.qend .big{font-size:34px;font-weight:800;color:#0d9488}
+.qend div{margin-bottom:8px;font-weight:600;color:#475569}
+/* MATCH */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mgrid>div{display:flex;flex-direction:column;gap:6px}
+.mt{border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:all .15s}
+.mt.sel{border-color:#7c3aed;background:#f3e8ff;color:#6b21a8}
+.mt.ok{border-color:#22c55e;background:#dcfce7;color:#166534;cursor:default}
+.mt.bad{border-color:#ef4444;background:#fee2e2}
+/* SORT ROWS */
+.srow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #e2e8f0}
+.srow p{flex:1;font-size:13px;font-weight:600}
+.sbtns{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.sb{border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 9px;font-size:11.8px;font-weight:800;cursor:pointer;white-space:nowrap}
+.sb.sel{background:#ede9fe;border-color:#7c3aed;color:#5b21b6}
+.sb.right{outline:2px solid #22c55e;background:#dcfce7;color:#166534}
+.sb.wrongpick{outline:2px solid #ef4444;background:#fee2e2;color:#991b1b}
+.sexp{font-size:11.8px;color:#475569;padding:0 0 4px;display:none}
+.sexp.show{display:block}
+.result{font-weight:800;font-size:13px}
+.result.ok{color:#16a34a}.result.no{color:#dc2626}
+/* ORDER */
+.obox{min-height:44px;border:1.5px dashed #cbd5e1;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;background:#f8fafc}
+.obox.ans{background:#faf5ff;border-color:#c4b5fd}
+.obox .ph{font-size:12px;color:#94a3b8;align-self:center;padding:0 4px}
+.ochip{border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:6px 10px;font-size:12.8px;font-weight:600;cursor:pointer;text-align:left}
+.ochip.good{border-color:#22c55e;background:#dcfce7}
+.ochip.badpos{border-color:#ef4444;background:#fee2e2}
+/* SPOT */
+.spot{font-size:16px;line-height:2.1;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+.tok{cursor:pointer;padding:2px 3px;border-radius:6px}
+.tok:hover{background:#ede9fe}
+.tok.ok{background:#fee2e2;color:#991b1b;text-decoration:line-through}
+.tok.miss{background:#fde68a}
+.fix{background:#dcfce7;color:#166534;font-weight:800;border-radius:6px;padding:2px 6px;margin-left:4px}
+/* DISCUSSION CARDS */
+.dcard{background:linear-gradient(135deg,#f0fdfa,#ecfeff);border:2px solid #5eead4;border-radius:16px;padding:18px 18px 14px;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.dcard .num{font-size:11.5px;font-weight:800;color:#0d9488;letter-spacing:.5px}
+.dcard .dq{font-size:18px;font-weight:700;color:#134e4a;margin:6px 0}
+.dideas{font-size:12.5px;color:#475569;margin-top:6px;display:none}
+.dideas.show{display:block}
+/* CHIPS */
+.chip{display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;color:#334155;margin:3px 3px 0 0}
+.chip.hot{background:#ecfdf5;border-color:#99f6e4;color:#0f766e}
+.tog{cursor:pointer;user-select:none;border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:4px 11px;font-size:12.3px;font-weight:700;margin:3px 3px 0 0;color:#334155}
+.tog.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.tog.good.on{background:#16a34a;border-color:#16a34a}
+.tog.warn.on{background:#e11d48;border-color:#e11d48}
+.phrasebox{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:9px 12px;font-size:12.5px;color:#14532d}
+.phrasebox b{color:#166534}
+.qbox{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;margin-bottom:7px;font-size:13px}
+.qbox p{font-weight:700;margin-bottom:5px}
+ul.tight{padding-left:18px;font-size:13px}
+ul.tight li{margin-bottom:4px}
+.key{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:7px 10px;font-size:12.5px;color:#92400e;margin:6px 0}
+/* FLIP DECK */
+.deckinfo{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#475569;margin-bottom:5px}
+.progressline{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:8px}
+.progressline div{height:100%;background:linear-gradient(90deg,#0d9488,#7c3aed);transition:width .3s}
+.flip{perspective:900px;height:180px;cursor:pointer;margin-bottom:8px}
+.flipin{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.flipped .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.front{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border:2px solid #14b8a6}
+.back{background:linear-gradient(135deg,#faf5ff,#f3e8ff);border:2px solid #a78bfa;transform:rotateY(180deg)}
+.front .word{font-size:20px;font-weight:800;color:#134e4a}
+.back .ru{font-size:14.5px;font-weight:700;color:#6b21a8}
+.back .ex{font-size:12.3px;color:#475569;margin-top:7px;font-style:italic}
+.face small{margin-top:8px;color:#94a3b8;font-size:11px}
+.deckgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:6px}
+.deckgrid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.mini{font-size:12px;font-weight:700;padding:6px 6px}
+/* LEAD-IN GAME */
+.roundnum{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:#0d9488}
+.playbtn{width:100%;padding:11px;font-size:14.5px;margin:7px 0}
+.clue{font-size:12.5px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin-top:8px}
+/* POLLS */
+.poll{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;margin-right:4px}
+.poll.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+/* DEBATE */
+.debgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+.debq{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 10px 10px;font-size:13px;font-weight:600;position:relative;cursor:pointer}
+.debq .tag{position:absolute;top:-9px;left:10px;background:#7c3aed;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px}
+.debq.spot{border-color:#7c3aed;background:#faf5ff;box-shadow:0 0 0 3px #ddd6fe}
+.debq.used{opacity:.55}
+/* TABLE */
+table.ref{width:100%;border-collapse:collapse;font-size:12.5px}
+table.ref th{text-align:left;padding:6px;border-bottom:2px solid #e2e8f0;color:#475569}
+table.ref td{padding:6px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+/* EXIT */
+.timerbox{text-align:center;background:#0f172a;border-radius:14px;padding:10px;color:#fff}
+.timer{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.timer.warn{color:#fbbf24}
+.steps4{counter-reset:s;margin-top:8px}
+.steps4 li{list-style:none;font-size:12.8px;padding:6px 10px 6px 32px;position:relative;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:5px}
+.steps4 li::before{counter-increment:s;content:counter(s);position:absolute;left:8px;top:7px;width:18px;height:18px;background:#7c3aed;color:#fff;border-radius:50%;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.exprgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.expr{border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:6px 9px;font-size:12px;font-weight:600;cursor:pointer;text-align:left}
+.expr.on{background:#ecfdf5;border-color:#14b8a6;color:#0f766e}
+.expr.on::after{content:" ✓"}
+.checkline{font-size:12.8px;font-weight:700;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 10px;margin-top:7px}
+.fbgroup{margin-bottom:9px}
+.fbgroup h4{font-size:12.5px;color:#475569;margin-bottom:2px}
+@media(max-width:1000px){
+  body{overflow:auto;height:auto}
+  main{min-height:auto}
+  .pane{height:auto}
+  .pbody,.pbody.l,.pbody.r,.split,.split.wide{grid-template-columns:minmax(0,1fr)}
+  .stepper{height:auto}
+  .stepview{overflow:visible}
+  .debgrid{grid-template-columns:1fr}
+  .olist.cols{grid-template-columns:1fr}
+}
+/* TEACHER MODE — keep last */
+body:not(.teacher) .t-only{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div>
+      <h1>The Language Paradox: Can We Understand Each Other?</h1>
+      <div class="gq">“If we all spoke the same language, would we really understand each other better?”</div>
+    </div>
+    <div class="badges">
+      <span class="badge t-only">🎯 B2–C1</span>
+      <span class="badge t-only">⏱ 60 min</span>
+      <span class="badge progress t-only" id="progressBadge">0 / 7 complete</span>
+      <button class="badge reset t-only" id="resetBtn" title="Clear saved progress">↺ reset</button>
+      <button class="badge eye" id="teacherBtn" title="Teacher mode" aria-pressed="false">👁</button>
+    </div>
+  </div>
+</header>
+
+<nav><div class="tabrow" id="tabrow"></div></nav>
+
+<main>
+<!-- ================= 01 LEAD-IN ================= -->
+<section class="pane" id="pane-1">
+  <div class="phead"><span class="stagechip">01 · LEAD-IN<em class="t-only"> · 5 MIN</em></span><h2>Warm-up: Talking About Language</h2><span class="mission">Big questions about languages — then a listening game.</span>
+    <button class="notesbtn t-only" data-notes="n1">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="1">✓ Stage complete</button></div>
+  <div class="tpop" id="n1"><b>Заметки учителя.</b><ul><li>Вопросы — общие, не личные: ученик рассуждает о языках «вообще», личное оставляем на финал.</li><li>2–3 вопроса на выбор достаточно (≈2 мин). Кнопка «💡 Ideas» — подсказки, если ему нужен разгон.</li><li>Игра Mystery Voices — требуйте обоснование: <i>What gave it away — rhythm, intonation or sounds?</i></li></ul></div>
+  <div class="pbody">
+    <div class="stepper">
+      <div class="stepview">
+        <div class="step" data-title="Discussion questions">
+          <div class="split wide">
+            <div>
+              <h3>💬 Let's discuss</h3>
+              <p class="sub">One question at a time. Agree, disagree, give an example from any language you know.</p>
+              <div id="discCards"></div>
+            </div>
+            <div>
+              <div class="phrasebox"><b>Useful moves</b><br>“I'd argue that…” · “It depends on what we mean by…” · “On the one hand… on the other…” · “That's a common assumption, but…” · “A good example of this is…” · “I'm not entirely convinced that…”</div>
+              <div class="key" style="margin-top:9px">🎯 Try to sneak in at least <b>two</b> collocations from today's toolkit: <i>overcome a language barrier · convey subtle nuances · facilitate communication · shape our perception</i></div>
+            </div>
+          </div>
+        </div>
+        <div class="step" data-title="Mystery Voices — guess the language">
+          <div class="split wide">
+            <div>
+              <h3>🎧 Mystery Voices</h3>
+              <p class="sub">Six voices. Play, guess the language, then name what gave it away. A surprise waits at the end.</p>
+              <div id="gameBox">
+                <div class="roundnum" id="roundNum">ROUND 1 / 6</div>
+                <button class="btn dark playbtn" id="playBtn">▶ Play the mystery voice</button>
+                <div class="olist cols" id="guessOpts"></div>
+                <div style="margin-top:7px"><span style="font-size:12px;font-weight:800;color:#475569;margin-right:4px">What gave it away?</span><span class="tog" data-group="give">rhythm</span><span class="tog" data-group="give">intonation</span><span class="tog" data-group="give">specific sounds</span><span class="tog" data-group="give">speed</span></div>
+                <div class="clue" id="clueBox" style="display:none"></div>
+                <div class="qfoot"><span class="result" id="gameScore"></span><button class="btn primary sm" id="nextRound">Next voice →</button></div>
+              </div>
+              <div id="gameEnd" style="display:none">
+                <div class="checkline" style="background:#ecfdf5;border-color:#99f6e4">🎉 <b>Surprise:</b> all six voices said the same sentence — <i>“Hi! The weather is lovely today. Shall we go for a walk together?”</i></div>
+                <div class="qbox" style="margin-top:8px"><p>Wrap-up</p><ul class="tight"><li>Same words — so why did some voices sound friendlier or more serious?</li><li>You recognised languages without knowing the words. What exactly did you recognise?</li><li><b>Bridge:</b> can people understand each other without a common language?</li></ul></div>
+                <button class="btn sm" id="replayGame">↺ Play again</button>
+              </div>
+            </div>
+            <div class="card violet">
+              <h3>Plan A · Preply game</h3>
+              <p class="sub">Preply's “Guess the language” is a ready-made version of the same game. It can't be embedded, so it opens in a new window.</p>
+              <a class="openbtn" href="https://preply.com/en/d/most-recognizable-languages" target="_blank" rel="noopener">Open Preply game ↗</a>
+              <p class="sub" style="margin-top:9px">If a voice is missing on this device, Plan A is the backup.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stepnav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 VOCABULARY ================= -->
+<section class="pane" id="pane-2">
+  <div class="phead"><span class="stagechip">02 · VOCABULARY LAB<em class="t-only"> · 10 MIN</em></span><h2>12 Collocations — Your Toolkit</h2><span class="mission">Cards on the left, six click-only drills on the right. No typing.</span>
+    <button class="notesbtn t-only" data-notes="n2">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="2">✓ Stage complete</button></div>
+  <div class="tpop" id="n2"><b>Заметки учителя.</b><ul><li>Карточки слева остаются на экране — ученик может подсматривать во время упражнений.</li><li>Перед каждым кликом — проговорить фразу целиком вслух.</li><li>Упражнения 4–6 ловят типичные ошибки русскоязычных: <i>hard accent, make communication, distinguished accent</i>.</li></ul></div>
+  <div class="pbody l">
+    <div class="card">
+      <h3>🃏 Flashcards</h3>
+      <div class="deckinfo"><span id="cardNum">Card 1 / 12</span><span id="deckStat">✅ 0 · 🔁 0</span></div>
+      <div class="progressline"><div id="deckBar" style="width:8%"></div></div>
+      <div class="flip" id="flipCard">
+        <div class="flipin">
+          <div class="face front"><div class="word" id="frontWord"></div><small>click to flip</small></div>
+          <div class="face back"><div class="ru" id="backRu"></div><div class="ex" id="backEx"></div><small>click to flip back</small></div>
+        </div>
+      </div>
+      <div class="deckgrid">
+        <button class="btn mini" id="prevCard">← Prev</button>
+        <button class="btn primary mini" id="flipBtn">Flip</button>
+        <button class="btn mini" id="nextCard">Next →</button>
+      </div>
+      <div class="deckgrid">
+        <button class="btn mini" id="knowBtn" style="background:#dcfce7;border-color:#22c55e;color:#166534">✓ Know</button>
+        <button class="btn mini" id="learningBtn" style="background:#fee2e2;border-color:#ef4444;color:#991b1b">✗ Learning</button>
+        <button class="btn dark mini" id="sayWord">🔊 Listen</button>
+      </div>
+      <div class="row" style="justify-content:space-between"><label style="font-size:12px;font-weight:600"><input type="checkbox" id="autoSay" checked> audio on flip</label><button class="btn mini" id="shuffleBtn">🔀 Shuffle</button></div>
+    </div>
+    <div class="stepper">
+      <div class="stepview">
+        <div class="step" data-title="Listen & choose the meaning">
+          <h3>🎧 1 · Listen & choose the meaning</h3>
+          <p class="sub">Press 🔊, listen to the collocation, pick the Russian meaning. “💡 Hint” shows the text.</p>
+          <div id="vqListen"></div>
+        </div>
+        <div class="step" data-title="Choose the collocation">
+          <h3>🧩 2 · Make the sentence work</h3>
+          <p class="sub">Choose the option that fits — meaning <i>and</i> form.</p>
+          <div id="vqGap"></div>
+        </div>
+        <div class="step" data-title="Match the halves">
+          <h3>🔗 3 · Match the halves</h3>
+          <p class="sub">Click a verb, then its partner. Two rounds of six.</p>
+          <div id="vqMatch"></div>
+        </div>
+        <div class="step" data-title="Odd one out">
+          <h3>🚫 4 · Odd one out</h3>
+          <p class="sub">Three words collocate, one doesn't. Find the intruder.</p>
+          <div id="vqOdd"></div>
+        </div>
+        <div class="step" data-title="Spot the mistake">
+          <h3>🔍 5 · Spot the mistake</h3>
+          <p class="sub">Each sentence has <b>one</b> wrong word or phrase. Click it.</p>
+          <div id="vqSpot"></div>
+        </div>
+        <div class="step" data-title="Best translation">
+          <h3>🇷🇺→🇬🇧 6 · Choose the best translation</h3>
+          <p class="sub">Only one version sounds natural in English. The others are calques.</p>
+          <div id="vqTrans"></div>
+        </div>
+      </div>
+      <div class="stepnav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 ACCENT DETECTIVE ================= -->
+<section class="pane" id="pane-3">
+  <div class="phead"><span class="stagechip">03 · ACCENT DETECTIVE<em class="t-only"> · 6 MIN</em></span><h2>Accent Detective</h2><span class="mission">Play 4–5 rounds. Detective's rule: no “I just know” — name the clue.</span>
+    <button class="notesbtn t-only" data-notes="n3">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="3">✓ Stage complete</button></div>
+  <div class="tpop" id="n3"><b>Заметки учителя.</b><ul><li>Достаточно 4–5 раундов Wordwall. Genially не нужен (та же функция). Запасной вариант, если Wordwall не грузится: <a href="https://view.genially.com/65f75c59dc2f2c00143714d4" target="_blank" rel="noopener">Genially ↗</a>.</li><li>Цель дебрифа — accentism: <i>everyone has an accent</i>.</li></ul></div>
+  <div class="pbody r">
+    <div class="card blue vcard">
+      <div class="vtitle">🔎 Wordwall — Guess the English Accent <span>· listening quiz</span></div>
+      <div class="embed-frame wordwall-frame"><iframe src="https://wordwall.net/embed/775b6cda8ba7474ea152e17501efd4c2?themeId=1&ref=oembed" title="Guess the English Accent — Wordwall" allowfullscreen></iframe></div>
+      <div class="row"><a class="openbtn" href="https://wordwall.net/resource/69392570/guess-the-english-accent-around-the-world" target="_blank" rel="noopener">Open Wordwall in a new window ↗</a></div>
+    </div>
+    <div class="stepper">
+      <div class="stepview">
+        <div class="step" data-title="Briefing & clue log">
+          <h3>🗂 Briefing</h3>
+          <p class="sub">Accents you may hear:</p>
+          <div><span class="chip hot">British Isles</span><span class="chip">Irish</span><span class="chip">Scottish</span><span class="chip">Welsh</span><span class="chip">Geordie</span><span class="chip">Birmingham</span><span class="chip">London</span></div>
+          <div><span class="chip hot">Americas</span><span class="chip">General American</span><span class="chip">Texas</span><span class="chip">New York</span><span class="chip">Southern US</span><span class="chip">Canadian</span></div>
+          <div><span class="chip hot">Global</span><span class="chip">Australian</span><span class="chip">New Zealand</span><span class="chip">South African</span><span class="chip">Indian</span><span class="chip">Singaporean</span><span class="chip">Jamaican</span></div>
+          <h3 style="margin-top:12px">🕵️ Clue log — tap the clues you actually heard</h3>
+          <div id="clueChips"></div>
+        </div>
+        <div class="step" data-title="Debrief — argue your verdict">
+          <h3>⚖️ Debrief</h3>
+          <p class="sub">Tap your reaction, then defend it in 2–3 sentences.</p>
+          <div id="polls"></div>
+          <div class="qbox" style="border-left:4px solid #e11d48"><p>⭐ Big question</p>To what extent does someone's accent influence how smart, trustworthy or professional they sound?</div>
+        </div>
+      </div>
+      <div class="stepnav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 NAS DAILY ================= -->
+<section class="pane" id="pane-4">
+  <div class="phead"><span class="stagechip">04 · THE SIMPLEST LANGUAGE<em class="t-only"> · 9 MIN</em></span><h2>Nas Daily: One Language for Everyone?</h2><span class="mission">The thesis: more languages = less communication. Watch, check, then take it apart.</span>
+    <button class="notesbtn t-only" data-notes="n4">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="4">✓ Stage complete</button></div>
+  <div class="tpop" id="n4"><b>Заметки учителя.</b><ul><li>Ролик 5:25, смотрим до 4:30 — дальше реклама.</li><li>Это <b>тезис</b> урока. TED (вкладка 05) — <b>антитезис</b>, дебаты (06) — синтез.</li><li>Шаг 4 — критическое мышление: отличить доказательство от сторителлинга.</li></ul></div>
+  <div class="pbody r">
+    <div class="card vcard">
+      <div class="vtitle">▶ Nas Daily — The Simplest Language <span>· 5:25</span><span class="t-only"> (stop at 4:30 — then it's an ad)</span></div>
+      <div class="embed-frame video-frame"><iframe id="nasPlayer" src="https://www.youtube-nocookie.com/embed/l5RUufmRsYc?rel=0&modestbranding=1&end=270" title="The Simplest Language — Nas Daily" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="row"><a class="openbtn" href="https://www.youtube.com/watch?v=l5RUufmRsYc" target="_blank" rel="noopener">Open on YouTube ↗</a><button class="openbtn ghost" data-frag="nasPlayer|l5RUufmRsYc|0|270">↺ Restart video</button></div>
+    </div>
+    <div class="stepper">
+      <div class="stepview">
+        <div class="step" data-title="Before — predict">
+          <h3>🔮 Before — lock in your predictions</h3>
+          <p class="sub">No right answers yet. Commit — we'll compare after watching.</p>
+          <div id="predictions"></div>
+        </div>
+        <div class="step" data-title="While — tick the evidence">
+          <h3>🎧 While you watch — tap each item when you hear it</h3>
+          <p class="sub">Six things Nas mentions. Which come first?</p>
+          <div id="listenFors"></div>
+          <div class="fb" id="lfCount">0 / 6 heard</div>
+        </div>
+        <div class="step" data-title="After — check understanding">
+          <h3>🧠 After — did you catch it?</h3>
+          <div id="vidQs"></div>
+        </div>
+        <div class="step" data-title="Critical thinking">
+          <h3>🧐 Evidence or storytelling?</h3>
+          <p class="sub">Nas uses four “proofs”. Which are real evidence?</p>
+          <div id="nasSort"></div>
+          <div class="qbox" style="margin-top:8px;border-left:4px solid #0d9488"><p>🎤 Discuss</p><ul class="tight"><li>Does a common language <b>facilitate communication</b> — or make it poorer?</li><li>Whose voices are missing from the video?</li></ul></div>
+        </div>
+      </div>
+      <div class="stepnav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 TED TALK ================= -->
+<section class="pane" id="pane-5">
+  <div class="phead"><span class="stagechip">05 · TED TALK<em class="t-only"> · 15 MIN</em></span><h2>Lera Boroditsky: How Language Shapes the Way We Think</h2><span class="mission">Space, colour and gender you know from Sprouts — today: the new facts.</span>
+    <button class="notesbtn t-only" data-notes="n5">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="5">✓ Stage complete</button></div>
+  <div class="tpop" id="n5"><b>Заметки учителя.</b><ul><li>Sprouts смотрели вчера → темы <i>space / colour / gender</i> только вспоминаем (шаг 1, 30 сек) и не пересматриваем.</li><li>Новые факты: числа, «кто разбил вазу» (вина и свидетели), 5 типов влияния, исчезновение языков, перекос науки.</li><li>Главы по официальной разметке YouTube: 1:43 · 2:31 · 4:40 · 5:51 · 6:47 · 8:02 · 9:03. Концовка (≈11:00–14:05) — примерно.</li><li>Если YouTube не работает — <a href="https://ed.ted.com/lessons/WzWvOfAY" target="_blank" rel="noopener">TED-Ed урок ↗</a>.</li></ul></div>
+  <div class="pbody r">
+    <div class="card vcard">
+      <div class="vtitle">▶ TED · Lera Boroditsky <span>· 14 min</span><span class="t-only"> · tasks use fragments</span></div>
+      <div class="embed-frame video-frame"><iframe id="tedPlayer" src="https://www.youtube-nocookie.com/embed/RKK7wGAYP6k?rel=0&modestbranding=1" title="How language shapes the way we think — Lera Boroditsky" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div>
+        <div class="legend t-only">Chapters — <b style="color:#6b21a8">★ new today</b> · <span style="text-decoration:line-through">seen in Sprouts</span></div>
+        <div class="row" style="gap:4px;margin-top:4px" id="tedChapters"></div>
+      </div>
+      <div class="row"><a class="openbtn" href="https://www.youtube.com/watch?v=RKK7wGAYP6k" target="_blank" rel="noopener">YouTube ↗</a><a class="openbtn ghost" href="https://ed.ted.com/lessons/WzWvOfAY" target="_blank" rel="noopener">TED-Ed lesson ↗</a></div>
+    </div>
+    <div class="stepper">
+      <div class="stepview">
+        <div class="step" data-title="Flashback">
+          <h3>⚡ Flashback — you saw this in Sprouts yesterday</h3>
+          <p class="sub">Three quick clicks, then we move on to the new facts.</p>
+          <div id="tedRecall"></div>
+        </div>
+        <div class="step" data-title="Audio task 1 — The penguin trick">
+          <h3>🎧 Audio task 1 · The penguin trick <span class="chip hot t-only">5:51–6:47</span></h3>
+          <div class="row" style="margin:4px 0 8px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|351|407">▶ Play fragment<span class="t-only"> (56 s)</span></button><button class="btn sm" data-say="Some languages don't have exact number words. People who speak these languages don't count.">🔊 Key sentence</button></div>
+          <div id="tedA1"></div>
+        </div>
+        <div class="step" data-title="Audio task 2 — Who broke the vase?">
+          <h3>🎧 Audio task 2 · Who broke the vase? <span class="chip hot t-only">9:03–11:00</span></h3>
+          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|543|660">▶ Play fragment<span class="t-only"> (2 min)</span></button><button class="btn sm" data-say="Two people watch the same event, witness the same crime, but end up remembering different things about that event.">🔊 Key sentence</button></div>
+          <p class="sub" style="margin-bottom:2px"><b>Part A.</b> Which language prefers each sentence for an <i>accident</i>?</p>
+          <div id="tedA2sort"></div>
+          <p class="sub" style="margin:8px 0 2px"><b>Part B.</b> What did the experiments show?</p>
+          <div id="tedA2"></div>
+        </div>
+        <div class="step" data-title="Audio task 3 — The bad news & the final question">
+          <h3>🎧 Audio task 3 · The bad news <span class="chip hot t-only">≈12:30–14:05</span></h3>
+          <div class="row" style="margin:4px 0 8px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|745|850">▶ Play fragment<span class="t-only"> (≈1.5 min)</span></button><button class="btn sm" data-say="Human minds have invented not one cognitive universe, but seven thousand.">🔊 Key sentence</button></div>
+          <div id="tedA3"></div>
+          <p class="sub" style="margin:10px 0 4px"><b>Bonus.</b> Put her three final questions in order:</p>
+          <div id="tedA3order"></div>
+        </div>
+        <div class="step" data-title="Comprehension — five kinds of effect">
+          <h3>🧠 Comprehension 1 · Five kinds of effect <span class="chip hot t-only">≈11:00–12:35</span></h3>
+          <div class="row" style="margin:4px 0 8px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|655|760">▶ Play summary<span class="t-only"> (≈1.5 min)</span></button></div>
+          <p class="sub">Boroditsky sums up her examples. Match each type of effect to its example.</p>
+          <div id="tedMatch"></div>
+        </div>
+        <div class="step" data-title="Comprehension — True / False / Not said">
+          <h3>🧠 Comprehension 2 · True, False or Not said?</h3>
+          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="tedPlayer|RKK7wGAYP6k|103|151">▶ <span class="t-only">1:43 </span>Opening</button><button class="btn sm" data-frag="tedPlayer|RKK7wGAYP6k|225|280">▶ <span class="t-only">≈3:45 </span>Point southeast</button><button class="btn sm" data-frag="tedPlayer|RKK7wGAYP6k|280|351">▶ <span class="t-only">4:40 </span>Time</button></div>
+          <div id="tedTF"></div>
+        </div>
+        <div class="step" data-title="Nas vs Boroditsky">
+          <h3>🥊 Nas vs Boroditsky — who would say it?</h3>
+          <div id="tedVs"></div>
+          <div class="qbox" style="margin-top:8px;border-left:4px solid #7c3aed"><p>🎤 Discuss</p><ul class="tight"><li>Who is more convincing: the vlogger with stories or the scientist with experiments? Why?</li><li>If the world switched to one language, which of the “five effects” would we lose first?</li><li>Can the world have one common language <i>and</i> keep 7,000 others?</li></ul></div>
+        </div>
+      </div>
+      <div class="stepnav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 GRAMMAR & DEBATE ================= -->
+<section class="pane" id="pane-6">
+  <div class="phead"><span class="stagechip">06 · GRAMMAR &amp; DEBATE<em class="t-only"> · 10 MIN</em></span><h2>Mixed Conditionals — the Language of Hypotheses</h2><span class="mission">Practise the form on today's facts, then argue.</span>
+    <button class="notesbtn t-only" data-notes="n6">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="6">✓ Stage complete</button></div>
+  <div class="tpop" id="n6"><b>Заметки учителя.</b><ul><li>Если ученик уходит в простое настоящее время, возвращайте: <i>“Say that again as a mixed conditional.”</i></li><li>Арена: структура тезис → аргумент → уступка → опровержение. 2–3 вопроса достаточно.</li></ul></div>
+  <div class="pbody">
+    <div class="stepper">
+      <div class="stepview">
+        <div class="step" data-title="Choose the form">
+          <div class="split">
+            <div>
+              <h3>📐 The three patterns</h3>
+              <table class="ref">
+                <tr><th>Pattern</th><th>Form</th><th>Example</th></tr>
+                <tr><td><b>2nd</b><br>unreal present</td><td>If + past simple → would + V</td><td>If the world <b>had</b> one language, we <b>would lose</b> 7,000 ways of thinking.</td></tr>
+                <tr><td><b>3rd</b><br>unreal past</td><td>If + had V3 → would have V3</td><td>If Zamenhof <b>hadn't invented</b> Esperanto, Nas <b>wouldn't have made</b> that video.</td></tr>
+                <tr><td><b>Mixed</b><br>past → present</td><td>If + had V3 → would + V</td><td>If Esperanto <b>had caught on</b> in 1900, English <b>wouldn't be</b> so dominant now.</td></tr>
+                <tr><td><b>Mixed</b><br>present → past</td><td>If + past simple → would have V3</td><td>If Russian <b>didn't have</b> two blues, Boroditsky <b>wouldn't have tested</b> it.</td></tr>
+              </table>
+            </div>
+            <div>
+              <h3>✅ Choose the correct form</h3>
+              <div id="grQs"></div>
+            </div>
+          </div>
+        </div>
+        <div class="step" data-title="Pick the best ending">
+          <div class="split wide">
+            <div>
+              <h3>🧩 Pick the best ending</h3>
+              <p class="sub">Each beginning comes from today's videos. Only one ending is grammatical <i>and</i> logical.</p>
+              <div id="grEnd"></div>
+            </div>
+            <div class="key">💡 <b>How to check:</b><br>1. Is the <i>if</i>-part about the past or the present?<br>2. Is the result about the past or <b>now</b>?<br>Past + now = mixed. Now + now = 2nd. Past + past = 3rd.</div>
+          </div>
+        </div>
+        <div class="step" data-title="Debate arena">
+          <h3>🗣 Debate arena</h3>
+          <p class="sub">Spin or tap a card. Answer in 4–6 sentences — use at least one conditional and two collocations.</p>
+          <div class="row"><button class="btn violet" id="spinDeb">🎯 Give me a question</button><span id="debPick" style="font-size:12.5px;color:#6b21a8;font-weight:700"></span></div>
+          <div class="debgrid" id="debGrid"></div>
+          <div class="phrasebox"><b>Debate toolkit:</b> “I'd push back on that…” · “That's fair, but consider…” · “Admittedly…, however…” · “It depends on what we mean by…” · “Boroditsky's evidence suggests the opposite…”</div>
+        </div>
+      </div>
+      <div class="stepnav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 EXIT TICKET ================= -->
+<section class="pane" id="pane-7">
+  <div class="phead"><span class="stagechip">07 · EXIT TICKET<em class="t-only"> · 5 MIN</em></span><h2>The 2-Minute Verdict</h2><span class="mission">Draw a topic, speak for two minutes, use at least five collocations.</span>
+    <button class="notesbtn t-only" data-notes="n7">🧑‍🏫 Notes</button><button class="donebtn t-only" data-stage="7">✓ Stage complete</button></div>
+  <div class="tpop" id="n7"><b>Что слушать:</b><ul><li>Коллокации целиком (не <i>make a barrier</i> вместо <i>overcome a barrier</i>)</li><li>Хотя бы один mixed conditional</li><li>Уступка: Admittedly / That said / Even so</li><li>Факт из TED или Nas Daily как аргумент</li></ul></div>
+  <div class="pbody">
+    <div class="stepper">
+      <div class="stepview">
+        <div class="step" data-title="Monologue">
+          <div class="split">
+            <div>
+              <div class="row"><button class="btn violet" id="spinTopic">🎯 Draw a topic</button></div>
+              <div class="checkline" id="topicBox">Not drawn yet — press the button.</div>
+              <ol class="steps4">
+                <li><b>Position</b> — “I'm convinced that…”</li>
+                <li><b>Argument + example</b> — a fact from TED, Nas Daily or the accent game.</li>
+                <li><b>Concession + rebuttal</b> — “Admittedly…, however…”</li>
+                <li><b>Punchline</b> — one memorable sentence.</li>
+              </ol>
+              <div class="timerbox">
+                <div style="font-size:11.5px;font-weight:800;letter-spacing:.5px;color:#5eead4">MONOLOGUE TIMER</div>
+                <div class="timer" id="timerFace">2:00</div>
+                <div class="row" style="justify-content:center"><button class="btn primary sm" id="tStart">▶ Start</button><button class="btn sm" id="tPause">⏸ Pause</button><button class="btn sm" id="tReset">↺ Reset</button></div>
+              </div>
+            </div>
+            <div>
+              <h3>💸 Spend your collocations <span id="exprCount" style="float:right;color:#0d9488">0 / 5</span></h3>
+              <p class="sub">Tap each expression as you use it — five or more to pass.</p>
+              <div class="exprgrid" id="exprGrid"></div>
+              <div class="checkline" id="exprMsg">Five or more = exit ticket passed.</div>
+            </div>
+          </div>
+        </div>
+        <div class="step" data-title="Homework">
+          <div class="split">
+            <div class="t-only fbcol">
+              <h3>📝 Feedback — tap, don't type</h3>
+              <div id="fbChips"></div>
+            </div>
+            <div class="card rose">
+              <h3>🏠 Optional homework</h3>
+              <p class="sub" style="margin-bottom:4px">Record a 90-second voice message: <i>“Nas or Boroditsky — who is right?”</i></p>
+              <ul class="tight"><li>5 collocations</li><li>1 mixed conditional</li><li>1 fact from the TED talk</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stepnav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ★ BONUS — MYTHS ================= -->
+<section class="pane" id="pane-8">
+  <div class="phead"><span class="stagechip">★ BONUS<em class="t-only"> · IF TIME</em></span><h2>Myth or Fact? — Fragment Hunt</h2><span class="mission">Short fragments. Predict, watch, check.</span>
+    <button class="notesbtn t-only" data-notes="n8">🧑‍🏫 Notes</button></div>
+  <div class="tpop" id="n8"><b>Заметки учителя.</b><ul><li>Бонус — если осталось время или для следующего урока.</li><li>Тайминги примерные; каждый факт объявлен номером («25…», «18…»), его легко найти.</li><li>Шаг 4 «Critical listening»: №24 — не новый факт, а вывод из №25 (сигнал — <i>This means that…</i>). Обсуждаем, почему каналам выгодно круглое число в заголовке.</li></ul></div>
+  <div class="pbody r">
+    <div class="card vcard">
+      <div class="vtitle">▶ List25 — 25 Unbelievable Things About Language <span class="t-only">· fragments only</span></div>
+      <div class="embed-frame video-frame"><iframe id="mythPlayer" src="https://www.youtube-nocookie.com/embed/ceEzrjC6i0Y?rel=0&modestbranding=1" title="25 Unbelievable Things About Language" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="row"><a class="openbtn" href="https://www.youtube.com/watch?v=ceEzrjC6i0Y" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+    </div>
+    <div class="stepper">
+      <div class="stepview">
+        <div class="step" data-title="Raid 1 — The child genius">
+          <h3>🕵️ Raid 1 · The child genius <span class="chip hot t-only">≈0:08–1:14</span></h3>
+          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|8|74">▶ Play fragment</button></div>
+          <div id="m1"></div>
+        </div>
+        <div class="step" data-title="Raid 2 — The silent majority">
+          <h3>🕵️ Raid 2 · The silent majority <span class="chip hot t-only">≈1:06–1:52</span></h3>
+          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|66|112">▶ Play fragment</button></div>
+          <div id="m2"></div>
+        </div>
+        <div class="step" data-title="Raid 3 — Power & a silent farewell">
+          <h3>🕵️ Raid 3 · Power & a silent farewell</h3>
+          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|130|152">▶ Fact 10<span class="t-only"> (≈2:10)</span></button><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|218|242">▶ Fact 1<span class="t-only"> (≈3:38)</span></button></div>
+          <div id="m3"></div>
+        </div>
+        <div class="step" data-title="Critical listening — is it really 25 facts?">
+          <h3>🧐 Critical listening · Is it really 25 facts? <span class="chip hot t-only">≈0:08–0:30</span></h3>
+          <div class="row" style="margin:4px 0 6px"><button class="btn dark sm" data-frag="mythPlayer|ceEzrjC6i0Y|8|30">▶ Facts 25 & 24</button><button class="btn sm" data-say="Twenty-four. This means that the primary constraint for a child concerning the number of languages it can learn isn't its brain power, but rather the amount of exposure it has to any given language.">🔊 Fact 24 text</button></div>
+          <p class="sub">Listen to facts 25 and 24 again. Is No. 24 a separate fact — or just a conclusion from No. 25?</p>
+          <div id="m24"></div>
+          <div class="qbox" style="margin-top:8px;border-left:4px solid #7c3aed"><p>🎤 Discuss</p><ul class="tight"><li>Does a list of “25 facts” sound more convincing than “19 facts”? Why?</li><li>Where else do you see this trick — news headlines, ads, social media?</li></ul></div>
+        </div>
+      </div>
+      <div class="stepnav"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+/* ================= HELPERS ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let store={}; try{store=JSON.parse(localStorage.getItem('lpLesson')||'{}')}catch(e){store={}}
+function save(){try{localStorage.setItem('lpLesson',JSON.stringify(store))}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* speech */
+let voices=[];function loadVoices(){voices=('speechSynthesis' in window)?speechSynthesis.getVoices():[]}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function findVoice(code){const p=code.split('-')[0].toLowerCase();return voices.find(v=>v.lang.replace('_','-').toLowerCase()===code.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(p))}
+function hasVoice(code){return !!findVoice(code)}
+function speak(text,code){if(!('speechSynthesis' in window))return false;speechSynthesis.cancel();
+  code=code||'en-GB';const u=new SpeechSynthesisUtterance(text);u.lang=code;u.rate=.92;
+  const v=findVoice(code);if(v)u.voice=v;speechSynthesis.speak(u);return true}
+
+/* ================= TABS & PROGRESS ================= */
+const STAGES=[["1","Lead-in","5"],["2","Vocabulary","10"],["3","Accent Detective","6"],["4","Simplest Language","9"],["5","TED Talk","15"],["6","Grammar & Debate","10"],["7","Exit Ticket","5"],["8","Myths","bonus"]];
+STAGES.forEach(s=>{
+  const b=document.createElement('button');b.className='tabbtn'+(s[0]==='8'?' bonus':'');b.id='tab'+s[0];
+  b.innerHTML='<span class="n">'+(s[0]==='8'?'★':'0'+s[0])+'</span>'+s[1]+'<span class="m t-only">· '+(s[2]==='bonus'?'bonus':s[2]+' min')+'</span>';
+  b.onclick=()=>openTab(s[0]);$('#tabrow').appendChild(b);
+});
+function openTab(n){
+  n=String(n);
+  $$('.tabbtn').forEach(b=>b.classList.toggle('active',b.id==='tab'+n));
+  $$('.pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+n));
+  $$('.tpop').forEach(p=>p.classList.remove('show'));
+  store.tab=n;save();
+}
+function refreshProgress(){
+  const done=store.done||[];
+  STAGES.forEach(s=>{const b=$('#tab'+s[0]);if(b)b.classList.toggle('done',done.includes(s[0]))});
+  $('#progressBadge').textContent=done.filter(x=>x!=='8').length+' / 7 complete';
+}
+$$('.donebtn').forEach(btn=>{
+  btn.onclick=()=>{store.done=store.done||[];const st=btn.dataset.stage,i=store.done.indexOf(st);
+    if(i<0)store.done.push(st);else store.done.splice(i,1);
+    btn.classList.toggle('isdone',i<0);save();refreshProgress()};
+  if((store.done||[]).includes(btn.dataset.stage))btn.classList.add('isdone');
+});
+$('#resetBtn').onclick=()=>{if(confirm('Reset all saved progress?')){localStorage.removeItem('lpLesson');location.reload()}};
+$$('.notesbtn').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=document.getElementById(b.dataset.notes);const was=p.classList.contains('show');$$('.tpop').forEach(x=>x.classList.remove('show'));if(!was)p.classList.add('show')});
+document.addEventListener('click',e=>{if(!e.target.closest('.tpop')&&!e.target.closest('.notesbtn'))$$('.tpop').forEach(x=>x.classList.remove('show'))});
+
+/* ================= STEPPERS ================= */
+$$('.stepper').forEach(sp=>{
+  const steps=$$('.step',sp),nav=$('.stepnav',sp),view=$('.stepview',sp);
+  nav.innerHTML='<button class="btn sm" data-nav="prev">← Back</button><div class="navmid"><div class="steptitle"></div><div class="dots">'+
+    steps.map((s,i)=>'<button class="dot" data-go="'+i+'" title="'+(s.dataset.title||'')+'">'+(i+1)+'</button>').join('')+
+    '</div></div><button class="btn primary sm" data-nav="next">Next →</button>';
+  let cur=0;const paneN=+sp.closest('.pane').id.split('-')[1];
+  function go(i){
+    cur=Math.max(0,Math.min(steps.length-1,i));
+    steps.forEach((s,k)=>s.classList.toggle('on',k===cur));
+    $$('.dot',nav).forEach((d,k)=>{d.classList.toggle('on',k===cur);if(k===cur)d.classList.add('seen')});
+    $('.steptitle',nav).textContent='Step '+(cur+1)+' / '+steps.length+' · '+(steps[cur].dataset.title||'');
+    $('[data-nav=prev]',nav).disabled=cur===0;
+    const last=cur===steps.length-1,nx=$('[data-nav=next]',nav);
+    nx.textContent=last?(paneN<7?'Next stage ⇢':'Done ✓'):'Next →';
+    view.scrollTop=0;
+  }
+  nav.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.go!==undefined)go(+b.dataset.go);
+    else if(b.dataset.nav==='prev')go(cur-1);
+    else if(b.dataset.nav==='next'){if(cur===steps.length-1){if(paneN<7)openTab(paneN+1)}else go(cur+1)}
+  });
+  go(0);
+});
+
+/* ================= GLOBAL BUTTON ACTIONS ================= */
+function playFrag(spec){
+  const [id,vid,s,e]=spec.split('|');const f=document.getElementById(id);if(!f)return;
+  f.src='https://www.youtube-nocookie.com/embed/'+vid+'?rel=0&modestbranding=1&autoplay=1&start='+s+(e?'&end='+e:'');
+}
+document.addEventListener('click',e=>{
+  const fr=e.target.closest('[data-frag]');if(fr){playFrag(fr.dataset.frag);return}
+  const sy=e.target.closest('[data-say]');if(sy){speak(sy.dataset.say);return}
+  const tg=e.target.closest('.tog');
+  if(tg){
+    if(tg.dataset.single){$$('.tog[data-group="'+tg.dataset.group+'"]').forEach(x=>{if(x!==tg)x.classList.remove('on')})}
+    tg.classList.toggle('on');
+    if(tg.dataset.key){store.tog=store.tog||{};store.tog[tg.dataset.key]=tg.classList.contains('on');save()}
+  }
+});
+
+/* ================= WIDGETS ================= */
+/* Quiz runner: one question at a time, instant feedback */
+function Quiz(el,items,o={}){
+  if(typeof el==='string')el=document.getElementById(el);
+  let i=0,score=0,done=false;
+  const P=items.map(it=>Object.assign({},it,{sh:o.keepOrder?it.opts.map((_,j)=>j):shuffle(it.opts.map((_,j)=>j))}));
+  function render(){
+    if(i>=P.length){
+      const n=P.length;
+      el.innerHTML='<div class="qend"><div class="big">'+score+' / '+n+'</div><div>'+(score===n?'Flawless 🎉':score>=n*.6?'Solid — one more look at the tricky ones?':'Worth another round')+'</div><button class="btn sm" data-q="retry">↺ Try again</button></div>';return}
+    const it=P[i];done=false;
+    el.innerHTML='<div class="qhead"><span>'+(o.label||'QUESTION')+' '+(i+1)+' / '+P.length+'</span><span class="qs">✓ '+score+'</span></div>'+
+      (it.say?'<button class="btn dark sm" data-q="say" style="margin-bottom:4px">🔊 Listen</button>':'')+
+      '<div class="qtext">'+it.q+'</div><div class="olist'+(o.cols?' cols':'')+'">'+
+      it.sh.map(j=>'<button class="o" data-j="'+j+'">'+it.opts[j]+'</button>').join('')+'</div>'+
+      '<div class="fb"></div><div class="qfoot"><span>'+(it.hint?'<button class="hintbtn" data-q="hint">💡 Hint</button>':'')+'</span>'+
+      '<button class="btn primary sm" data-q="next">'+(i===P.length-1?'Finish':'Next →')+'</button></div>';
+  }
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||!el.contains(b))return;
+    e.stopPropagation();
+    const it=P[i];
+    if(b.classList.contains('o')){
+      if(done)return;done=true;const j=+b.dataset.j;
+      $$('.o',el).forEach(x=>{x.disabled=true;if(+x.dataset.j===it.a)x.classList.add('ok')});
+      if(j===it.a)score++;else b.classList.add('bad');
+      $('.fb',el).innerHTML=(j===it.a?'✅ ':'❌ ')+(it.why||'');
+      $('.qs',el).textContent='✓ '+score;return}
+    const q=b.dataset.q;
+    if(q==='next'){i++;render()}
+    else if(q==='retry'){i=0;score=0;render()}
+    else if(q==='hint'){$('.fb',el).innerHTML='💡 '+it.hint}
+    else if(q==='say'){speak(it.say)}
+  });
+  render();
+}
+/* Match pairs, optional rounds */
+function Match(el,rounds,o={}){
+  if(typeof el==='string')el=document.getElementById(el);
+  let r=0,sel=null,got=0;
+  function render(){
+    const pairs=rounds[r];got=0;sel=null;
+    const L=shuffle(pairs.map((p,k)=>[p[0],k])),R=shuffle(pairs.map((p,k)=>[p[1],k]));
+    el.innerHTML='<div class="qhead"><span>'+(rounds.length>1?'ROUND '+(r+1)+' / '+rounds.length:'MATCH THE PAIRS')+'</span><span class="mc">0 / '+pairs.length+'</span></div>'+
+      '<div class="mgrid"><div>'+L.map(x=>'<button class="mt" data-side="L" data-k="'+x[1]+'">'+x[0]+'</button>').join('')+'</div><div>'+
+      R.map(x=>'<button class="mt" data-side="R" data-k="'+x[1]+'">'+x[0]+'</button>').join('')+'</div></div>'+
+      '<div class="fb"></div><div class="qfoot"><button class="btn sm" data-m="reset">↺ Shuffle</button>'+
+      (rounds.length>1?'<button class="btn primary sm" data-m="next">'+(r<rounds.length-1?'Round '+(r+2)+' →':'↺ Round 1')+'</button>':'<span></span>')+'</div>';
+  }
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||!el.contains(b))return;e.stopPropagation();
+    if(b.dataset.m==='reset'){render();return}
+    if(b.dataset.m==='next'){r=(r+1)%rounds.length;render();return}
+    if(!b.classList.contains('mt')||b.classList.contains('ok'))return;
+    if(!sel||sel.dataset.side===b.dataset.side){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');return}
+    if(sel.dataset.k===b.dataset.k){
+      [sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});got++;
+      $('.mc',el).textContent=got+' / '+rounds[r].length;
+      $('.fb',el).innerHTML=got===rounds[r].length?'🎉 All matched! Say each full phrase aloud.':'✅ “'+(sel.dataset.side==='L'?sel:b).textContent+' '+(sel.dataset.side==='L'?b:sel).textContent+'”';
+      if(o.say)speak((sel.dataset.side==='L'?sel:b).textContent+' '+(sel.dataset.side==='L'?b:sel).textContent);
+    }else{
+      const bad=b;bad.classList.add('bad');sel.classList.remove('sel');
+      $('.fb',el).innerHTML='❌ Not a pair — try again.';setTimeout(()=>bad.classList.remove('bad'),500);
+    }
+    sel=null;
+  });
+  render();
+}
+/* Sort rows into labelled categories */
+function Sort(el,rows,labels){
+  if(typeof el==='string')el=document.getElementById(el);
+  el.innerHTML=rows.map((r,i)=>'<div class="srow"><p>'+r.t+'</p><div class="sbtns">'+labels.map(l=>'<button class="sb" data-i="'+i+'" data-v="'+l[0]+'">'+l[1]+'</button>').join('')+'</div></div><div class="sexp"></div>').join('')+
+    '<div class="qfoot"><span class="result"></span><span class="row"><button class="btn sm" data-s="reset">↺</button><button class="btn primary sm" data-s="check">✅ Check</button></span></div>';
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||!el.contains(b))return;e.stopPropagation();
+    if(b.classList.contains('sb')){$$('.sb[data-i="'+b.dataset.i+'"]',el).forEach(x=>x.classList.remove('sel','right','wrongpick'));b.classList.add('sel');return}
+    if(b.dataset.s==='reset'){$$('.sb',el).forEach(x=>x.classList.remove('sel','right','wrongpick'));$$('.sexp',el).forEach(x=>x.classList.remove('show'));$('.result',el).textContent='';return}
+    if(b.dataset.s==='check'){
+      let ok=0;const exps=$$('.sexp',el);
+      rows.forEach((r,i)=>{const pick=$('.sb.sel[data-i="'+i+'"]',el);
+        $$('.sb[data-i="'+i+'"]',el).forEach(x=>{x.classList.remove('right','wrongpick');if(x.dataset.v===r.v)x.classList.add('right');else if(x===pick)x.classList.add('wrongpick')});
+        if(pick&&pick.dataset.v===r.v)ok++;
+        if(r.e){exps[i].textContent='→ '+r.e;exps[i].classList.add('show')}});
+      const res=$('.result',el);res.textContent=ok+' / '+rows.length+(ok===rows.length?' 🎉':'');res.className='result '+(ok===rows.length?'ok':'no');
+    }
+  });
+}
+/* Order chips */
+function Order(el,items){
+  if(typeof el==='string')el=document.getElementById(el);
+  let pool,ans;
+  function reset(){pool=shuffle(items.map((_,k)=>k));ans=[];render()}
+  function render(res){
+    el.innerHTML='<div class="obox ans">'+(ans.length?ans.map((k,p)=>'<button class="ochip'+(res?(k===p?' good':' badpos'):'')+'" data-a="'+p+'">'+(p+1)+'. '+items[k]+'</button>').join(''):'<span class="ph">Tap the pieces below in the right order…</span>')+'</div>'+
+      '<div class="obox">'+(pool.length?pool.map(k=>'<button class="ochip" data-p="'+k+'">'+items[k]+'</button>').join(''):'<span class="ph">✓ all placed</span>')+'</div>'+
+      '<div class="qfoot"><span class="result'+(res?(res.ok?' ok':' no'):'')+'">'+(res?(res.ok?'✅ Perfect order!':'❌ Green = right place. Tap a chip to move it back.'):'')+'</span><span class="row"><button class="btn sm" data-o="reset">↺</button><button class="btn primary sm" data-o="check">✅ Check</button></span></div>';
+  }
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||!el.contains(b))return;e.stopPropagation();
+    if(b.dataset.p!==undefined){const k=+b.dataset.p;pool=pool.filter(x=>x!==k);ans.push(k);render()}
+    else if(b.dataset.a!==undefined){const k=ans[+b.dataset.a];ans.splice(+b.dataset.a,1);pool.push(k);render()}
+    else if(b.dataset.o==='reset')reset();
+    else if(b.dataset.o==='check')render({ok:ans.length===items.length&&ans.every((k,p)=>k===p)});
+  });
+  reset();
+}
+/* Spot the mistake: one clickable wrong token marked [[...]] */
+function Spot(el,items){
+  if(typeof el==='string')el=document.getElementById(el);
+  let i=0,score=0,done=false;
+  function render(){
+    if(i>=items.length){el.innerHTML='<div class="qend"><div class="big">'+score+' / '+items.length+'</div><div>'+(score===items.length?'Eagle eye 🦅':'Good — the traps were sneaky')+'</div><button class="btn sm" data-sp="retry">↺ Try again</button></div>';return}
+    done=false;const it=items[i];
+    const html=it.s.split(/(\[\[.*?\]\])/).map(part=>{
+      if(part.startsWith('[['))return '<span class="tok" data-w="1">'+part.slice(2,-2)+'</span>';
+      return part.split(/(\s+)/).map(w=>w.trim()?'<span class="tok" data-w="0">'+w+'</span>':w).join('');
+    }).join('');
+    el.innerHTML='<div class="qhead"><span>SENTENCE '+(i+1)+' / '+items.length+'</span><span class="qs">✓ '+score+'</span></div><div class="spot">'+html+'</div><div class="fb"></div><div class="qfoot"><button class="hintbtn" data-sp="hint">💡 Hint</button><button class="btn primary sm" data-sp="next">'+(i===items.length-1?'Finish':'Next →')+'</button></div>';
+  }
+  el.addEventListener('click',e=>{
+    const t=e.target.closest('.tok,button');if(!t||!el.contains(t))return;e.stopPropagation();
+    const it=items[i];
+    if(t.classList.contains('tok')){
+      if(done)return;done=true;const right=t.dataset.w==='1';const w=$('.tok[data-w="1"]',el);
+      if(right)score++;else t.classList.add('miss');
+      w.classList.add('ok');w.insertAdjacentHTML('afterend','<span class="fix">'+it.fix+'</span>');
+      $('.fb',el).innerHTML=(right?'✅ ':'❌ The mistake was “'+w.textContent+'”. ')+it.why;$('.qs',el).textContent='✓ '+score;return}
+    const a=t.dataset.sp;
+    if(a==='next'){i++;render()}else if(a==='retry'){i=0;score=0;render()}else if(a==='hint'&&!done){$('.fb',el).innerHTML='💡 '+it.hint}
+  });
+  render();
+}
+/* Discussion cards */
+function Cards(el,items){
+  if(typeof el==='string')el=document.getElementById(el);
+  let i=0;
+  function render(){const it=items[i];
+    el.innerHTML='<div class="dcard"><div class="num">QUESTION '+(i+1)+' / '+items.length+'</div><div class="dq">'+it.q+'</div><div class="dideas">💡 '+it.ideas+'</div></div>'+
+      '<div class="qfoot"><span class="row"><button class="btn sm" data-c="prev">←</button><button class="btn sm" data-c="next">→</button><button class="btn sm" data-c="rand">🎲 Random</button></span><button class="hintbtn" data-c="ideas">💡 Ideas</button></div>'}
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!el.contains(b))return;e.stopPropagation();
+    const c=b.dataset.c;
+    if(c==='prev'){i=(i-1+items.length)%items.length;render()}
+    else if(c==='next'){i=(i+1)%items.length;render()}
+    else if(c==='rand'){let n;do{n=Math.floor(Math.random()*items.length)}while(n===i&&items.length>1);i=n;render()}
+    else if(c==='ideas'){$('.dideas',el).classList.toggle('show')}});
+  render();
+}
+
+/* ================= 01 LEAD-IN ================= */
+Cards('discCards',[
+ {q:'Why do some languages sound “beautiful” and others “harsh” to outsiders — is it the sounds themselves or our stereotypes?',ideas:'films and villains · politics · melody vs consonants · familiarity'},
+ {q:'We can often recognise a language without understanding a single word. What exactly are we recognising?',ideas:'rhythm · intonation · typical sounds · speed · gestures'},
+ {q:'Can a joke ever be fully translated? What gets lost on the way?',ideas:'wordplay · cultural references · timing · subtle nuances'},
+ {q:'Why have attempts to create one world language, like Esperanto, failed so far?',ideas:'no culture behind it · no native speakers · politics · English already won'},
+ {q:'Will AI translators make learning foreign languages unnecessary in twenty years?',ideas:'speed vs depth · trust · relationships · thinking in another language'},
+ {q:'Languages are disappearing faster than ever. Is that a natural process — or a loss worth fighting?',ideas:'globalisation · identity · knowledge stored in languages · who decides'}
+]);
+const LANGS=[
+ {name:'Arabic',code:'ar-SA',text:'مرحباً! الطقس جميل جداً اليوم. هل نذهب في نزهة معاً؟',feature:'Deep throat consonants (ع، ح، ق) — sounds “from the chest”, with a strong, emphatic rhythm.'},
+ {name:'Japanese',code:'ja-JP',text:'こんにちは！今日はとてもいい天気ですね。一緒に散歩しませんか？',feature:'Even, machine-gun rhythm and almost no consonant clusters.'},
+ {name:'Turkish',code:'tr-TR',text:'Merhaba! Bugün hava çok güzel. Birlikte yürüyüşe çıkalım mı?',feature:'Vowel harmony and long words glued together from suffixes.'},
+ {name:'Hindi',code:'hi-IN',text:'नमस्ते! आज मौसम बहुत अच्छा है। क्या हम साथ में टहलने चलें?',feature:'Curled-back “retroflex” t/d and breathy aspirated kh/gh.'},
+ {name:'Portuguese (Brazil)',code:'pt-BR',text:'Oi! O tempo está lindo hoje. Vamos dar uma volta juntos?',feature:'Nasal vowels (-ão, -em) and open, musical vowels.'},
+ {name:'Korean',code:'ko-KR',text:'안녕하세요! 오늘 날씨가 정말 좋네요. 같이 산책할까요?',feature:'Compact syllables, tense consonants, polite -요 endings.'}
+];
+let round=0,gameScoreVal=0,answered=false,roundOrder=shuffle(LANGS.map((_,k)=>k));
+function renderRound(){
+  answered=false;const correct=LANGS[roundOrder[round]];
+  $('#roundNum').textContent='ROUND '+(round+1)+' / 6';
+  const opts=shuffle([correct].concat(shuffle(LANGS.filter(l=>l!==correct)).slice(0,3)));
+  $('#guessOpts').innerHTML='';
+  opts.forEach(o=>{const b=document.createElement('button');b.className='o';b.textContent=o.name;
+    b.onclick=()=>{if(answered)return;answered=true;
+      $$('#guessOpts .o').forEach(x=>{x.disabled=true;if(x.textContent===correct.name)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+      if(o===correct)gameScoreVal++;$('#gameScore').textContent='Score: '+gameScoreVal+' / '+(round+1);
+      const cb=$('#clueBox');cb.style.display='block';
+      cb.innerHTML=(o===correct?'✅ <b>'+correct.name+'</b> — ':'❌ It was <b>'+correct.name+'</b>. ')+correct.feature;};
+    $('#guessOpts').appendChild(b)});
+  $('#clueBox').style.display='none';
+  $$('.tog[data-group="give"]').forEach(t=>t.classList.remove('on'));
+  $('#nextRound').textContent=round<5?'Next voice →':'See the surprise 🎉';
+}
+$('#playBtn').onclick=()=>{
+  const l=LANGS[roundOrder[round]],cb=$('#clueBox');
+  if(!('speechSynthesis' in window)){cb.style.display='block';cb.innerHTML='🔇 This browser cannot speak. Use the Preply game (Plan A).';return}
+  if(!voices.length)loadVoices();
+  if(voices.length&&!hasVoice(l.code)){cb.style.display='block';cb.innerHTML='🔇 This device has no voice for this language. Guess anyway — or use Preply (Plan A).';return}
+  speak(l.text,l.code);
+};
+$('#nextRound').onclick=()=>{if(round<5){round++;renderRound()}else{$('#gameBox').style.display='none';$('#gameEnd').style.display='block'}};
+$('#replayGame').onclick=()=>{round=0;gameScoreVal=0;roundOrder=shuffle(LANGS.map((_,k)=>k));$('#gameScore').textContent='';$('#gameEnd').style.display='none';$('#gameBox').style.display='block';renderRound()};
+renderRound();
+
+/* ================= 02 VOCABULARY ================= */
+const DECK=[
+ ["pick up on subtle differences","улавливать тонкие различия","Russian speakers pick up on subtle differences between light and dark blue faster."],
+ ["have a distinctive accent","иметь характерный акцент","He has such a distinctive accent that people recognise him on the radio."],
+ ["overcome a language barrier","преодолеть языковой барьер","A simple pidgin helped the tribes of Papua New Guinea overcome the language barrier."],
+ ["bridge the cultural gap","преодолеть культурный разрыв","A good interpreter does more than translate — they bridge the cultural gap."],
+ ["shape our perception","формировать наше восприятие","Boroditsky shows that language can shape our perception of time and space."],
+ ["challenge an assumption","ставить под сомнение предположение","Her experiments challenge the assumption that all humans think alike."],
+ ["be deeply rooted in culture","быть глубоко укоренённым в культуре","Hospitality in the Arab world is deeply rooted in culture."],
+ ["convey subtle nuances","передавать тонкие оттенки смысла","Machine translation still can't convey the subtle nuances of poetry."],
+ ["lose one's linguistic identity","потерять языковую идентичность","Some migrants' children lose their linguistic identity within one generation."],
+ ["facilitate communication","облегчать общение","Esperanto was invented to facilitate communication between ordinary people."],
+ ["acquire a second language","овладеть вторым языком","Children acquire a second language almost effortlessly before the age of five."],
+ ["switch between languages","переключаться между языками","Traders in Dubai switch between languages mid-sentence."]
+];
+let di=0,deck=DECK.slice(),knownN=0,learningN=0;
+function renderCard(){const c=deck[di];
+  $('#frontWord').textContent=c[0];$('#backRu').textContent=c[1];$('#backEx').textContent=c[2];
+  $('#cardNum').textContent='Card '+(di+1)+' / '+deck.length;$('#deckBar').style.width=((di+1)/deck.length*100)+'%';
+  $('#deckStat').textContent='✅ '+knownN+' · 🔁 '+learningN;$('#flipCard').classList.remove('flipped')}
+$('#flipCard').onclick=()=>{const f=$('#flipCard');f.classList.toggle('flipped');if(f.classList.contains('flipped')&&$('#autoSay').checked)setTimeout(()=>speak(deck[di][0]),200)};
+$('#flipBtn').onclick=e=>{e.stopPropagation();$('#flipCard').click()};
+$('#nextCard').onclick=()=>{di=(di+1)%deck.length;renderCard()};
+$('#prevCard').onclick=()=>{di=(di-1+deck.length)%deck.length;renderCard()};
+$('#shuffleBtn').onclick=()=>{deck=shuffle(deck);di=0;renderCard()};
+$('#sayWord').onclick=()=>speak(deck[di][0]);
+$('#knowBtn').onclick=()=>{knownN++;di=(di+1)%deck.length;renderCard()};
+$('#learningBtn').onclick=()=>{learningN++;di=(di+1)%deck.length;renderCard()};
+renderCard();
+
+/* 1 listen & meaning */
+Quiz('vqListen',shuffle(DECK).slice(0,6).map(d=>{const others=shuffle(DECK.filter(x=>x!==d)).slice(0,3).map(x=>x[1]);
+  return {q:'Which meaning did you hear?',say:d[0],hint:'The phrase: <b>'+d[0]+'</b>',opts:[d[1]].concat(others),a:0,why:'<b>'+d[0]+'</b> — '+d[1]}}),{label:'LISTEN'});
+/* 2 gap */
+Quiz('vqGap',[
+ {q:'Simultaneous interpreters don\'t just translate words — their real job is to ___.',opts:['bridge the cultural gap','lose their linguistic identity','have a distinctive accent','acquire a second language'],a:0,why:'Interpreters connect two cultures → <b>bridge the cultural gap</b>.'},
+ {q:'A simple pidgin finally helped the tribes of Papua New Guinea ___ that had kept them apart.',opts:['overcome the language barrier','convey the subtle nuances','shape the perception','switch between languages'],a:0,why:'Only a <i>barrier</i> can keep people apart.'},
+ {q:'Machine translation still fails to ___ that make poetry worth reading.',opts:['convey the subtle nuances','overcome the language barrier','facilitate communication','bridge the cultural gap'],a:0,why:'“…nuances <b>that make</b> poetry…” — plural noun + meaning fit.'},
+ {q:'When film villains always speak with a foreign accent, it quietly ___ of who is trustworthy.',opts:['shapes our perception','shape our perception','challenges an assumption','facilitates communication'],a:0,why:'Subject “it” → <b>shapes</b>; “perception <b>of</b> who…”.'},
+ {q:'Hospitality in the Arab world isn\'t just good manners — it ___.',opts:['is deeply rooted in culture','deeply roots in culture','is deep rooted culture','has a distinctive accent'],a:0,why:'Passive form: <b>be deeply rooted in</b>.'},
+ {q:'Boroditsky\'s experiments ___ that all humans think alike.',opts:['challenge the assumption','overcome the assumption','facilitate the assumption','acquire the assumption'],a:0,why:'We <b>challenge</b> an assumption — question it.'},
+ {q:'After ten years abroad, he was afraid of ___.',opts:['losing his linguistic identity','lose his linguistic identity','losing his linguistic identification','missing his language identity'],a:0,why:'After a preposition → <b>-ing</b>; the noun is <b>identity</b>.'},
+ {q:'Bilingual children ___ mid-sentence without even noticing.',opts:['switch between languages','change between languages','switch among the language','swap with languages'],a:0,why:'Fixed phrase: <b>switch between languages</b>.'}
+],{label:'SENTENCE'});
+/* 3 match */
+Match('vqMatch',[
+ [["pick up on","subtle differences"],["have","a distinctive accent"],["overcome","a language barrier"],["challenge","an assumption"],["switch","between languages"],["facilitate","communication"]],
+ [["bridge","the cultural gap"],["be deeply rooted","in culture"],["convey","subtle nuances"],["lose","one's linguistic identity"],["acquire","a second language"],["shape","our perception"]]
+],{say:true});
+/* 4 odd one out */
+Quiz('vqOdd',[
+ {q:'Which verb does NOT go with <i>a language barrier</i>?',opts:['make','overcome','break down','get past'],a:0,why:'We <b>overcome / break down / get past</b> a barrier — never “make” one in this sense.'},
+ {q:'Which verb does NOT go with <i>a second language</i>?',opts:['do','acquire','pick up','master'],a:0,why:'You can’t “do” a language. <b>Acquire / pick up / master</b> are all natural.'},
+ {q:'Which verb does NOT go with <i>an assumption</i>?',opts:['say','challenge','question','make'],a:0,why:'You <b>make</b> an assumption and <b>challenge / question</b> it. You don’t “say” one.'},
+ {q:'Which verb does NOT go with <i>the cultural gap</i>?',opts:['build','bridge','close','narrow'],a:0,why:'A gap is <b>bridged / closed / narrowed</b>. “Build a gap” makes no sense.'},
+ {q:'Which verb does NOT go with <i>subtle nuances</i>?',opts:['talk','convey','capture','pick up on'],a:0,why:'“Talk” needs <i>about</i>. <b>Convey / capture / pick up on</b> nuances.'},
+ {q:'Which adjective does NOT go with <i>accent</i>?',opts:['hard','distinctive','strong','thick'],a:0,why:'“Hard accent” is a calque from Russian. Use <b>strong / thick / heavy</b>.'},
+ {q:'Which verb does NOT go with <i>communication</i>?',opts:['make','facilitate','improve','hinder'],a:0,why:'<b>Facilitate / improve / hinder</b> communication. “Make communication” isn’t natural.'},
+ {q:'Which word does NOT fit <i>deeply ___ in culture</i>?',opts:['planted','rooted','embedded','ingrained'],a:0,why:'Customs are <b>rooted / embedded / ingrained</b> — not “planted”.'}
+],{label:'ITEM',cols:true});
+/* 5 spot */
+Spot('vqSpot',[
+ {s:'Russian speakers [[catch]] up on subtle differences between light and dark blue.',fix:'pick',why:'<b>pick up on</b> = notice. “Catch up on” means to do something you missed.',hint:'Look at the phrasal verb.'},
+ {s:'My cousin has a very [[distinguished]] accent — you can tell at once that he is from Glasgow.',fix:'distinctive',why:'<b>distinctive</b> = easy to recognise; <i>distinguished</i> = respected, famous.',hint:'A false friend.'},
+ {s:'Children [[gain]] a second language almost effortlessly before the age of five.',fix:'acquire',why:'Linguists say <b>acquire</b> a language.',hint:'Look at the verb before “a second language”.'},
+ {s:'A good translator knows how to [[build]] the cultural gap between two nations.',fix:'bridge',why:'You <b>bridge</b> a gap, like building a bridge over a river.',hint:'Think of a river between two banks.'},
+ {s:'Politeness in Japanese is deeply [[rooting]] in culture.',fix:'rooted',why:'Passive adjective: <b>be deeply rooted in</b>.',hint:'Look at the form, not the meaning.'},
+ {s:'Boroditsky\'s research [[challenges to]] the assumption that thought is universal.',fix:'challenges',why:'<b>challenge</b> is transitive — no “to”.',hint:'A small extra word.'}
+]);
+/* 6 translation */
+Quiz('vqTrans',[
+ {q:'«Он легко переключается между тремя языками.»',opts:['He switches between three languages with ease.','He easily switches from three languages.','He easily changes between three languages.'],a:0,why:'<b>switch between</b> + <i>with ease</i> — natural and precise.'},
+ {q:'«Язык формирует наше восприятие мира.»',opts:['Language shapes our perception of the world.','Language forms our perception about the world.','Language shapes our perceiving of world.'],a:0,why:'<b>shape our perception of</b> — “forms … about” is a calque.'},
+ {q:'«Нам удалось преодолеть языковой барьер.»',opts:['We managed to overcome the language barrier.','We managed to overpass the language barrier.','We succeeded to overcome the language barrier.'],a:0,why:'<b>manage to</b> + <b>overcome</b>. “Succeed” takes <i>in -ing</i>.'},
+ {q:'«Эта традиция глубоко укоренена в культуре.»',opts:['This tradition is deeply rooted in the culture.','This tradition is deeply rooting in culture.','This tradition deeply roots into the culture.'],a:0,why:'Passive: <b>is deeply rooted in</b>.'},
+ {q:'«Перевод не передаёт тонких оттенков смысла.»',opts:['The translation fails to convey the subtle nuances.','The translation doesn\'t transmit thin shades of sense.','The translation doesn\'t pass subtle nuances.'],a:0,why:'<b>convey subtle nuances</b> — “thin shades of sense” is word-for-word Russian.'},
+ {q:'«Она боится потерять свою языковую идентичность.»',opts:['She is afraid of losing her linguistic identity.','She is afraid to lose her language identification.','She fears of losing her linguistic identity.'],a:0,why:'<b>afraid of losing</b> + <b>linguistic identity</b>. “Fear” takes no “of”.'}
+],{label:'SENTENCE'});
+
+/* ================= 03 ACCENT ================= */
+const CLUES=['rolled /r/','“r” after vowels pronounced','dropped /h/','glottal stop: “wa’er”','flat “a” in bath','“day” sounds like “die”','rising tone at the end','syllable-timed rhythm','retroflex t / d','vowels sound “clipped”'];
+$('#clueChips').innerHTML=CLUES.map((c,i)=>'<span class="tog" data-key="clue'+i+'">'+c+'</span>').join('');
+$$('#clueChips .tog').forEach(t=>{if(store.tog&&store.tog[t.dataset.key])t.classList.add('on')});
+const POLLS=['“An accent tells you how educated a person is.”','“Everyone has an accent — there is no accentless English.”','“I would trust a doctor with a strong accent less.”'];
+$('#polls').innerHTML=POLLS.map((p,i)=>'<div class="qbox"><p>'+(i+1)+'. '+p+'</p>'+['Agree','Disagree','It depends'].map(o=>'<button class="poll" data-p="'+i+'">'+o+'</button>').join('')+'</div>').join('');
+$$('.poll').forEach(b=>b.onclick=()=>{$$('.poll[data-p="'+b.dataset.p+'"]').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+
+/* ================= 04 NAS ================= */
+const PRED=[
+ {q:'A video called “The Simplest Language” will mostly be about…',opts:['Esperanto','a pidgin in Papua New Guinea','sign language','emoji']},
+ {q:'Will Nas be FOR or AGAINST one world language?',opts:['Clearly for','Clearly against','For it, with doubts']},
+ {q:'One country in the video has 800+ languages. My guess:',opts:['Papua New Guinea','Indonesia','Nigeria','India']}
+];
+$('#predictions').innerHTML=PRED.map((d,i)=>'<div class="qbox"><p>'+d.q+'</p>'+d.opts.map(o=>'<span class="tog" data-group="pred'+i+'" data-single="1">'+o+'</span>').join('')+'</div>').join('');
+const LFOR=['the Tower of Babel','“800 tribes, 800 languages”','a simple English called pidgin','Esperanto','150 hours vs 2,000 hours','“bigger than the Tower of Babel”'];
+$('#listenFors').innerHTML=LFOR.map(t=>'<span class="tog good lf" style="display:inline-block;margin:4px 4px 0 0;padding:8px 13px;font-size:13px">'+t+'</span>').join('');
+$('#listenFors').addEventListener('click',()=>setTimeout(()=>{$('#lfCount').textContent=$$('#listenFors .tog.on').length+' / 6 heard'},0));
+Quiz('vidQs',[
+ {q:'What story does the video open with?',opts:['The Tower of Babel','Noah\'s Ark','Romeo and Juliet'],a:0,why:'Babel: one language → God “punishes” humanity with many.',hint:'A very old story about a very tall tower.'},
+ {q:'Why does Nas call many languages “risky”?',opts:['The more languages we have, the less we can talk to each other','They are hard to spell','They are full of irregular verbs'],a:0,why:'His central claim — the one this lesson argues with.'},
+ {q:'What finally let Papua New Guinea\'s tribes communicate?',opts:['A simple form of English called pidgin','Professional translators','Learning Japanese'],a:0,why:'Pidgin — the “simplest language” of the title.'},
+ {q:'Esperanto vs German — the video\'s numbers:',opts:['150 hours vs 2,000 hours','15 hours vs 200 hours','500 hours vs 500 hours'],a:0,why:'“Ten times simpler” — worth fact-checking.'},
+ {q:'Nas ends with the idea that one shared language would let us…',opts:['build something bigger than the Tower of Babel','stop learning anything','translate books automatically'],a:0,why:'His punchline — and a perfect debate springboard.'}
+]);
+Sort('nasSort',[
+ {t:'The Tower of Babel story',v:'story',e:'A myth — it explains, but proves nothing.'},
+ {t:'800 tribes in Papua New Guinea used pidgin to communicate',v:'evid',e:'A real case — but pidgin was added; it didn\'t replace their languages.'},
+ {t:'Esperanto: 150 hours vs 2,000 for German',v:'evid',e:'Data — but who measured it? Check the source.'},
+ {t:'“Together we could build something bigger than Babel”',v:'story',e:'Rhetoric — inspiring, not evidence.'}
+],[['evid','Evidence'],['story','Storytelling']]);
+
+/* ================= 05 TED ================= */
+const CHAPS=[['0:00','Intro',0,103,0],['1:43','Second soul?',103,151,1],['2:31','Space',151,280,2],['4:40','Time',280,351,2],['5:51','Numbers',351,407,1],['6:47','Colour',407,482,2],['8:02','Gender',482,543,2],['9:03','Blame & memory',543,660,1],['≈11:00','Five effects',655,760,1],['≈12:30','Bad news & finale',745,850,1]];
+$('#tedChapters').innerHTML=CHAPS.map(c=>'<button class="chap'+(c[4]===1?' new':c[4]===2?' seen':'')+'" data-frag="tedPlayer|RKK7wGAYP6k|'+c[2]+'|'+c[3]+'">'+(c[4]===1?'<span class="t-only">★ </span>':'')+c[0]+' '+c[1]+'</button>').join('');
+Quiz('tedRecall',[
+ {q:'Kuuk Thaayorre speakers say “hello” by asking…',opts:['“Which way are you going?”','“How old are you?”','“Where are you from?”'],a:0,why:'Everything is north / south / east / west — even greetings.'},
+ {q:'Russian has <i>goluboy</i> and <i>siniy</i>. In the lab, Russian speakers were…',opts:['faster at telling light and dark blue apart','unable to see the difference','slower than English speakers'],a:0,why:'Two words → a faster eye for the boundary.'},
+ {q:'“Bridge” is feminine in German. German speakers more often call bridges…',opts:['beautiful, elegant','strong, long','old, boring'],a:0,why:'Spanish speakers (masculine “puente”) said “strong, long”.'}
+],{label:'FLASHBACK'});
+Quiz('tedA1',[
+ {q:'How do most of us find out how many penguins there are?',opts:['We count them — each one gets a number','We estimate by the size of the group','We compare them with a picture'],a:0,why:'“You named each one with a number, and the last number you said was the number of penguins.”'},
+ {q:'Boroditsky calls counting…',opts:['a little linguistic trick','an instinct we are born with','a gift only some people have'],a:0,why:'“A little linguistic trick” — taught to us as kids.'},
+ {q:'Some languages have no words like “seven” or “eight”. Their speakers…',opts:['have trouble keeping track of exact quantities','count on their fingers instead','are better at estimating'],a:0,why:'Without number words, matching 8 penguins to 8 ducks becomes hard.'}
+],{label:'QUESTION'});
+Sort('tedA2sort',[
+ {t:'“He broke the vase.”',v:'en'},
+ {t:'“The vase broke itself.”',v:'es'},
+ {t:'“I broke my arm.” (an accident)',v:'en'},
+ {t:'“The vase broke.” (an accident)',v:'es'}
+],[['en','English'],['es','Spanish']]);
+Quiz('tedA2',[
+ {q:'After seeing the same accident, English speakers better remember…',opts:['who did it','that it was an accident','what the vase looked like'],a:0,why:'English makes you say “<b>He</b> did it”.'},
+ {q:'When people heard “He broke the vase” (not “The vase broke”), they…',opts:['blamed and punished the person more','remembered the event less','felt sorry for him'],a:0,why:'Even though they watched the video themselves!'},
+ {q:'Why does this matter outside the lab?',opts:['eyewitness testimony and justice','advertising','spelling reform'],a:0,why:'Language guides how we judge events — even in court.'}
+],{label:'QUESTION'});
+Quiz('tedA3',[
+ {q:'How fast are we losing languages?',opts:['about one a week','about one a year','about one a day'],a:0,why:'“We’re losing about one language a week.”'},
+ {q:'By some estimates, in the next hundred years we will lose…',opts:['half of the world\'s languages','a quarter of them','almost all of them'],a:0,why:'Half — gone within a century.'},
+ {q:'Most of what science knows about the mind is based on…',opts:['American English-speaking undergraduates','speakers of many different languages','children under five'],a:0,why:'“That excludes almost all humans” — so our science is narrow and biased.'}
+],{label:'QUESTION'});
+Order('tedA3order',['“Why do I think the way that I do?”','“How could I think differently?”','“What thoughts do I wish to create?”']);
+Match('tedMatch',[[["BIG effects","space & time — different coordinate frames"],["DEEP effects","number words — open up mathematics"],["EARLY effects","colour — tiny perceptual decisions"],["BROAD effects","grammatical gender — anything named by a noun"],["PERSONAL effects","blame, punishment, eyewitness memory"]]]);
+Sort('tedTF',[
+ {t:'Charlemagne said that a second language is a second soul.',v:'T',e:'“To have a second language is to have a second soul.”'},
+ {t:'Juliet\'s rose quote supports the idea that language creates reality.',v:'F',e:'The opposite: a rose smells the same under any name.'},
+ {t:'Until recently there was no scientific data on this question.',v:'T',e:'Labs have only recently started collecting data.'},
+ {t:'The audience pointed southeast very accurately.',v:'F',e:'“The accuracy in this room was not very high.”'},
+ {t:'Arabic or Hebrew speakers might lay out time from right to left.',v:'T',e:'It follows the writing direction.'},
+ {t:'Boroditsky tested Arabic speakers\' sense of time in her own lab.',v:'N',e:'She mentions Arabic but describes no study of her own.'}
+],[['T','True'],['F','False'],['N','Not said']]);
+Sort('tedVs',[
+ {t:'“The more languages we have, the less we can talk to each other.”',v:'nas'},
+ {t:'“Human minds have invented not one cognitive universe, but 7,000.”',v:'bor'},
+ {t:'“Losing a language a week is a tragedy.”',v:'bor'},
+ {t:'“Esperanto is ten times easier than German.”',v:'nas'},
+ {t:'“Linguistic diversity shows how flexible the human mind is.”',v:'bor'}
+],[['nas','Nas'],['bor','Boroditsky']]);
+
+/* ================= 06 GRAMMAR ================= */
+Quiz('grQs',[
+ {q:'If Esperanto ___ the world\'s second language in 1900, English ___ so dominant today.',opts:['had become … wouldn\'t be','became … wouldn\'t be','had become … wouldn\'t have been'],a:0,why:'Past cause (1900) → present result (today) = mixed.',hint:'Two time markers: 1900 and today.'},
+ {q:'If English ___ us to say who did it, English speakers ___ so quick to blame.',opts:['didn\'t require … wouldn\'t be','hadn\'t required … wouldn\'t have been','doesn\'t require … won\'t be'],a:0,why:'A general present situation → 2nd conditional.',hint:'Is this about one moment in the past?'},
+ {q:'If you ___ Japanese before you were five, you ___ every sound in it now.',opts:['had picked up … would hear','picked up … would have heard','will pick up … hear'],a:0,why:'Past (before five) → present ability (now) = mixed.',hint:'“before you were five” vs “now”.'},
+ {q:'If the Kuuk Thaayorre ___ words for “left” and “right”, they ___ such brilliant navigators.',opts:['used … wouldn\'t be','would use … wouldn\'t be','use … won\'t be'],a:0,why:'A present, unreal state → 2nd conditional.',hint:'Their language now, their skill now.'},
+ {q:'If the last two Ayapaneco speakers ___ talking, the language ___ endangered now.',opts:['hadn\'t stopped … wouldn\'t be','didn\'t stop … wouldn\'t have been','hadn\'t stopped … wouldn\'t have been'],a:0,why:'They stopped in the past → danger now = mixed.',hint:'Past event, present result.'}
+],{keepOrder:false});
+Quiz('grEnd',[
+ {q:'If Russian didn\'t have two words for blue, …',opts:['Russian speakers wouldn\'t be faster at telling the blues apart.','Russian speakers won\'t be faster at telling the blues apart.','Russian speakers hadn\'t been faster at telling the blues apart.'],a:0,why:'Present unreal → <b>would + V</b> (2nd).'},
+ {q:'If the Kuuk Thaayorre had grown up with “left” and “right”, …',opts:['they wouldn\'t be such good navigators today.','they won\'t be such good navigators today.','they weren\'t such good navigators today.'],a:0,why:'Past cause → present result (<i>today</i>) = mixed.'},
+ {q:'If Esperanto had caught on in 1900, …',opts:['we would probably all be learning it at school now.','we will probably learn it at school now.','we probably learn it at school now.'],a:0,why:'Past cause → present result = mixed.'},
+ {q:'If we lost half of the world\'s languages, …',opts:['we would lose half of humanity\'s “cognitive universes”.','we lost half of humanity\'s “cognitive universes”.','we will have lost half of humanity\'s “cognitive universes”.'],a:0,why:'Hypothetical present/future → 2nd conditional.'},
+ {q:'If science weren\'t based mostly on American students, …',opts:['our picture of the human mind would be far less narrow.','our picture of the human mind is far less narrow.','our picture of the human mind will be far less narrow.'],a:0,why:'<i>weren\'t</i> → <b>would be</b> (2nd).'}
+],{label:'SENTENCE'});
+const DEB=[
+ {tag:'Type 2',t:'Would the world be better off with a single universal language?'},
+ {tag:'Culture',t:'Can you truly understand a culture without speaking its language?'},
+ {tag:'Accent',t:'Does having an accent affect someone\'s credibility?'},
+ {tag:'Identity',t:'Do you feel like a different person when speaking another language?'},
+ {tag:'Arabic',t:'Has learning Arabic changed the way you think about language?'},
+ {tag:'Type 3 / Mixed',t:'If English had never become a global language, what would the world look like today?'}
+];
+$('#debGrid').innerHTML=DEB.map((d,i)=>'<div class="debq" data-d="'+i+'"><span class="tag">'+d.tag+'</span>'+d.t+'</div>').join('');
+function spotDeb(n){$$('.debq').forEach(x=>{if(x.classList.contains('spot'))x.classList.add('used');x.classList.remove('spot')});$$('.debq')[n].classList.add('spot');$('#debPick').textContent='Question '+(n+1)+' — go!'}
+$$('.debq').forEach(c=>c.onclick=()=>spotDeb(+c.dataset.d));
+$('#spinDeb').onclick=()=>{const free=$$('.debq').map((x,i)=>[x,i]).filter(p=>!p[0].classList.contains('used')&&!p[0].classList.contains('spot'));
+  const pool=free.length?free:$$('.debq').map((x,i)=>[x,i]);if(!free.length)$$('.debq').forEach(x=>x.classList.remove('used'));
+  spotDeb(pool[Math.floor(Math.random()*pool.length)][1])};
+
+/* ================= 07 EXIT ================= */
+const TOPICS=['“One world, one language?” — argue FOR or AGAINST. Use Nas’s evidence and Boroditsky’s.','“When a language dies, a way of thinking dies.” — agree or disagree?','“Accentism” — is judging people by their accent the last acceptable prejudice?'];
+let lastTopic=-1;
+$('#spinTopic').onclick=()=>{let n;do{n=Math.floor(Math.random()*TOPICS.length)}while(n===lastTopic);lastTopic=n;$('#topicBox').innerHTML='<b>Your topic:</b> '+TOPICS[n]};
+$('#exprGrid').innerHTML=DECK.map(d=>'<button class="expr">'+d[0]+'</button>').join('');
+$$('.expr').forEach(b=>b.onclick=()=>{b.classList.toggle('on');const n=$$('.expr.on').length;
+  $('#exprCount').textContent=n+' / 5';
+  $('#exprMsg').innerHTML=n>=5?'✅ <b>Five+</b> — exit ticket passed. Now land the punchline!':'Five or more = exit ticket passed. ('+n+' so far)';
+  $('#exprMsg').style.color=n>=5?'#16a34a':''});
+let tLeft=120,tInt=null;
+function tFace(){const m=Math.floor(tLeft/60),s=tLeft%60,el=$('#timerFace');el.textContent=m+':'+(s<10?'0':'')+s;el.classList.toggle('warn',tLeft<=30)}
+$('#tStart').onclick=()=>{if(tInt)return;tInt=setInterval(()=>{tLeft--;tFace();if(tLeft<=0){clearInterval(tInt);tInt=null;$('#timerFace').textContent='Time!'}},1000)};
+$('#tPause').onclick=()=>{clearInterval(tInt);tInt=null};
+$('#tReset').onclick=()=>{clearInterval(tInt);tInt=null;tLeft=120;tFace()};
+tFace();
+const FB=[
+ ['Lexis',[['good','collocations accurate'],['good','5+ collocations used'],['warn','calques (e.g. “hard accent”)'],['warn','make / do confusion']]],
+ ['Grammar',[['good','mixed conditional used correctly'],['warn','tense mix-up in conditionals'],['good','concession: Admittedly / That said'],['warn','article errors']]],
+ ['Delivery',[['good','fluent, natural pauses'],['warn','too many hesitations'],['good','facts from the videos as evidence'],['warn','word stress, e.g. perCEPtion']]],
+ ['Next lesson',[['','drill collocations'],['','more conditionals'],['','longer monologues'],['','pronunciation focus']]]
+];
+$('#fbChips').innerHTML=FB.map((g,gi)=>'<div class="fbgroup"><h4>'+g[0]+'</h4>'+g[1].map((c,ci)=>'<span class="tog '+c[0]+'" data-key="fb'+gi+'_'+ci+'">'+(c[0]==='good'?'✓ ':c[0]==='warn'?'△ ':'→ ')+c[1]+'</span>').join('')+'</div>').join('');
+$$('#fbChips .tog').forEach(t=>{if(store.tog&&store.tog[t.dataset.key])t.classList.add('on')});
+
+/* ================= ★ MYTHS ================= */
+const MISSIONS={
+ 1:[{t:'Brain power limits how many languages a child can learn.',v:'myth',e:'The limit is exposure, not brain power.'},
+    {t:'Learning four languages at once is realistic for a child.',v:'fact',e:'Linguists call four a realistic maximum.'},
+    {t:'After about age five, we lose the ability to hear every sound of every language.',v:'fact',e:'Babies hear all sounds; the window closes around five.'}],
+ 2:[{t:'Most people in the world speak only one language.',v:'myth',e:'About 75% speak more than one.'},
+    {t:'There are about 7,000 languages on Earth.',v:'fact',e:'Over 2,000 of them in Asia.'},
+    {t:'Nearly half of Asia\'s languages are spoken in one country.',v:'fact',e:'Papua New Guinea — the country from Nas\'s video!'}],
+ 3:[{t:'The UN has six official languages, including Arabic and Russian.',v:'fact',e:'Arabic, Mandarin, Russian, English, French, Spanish.'},
+    {t:'When only two speakers are left, they always work together to save the language.',v:'myth',e:'The last two Ayapaneco speakers refused to talk to each other. Happy ending: they made up and even opened a school to teach the language.'},
+    {t:'A language can be in danger even while its speakers are alive.',v:'fact',e:'A language survives only if people use it.'}]
+};
+Object.keys(MISSIONS).forEach(m=>Sort('m'+m,MISSIONS[m],[['myth','Myth'],['fact','Fact']]));
+Quiz('m24',[
+ {q:'Fact 24 is…',opts:['a conclusion drawn from fact 25','a new, independent fact','a fact that contradicts fact 25'],a:0,why:'No. 25: children can learn as many languages as they hear. No. 24 only explains what that <i>means</i>: the limit is exposure, not brain power. Same idea, new number.',hint:'Listen to the very first words of No. 24.'},
+ {q:'Which words show that No. 24 is not new information?',opts:['“This means that…”','“Contrary to popular belief…”','“In case you are wondering…”'],a:0,why:'<b>This means that…</b> introduces a consequence, not a new fact.'},
+ {q:'Which other number also leans on the fact before it?',opts:['No. 20 — “this ability… fades around five”','No. 17 — about 7,000 languages','No. 12 — the USA has no official language'],a:0,why:'No. 21: babies can hear every sound. No. 20: “<b>this ability</b>” fades around five. It adds a detail, but it’s the same topic. Nos. 23, 15 and 3 also build on the fact before them. No. 24 is the clearest case: it adds no new information at all.',hint:'Look for words like “this” or “those” that point back.'},
+ {q:'Does the title “25 facts” describe the content honestly?',opts:['Not quite — some numbers only explain or extend the previous one','Yes — all 25 are completely separate facts','No — there are fewer than ten real facts'],a:0,why:'There is real content, but the count is stretched: a few numbers are explanations or add-ons to the fact before.'},
+ {q:'Why would a list channel do this?',opts:['A round, catchy number like 25 gets more clicks','Their editors couldn\'t count','YouTube requires exactly 25 items'],a:0,why:'A big round number in the title is a <b>clickbait</b> technique. Critical listening means checking whether the content matches the title.'}
+],{label:'QUESTION'});
+
+/* teacher mode — always starts hidden (safe for screen sharing) */
+function setTeacher(on){
+  document.body.classList.toggle('teacher',on);
+  const b=$('#teacherBtn');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'👁 Teacher':'👁';
+  if(!on)$$('.tpop').forEach(x=>x.classList.remove('show'));
+}
+$('#teacherBtn').onclick=()=>setTeacher(!document.body.classList.contains('teacher'));
+setTeacher(false);
+/* restore last tab */
+refreshProgress();openTab(store.tab&&$('#pane-'+store.tab)?store.tab:'1');
+</script>
+</body>
+</html>
