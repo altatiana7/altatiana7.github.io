@@ -1,0 +1,19 @@
+# Dependencies & build caches
+node_modules/
+.npm/
+.cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & logs
+.env
+.env.*
+*.log
+Unselected files/

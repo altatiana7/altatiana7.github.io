@@ -1,0 +1,10 @@
+{
+  "name": "altatiana7-github-io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive OGE/EGE trainers and homework portals (English & Physics)",
+  "scripts": {
+    "test": "node scripts/verify.mjs",
+    "start": "python3 -m http.server 8000 --bind 0.0.0.0"
+  }
+}

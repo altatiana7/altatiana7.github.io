@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Timofey — OGE practice</title>
-<script>try{if(self!==top)document.documentElement.classList.add("embed")}catch(e){document.documentElement.classList.add("embed")}</script>
+<script>try{if(self!==top)document.documentElement.classList.add("embed")}catch(e){document.documentElement.classList.add("embed")}if(/[?&]from=hw(&|$)/.test(location.search))document.documentElement.classList.add("from-hw");</script>
 <link rel="stylesheet" href="../timofey-homework/hw.css?v=20261113compact">
 <link rel="stylesheet" href="../timofey-homework/app.css?v=20261113compact">
-<link rel="stylesheet" href="./oge.css?v=20261113compact">
+<link rel="stylesheet" href="./oge.css?v=20261127">
 <style>
 /* Exam memo: separate overlay, leaves original exercise layout unchanged. */
 .memo-launch{position:fixed;right:12px;bottom:12px;z-index:80;border:1px solid #aac9be;background:#fff;color:#244b45;border-radius:8px;padding:9px 14px;font:600 15px/1.2 "Segoe UI",Arial,sans-serif;box-shadow:0 3px 15px #19333935;cursor:pointer}
@@ -58,9 +58,10 @@
   </main>
 </div>
 <div class="toast hidden" id="toast" role="status"></div>
-<script src="./oge-data.js?v=20261024"></script>
-<script src="./oge-book.js?v=20261024"></script>
-<script src="./oge.js?v=20261112b"></script>
+<script src="../shared/supabase-config.js?v=20261127"></script>
+<script src="./oge-data.js?v=20261127"></script>
+<script src="./oge-book.js?v=20261127"></script>
+<script src="./oge.js?v=20261127"></script>
 <script src="../timofey-homework/fit.js?v=20261024"></script>
 <button class="memo-launch" id="memoLaunch" type="button" aria-haspopup="dialog" aria-controls="memoOverlay">ОГЭ: 68 баллов · критерии</button>
 <div class="memo-overlay" id="memoOverlay" hidden>
