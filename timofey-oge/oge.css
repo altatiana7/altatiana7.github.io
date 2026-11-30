@@ -62,9 +62,9 @@
 .source.mini{font-size:16px;line-height:1.45}
 .split .opts .opt{padding:7px 14px}
 
-/* inside the hub the hub provides the header */
-.embed .top{display:none}
-.embed body{grid-template-rows:minmax(0,1fr)}
+/* inside the hub the hub provides the outer Hub button, but keep saveStatus and (when from=hw) ← OGE Homework visible */
+.embed:not(.from-hw) #hubLink,.embed:not(.from-hw) .top .grow{display:none}
+.embed:not(.from-hw) .top{justify-content:flex-end;min-height:34px;padding:4px 12px}
 
 .intro{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:17px;line-height:1.4}
 .hint{flex:0 0 auto;font-size:15px;line-height:1.3;color:var(--muted);margin-top:-6px}

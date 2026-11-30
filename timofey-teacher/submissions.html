@@ -101,19 +101,23 @@ p{line-height:1.45}
     <div id="list" class="list" aria-live="polite"></div>
   </section>
 </main>
-<script src="../timofey-homework/keys.js?v=20261107"></script>
-<script src="../timofey-homework/common.js?v=20261107"></script>
+<script src="../shared/supabase-config.js?v=20261127"></script>
+<script src="../timofey-homework/keys.js?v=20261127"></script>
+<script src="../timofey-homework/common.js?v=20261127"></script>
 <script>
 "use strict";
 (function(){
-const DB="https://lzxcmrlubhjfdhtqvqzt.supabase.co";
-const API_KEY="sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI";
-const CK="arina-teacher-code";
+const CFG=window.TIMOFEY_CONFIG||{};
+const DB=CFG.supabaseUrl||"";
+const API_KEY=CFG.supabaseAnonKey||"";
+const CK=CFG.teacherCodeKey||"arina-teacher-code";
 const SEEN="timofey-inbox-reviewed-v1";
 const $=id=>document.getElementById(id);
 const state={rows:[],busy:false,expanded:new Set(),seen:new Set()};
 try{state.seen=new Set(JSON.parse(localStorage.getItem(SEEN)||"[]"))}catch(e){}
 const own=id=>id.startsWith("timofey-oge-")||id.startsWith("timofey:")||id.startsWith("timofey-oge-reading-");
+const PRACTICE_KEYS=CFG.practiceKeys||{};
+const isLetterItem=d=>Boolean(d&&(d.kind==="letter"||d.id==="email"||/^letter\d+$/.test(String(d.id||""))));
 const kindOf=id=>id.startsWith("timofey:")?"receipt":id.startsWith("timofey-oge-hw-")||id.startsWith("timofey-oge-reading-")?"homework":"oge";
 const descOf=k=>k==="receipt"?"Сдано":k==="homework"?"Homework":"ОГЭ";
 const dt=x=>{const d=new Date(x);return isNaN(+d)?"Дата не указана":d.toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})};
@@ -123,11 +127,21 @@ function msg(t,error){$("info").className="notice"+(error?" error":"");$("info")
 function uniqueKey(r){return safe(r.id||r.test_id+"|"+r.created_at)}
 function details(r){return Array.isArray(r.details)?r.details:[]}
 function calc(r){
- const ds=details(r), hw=kindOf(safe(r.test_id))==="homework", keyed=hw&&safe(r.test_id).startsWith("timofey-oge-hw-");
+ const tid=safe(r.test_id), ds=details(r), hw=kindOf(tid)==="homework", keyed=hw&&tid.startsWith("timofey-oge-hw-");
  let correct=0,max=0,manual=0;
  if(keyed){for(const d of ds){if(d.id&&Object.prototype.hasOwnProperty.call(KEYS,d.id)){max++;if(checkAnswer(d.id,safe(d.chosen)))correct++}else manual++}
   return {correct,max,manual};}
- for(const d of ds){if(d.kind==="letter"||d.is_correct===null||d.is_correct===undefined){manual++;continue;} }
+ if(tid==="timofey-oge-practice-20261109"){
+  for(const d of ds){
+   if(isLetterItem(d)){manual++;continue;}
+   const pk=d&&d.id&&PRACTICE_KEYS[d.id];
+   if(pk){max++;if(safe(d.chosen).trim()===pk)correct++;}
+   else if(d.is_correct===null||d.is_correct===undefined)manual++;
+   else{max++;if(d.is_correct)correct++;}
+  }
+  return {correct,max,manual};
+ }
+ for(const d of ds){if(isLetterItem(d)||d.is_correct===null||d.is_correct===undefined){manual++;continue;} }
  return {correct:Number(r.score)||0,max:Number(r.max_score)||0,manual};
 }
 function recordKind(r){return kindOf(safe(r.test_id))}
@@ -161,10 +175,11 @@ async function load(provided){
  }finally{state.busy=false;$("refresh").disabled=false}
 }
 function answerRow(d,r){
- const id=safe(r.test_id), key=d.id&&KEYS[d.id],isHW=id.startsWith("timofey-oge-hw-"),isLetter=d.kind==="letter"||d.id==="email";
+ const id=safe(r.test_id), key=d.id&&KEYS[d.id], pk=id==="timofey-oge-practice-20261109"&&d.id&&PRACTICE_KEYS[d.id], isHW=id.startsWith("timofey-oge-hw-"), isLetter=isLetterItem(d);
  let ok=null,correct=d.correct||"";
  if(isHW&&key){ok=checkAnswer(d.id,safe(d.chosen));correct=key.split("|").join(" / ")}
  else if(isLetter){correct="Проверяется учителем";}
+ else if(pk){correct=pk;ok=safe(d.chosen).trim()===pk;}
  else if(typeof d.is_correct==="boolean"&&!isHW)ok=d.is_correct;
  else if(isHW){correct="Проверяется учителем";}
  const row=node("div","answer "+(ok===true?"good":ok===false?"bad":"manual"));

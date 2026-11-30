@@ -134,14 +134,17 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
   </section>
 </div>
 
+<script src="../shared/supabase-config.js?v=20261129"></script>
 <script src="../timofey-oge/oge-data.js?v=20261129"></script>
-<script src="../timofey-oge/oge-book.js?v=20261024"></script>
+<script src="../timofey-oge/oge-book.js?v=20261129"></script>
 <script>
 (function(){
   "use strict";
+  var CFG=window.TIMOFEY_CONFIG||{};
   var $=function(id){return document.getElementById(id);};
   try{if(self!==top)document.body.classList.add("embed");}catch(e){}
-  var teacher=/[?&]teacher=1(?:&|$)/.test(location.search);
+  function hasTeacherCode(){return CFG.hasTeacherCode?CFG.hasTeacherCode():false;}
+  var teacher=/[?&]teacher=1(?:&|$)/.test(location.search)&&hasTeacherCode();
   if(teacher)document.body.classList.add("teacher");
   var GIVEN_KEY="timofey.oge.homework.given.teacher.v1";
   var given={};
@@ -164,17 +167,18 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
     var lines=["Выданные задания Тимофея",""];
     assignments.filter(function(a){return given[a.key];}).forEach(function(a){lines.push(a.date+" · "+a.section+" · "+a.label+" · "+new Date(given[a.key]).toLocaleString("ru-RU"));});
     if(lines.length===2)lines.push("Пока нет отмеченных заданий.");
-    var blob=new Blob([lines.join("\\n")],{type:"text/plain;charset=utf-8"});
+    var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
     var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="timofey-issued-homework.txt";a.click();setTimeout(function(){URL.revokeObjectURL(url);},1000);
   });
-  var T="../timofey-oge/?from=hw&v=20261129#";
-  var P="../timofey-homework/oge-practice.html?v=20261112b#";
+  var T="../timofey-oge/?from=hw&v=20261127#";
+  var P="../timofey-homework/oge-practice.html?v=20261129#";
 
   /* ---- what Timofey has done: read from this device ---- */
   function read(k){try{return JSON.parse(localStorage.getItem(k)||"null")||null;}catch(e){return null;}}
   var S=read("timofey-oge.v2")||{res:{}};S.res=S.res||{};S.sent=S.sent||{};
   var PR=read("timofey.oge.practice.2026-11-09")||{};
   var PRS=(read("timofey.oge.practice.2026-11-09.sent")||{}).ids||[];
+  var LS20=read("timofey.oge.listening.20261120")||{};
 
   /* Работы, которые уже пришли Татьяне во «Входящие» (сверено 12.11.2026). Пополнять при следующей сверке. */
   var RECEIVED=["tf:1","tf:2","tf:3","tf:4","tf:5","tf:6","mt:1","mt:2","mt:3","mt:4","mt:5","mt:6","gr:1","gr:2","gr:3","gr:4","wf:1","wf:2","wf:3"];
@@ -203,6 +207,11 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
     var pre=s===0?"r":"r"+(s+1)+"_",n=0,sent=false;
     for(var i=0;i<8;i++){if(PR[pre+i])n++;if(PRS.indexOf(pre+i)>=0)sent=true;}
     return sent?"sent":n>=8?"done":"";
+  }
+  function listeningGreenWeek(){
+    if(RECEIVED.indexOf("ls:20261120")>=0||LS20.sent)return "sent";
+    var cnt=LS20.a&&typeof LS20.a==="object"?Object.keys(LS20.a).filter(function(k){return !!LS20.a[k];}).length:0;
+    return LS20.locked||cnt>=10?"done":"";
   }
     /* ---- homework by date (newest first) ---- */
   function items(n){
@@ -235,7 +244,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
     {date:"20 November",rows:[
       ["Grammar",[{label:"Task 07",href:T+"gr/7",st:trainer("gr",7)}]],
       ["Word formation",[{label:"Task 07",href:T+"wf/7",st:trainer("wf",7)}]],
-      ["Listening",[{label:"Audio · Green Week",href:"./listening-2026-11-20.html",st:null}]],
+      ["Listening",[{label:"Audio · Green Week",href:"./listening-2026-11-20.html",st:listeningGreenWeek()}]],
       ["Reading",[{label:"Text 07",href:T+"tf/7",st:trainer("tf",7)}]]
     ]},
     {date:"9 November",rows:[
@@ -292,10 +301,10 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
 
   /* Статусы с этого устройства + то, что уже пришло во «Входящие» (по коду учителя, только на её компьютере). */
   (function syncInbox(){
-    var code="";try{code=localStorage.getItem("arina-teacher-code")||"";}catch(e){}
-    if(!code||!window.fetch)return;
-    fetch("https://lzxcmrlubhjfdhtqvqzt.supabase.co/rest/v1/rpc/get_arina_homework",{method:"POST",
-      headers:{apikey:"sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI",Authorization:"Bearer sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI","Content-Type":"application/json"},
+    var code=CFG.getTeacherCode?CFG.getTeacherCode():"";
+    if(!code||!window.fetch||!CFG.rpcUrl)return;
+    fetch(CFG.rpcUrl("get_arina_homework"),{method:"POST",
+      headers:CFG.headers(),
       body:JSON.stringify({p_teacher_code:code})})
     .then(function(r){return r.ok?r.json():[];})
     .then(function(rows){
@@ -304,6 +313,10 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
         var id=String(r.test_id||"");
         if(id==="timofey-oge-practice-20261109"){
           (Array.isArray(r.details)?r.details:[]).forEach(function(d){if(d&&d.id&&PRS.indexOf(d.id)<0){PRS.push(d.id);changed=true;}});
+          return;
+        }
+        if(id==="timofey-oge-listening-20261120"){
+          if(RECEIVED.indexOf("ls:20261120")<0){RECEIVED.push("ls:20261120");changed=true;}
           return;
         }
         var m=/^timofey-oge-(tf|mt|gr|wf|wr|s1|s2|s3|bks)-(\d+)$/.exec(id);

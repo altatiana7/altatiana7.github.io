@@ -1,6 +1,8 @@
 "use strict";
 /* ОГЭ practice: задания из открытого банка ФИПИ (материалы Татьяны). Проверка по ключам, прогресс в localStorage. */
-const TEACHER=/[?&]teacher=1\b/.test(location.search); // режим учителя: ничего не отправляется, свой прогресс
+function hasTeacherCode(){if(typeof TIMOFEY_CONFIG!=="undefined"&&TIMOFEY_CONFIG.hasTeacherCode)return TIMOFEY_CONFIG.hasTeacherCode();try{return Boolean(localStorage.getItem("arina-teacher-code"));}catch(e){return false;}}
+const TEACHER=/[?&]teacher=1\b/.test(location.search)&&hasTeacherCode(); // режим учителя: ничего не отправляется, свой прогресс
+const FROM_HW=/[?&]from=hw\b/.test(location.search);
 const KEY=TEACHER?"timofey-oge.teacher.v1":"timofey-oge.v2";
 let S={res:{},audio:[]};
 let storageOK=true;
@@ -33,7 +35,7 @@ const PAGES=[
   {id:"s1",grp:"Speaking",label:"1 · Reading aloud",data:OGE.SP1,kind:"s1"},
   {id:"s2",grp:"Speaking",label:"2 · Interview",data:OGE.SP2,kind:"s2"},
   {id:"s3",grp:"Speaking",label:"3 · Talk",data:OGE.SP3,kind:"s3"},
-  {id:"wr",grp:"Writing",label:"Email (38)",data:OGE.WR,kind:"wr"}
+  {id:"wr",grp:"Writing",label:"Email (35)",data:OGE.WR,kind:"wr"}
 ];
 const INSTR={
   bks:"Speaking: 1 — read aloud, 2 — interview (listen to a question, 40 seconds to answer), 3 — talk. You can record your answer.",
@@ -78,7 +80,7 @@ function save(){
   sendDone();
 }
 /* ---------- автоотправка учителю (та же база, что у сайта Арины) ---------- */
-const DB_URL="https://lzxcmrlubhjfdhtqvqzt.supabase.co",DB_KEY="sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI";
+const DB_URL=(typeof TIMOFEY_CONFIG!=="undefined"&&TIMOFEY_CONFIG.supabaseUrl)||"",DB_KEY=(typeof TIMOFEY_CONFIG!=="undefined"&&TIMOFEY_CONFIG.supabaseAnonKey)||"";
 function detailsOf(p,it){
   const r=S.res[rk(p,it)]||{a:[]};
   return Array.from({length:size(p,it)},(_,i)=>{
@@ -183,7 +185,8 @@ function listPage(p){
 }
 function head(p,it,extra){
   const h=el("div","ihead");
-  h.append(button("← List",()=>open(p.id)),el("span","ttl",String(it.n).padStart(2,"0")+" · "+it.title));
+  const backBtn=FROM_HW?button("← OGE Homework",()=>{location.href="../timofey-oge-homework/";}):button("← List",()=>open(p.id));
+  h.append(backBtn,el("span","ttl",String(it.n).padStart(2,"0")+" · "+it.title));
   if(p.id!=="wr"&&INSTR[p.id]){const hint=el("span","hint-in",INSTR[p.id]);hint.title=INSTR[p.id];h.append(hint);}
   if(extra)h.append(extra);
   main.append(h);return h;
@@ -450,8 +453,8 @@ function s1Page(p,it){
   head(p,it);
   const split=el("div","split wide"),left=el("div","col"),right=el("div","col");
   const src=el("div","source read scroll",it.paras.join("\n\n"));src.lang="en";src.style.flex="1";left.append(src);
-  right.append(el("p","muted","Task 1: prepare for 1.5 minutes, then read the text aloud (up to 1.5 minutes)."),
-    phaseTimer([{label:"Prepare",sec:90},{label:"Read aloud",sec:90}]),
+  right.append(el("p","muted","Task 1: prepare for 1.5 minutes, then read the text aloud (up to 2 minutes)."),
+    phaseTimer([{label:"Prepare",sec:90},{label:"Read aloud",sec:120}]),
     recorder("S1-"+it.n,()=>markDone(p,it)));
   const d=button(itemDone(p,it)?"Done ✓":"Mark as done",()=>{markDone(p,it);d.textContent="Done ✓";});
   right.append(d);split.append(left,right);main.append(split);
@@ -553,7 +556,7 @@ function s2Page(p,it){
     const back=button("← Back",()=>go(qi-1));back.disabled=qi===0;
     const flip=button(flipped?"Hide text":"Flip the card",()=>{flipped=!flipped;showSample=false;draw();});
     const last=qi===it.qa.length-1;
-    const fwd=button(last?"To the list":"Next →",()=>last?open(p.id):go(qi+1),"primary");
+    const fwd=button(last?(FROM_HW?"← OGE Homework":"To the list"):"Next →",()=>last?(FROM_HW?(location.href="../timofey-oge-homework/"):open(p.id)):go(qi+1),"primary");
     foot.replaceChildren(back,flip,fwd);
   }
   function card(){
