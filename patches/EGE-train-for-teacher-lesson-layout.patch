@@ -1,0 +1,126 @@
+From b76b5ebb48a7338878ddba7b039810e9cb6bcb85 Mon Sep 17 00:00:00 2001
+From: altatiana7 <altatiana7@gmail.com>
+Date: Mon, 30 Nov 2026 15:09:23 +0000
+Subject: [PATCH] Lesson pages: load exam UI styles in head, clean
+ listening/reading/gap layouts
+
+---
+ ege-written-exam-ui/exam.js |  6 +++--
+ program/engine.css          | 44 +++++++++++++++++++++++++++++++++++++
+ program/engine.js           |  2 +-
+ program/lesson.html         |  5 +++--
+ 4 files changed, 52 insertions(+), 5 deletions(-)
+
+diff --git a/ege-written-exam-ui/exam.js b/ege-written-exam-ui/exam.js
+index 0ab4989..5d662d6 100644
+--- a/ege-written-exam-ui/exam.js
++++ b/ege-written-exam-ui/exam.js
+@@ -112,11 +112,12 @@ function listening39(model){
+  const grid=el('div','kimgrid');
+  model.answers.forEach((row,i)=>{
+   const item=el('section','kimitem'),q=el('div','kimq'),body=el('div','kimbody');
+-  q.append(el('span','kimno',String(i+3)),el('span','',row.label));
++  const no=(model.first||3)+i;
++  q.append(el('span','kimno',String(no)),el('span','',row.label));
+   const opts=el('div','kimopts'+(row.options.every(t=>t.length<=24)?' row':''));
+   const answer=el('div','kimans'),box=el('input','kimbox');
+   box.maxLength=1;box.inputMode='numeric';box.disabled=row.control.disabled;
+-  box.setAttribute('aria-label','Ответ '+(i+3));
++  box.setAttribute('aria-label','Ответ '+no);
+   const sync=()=>{const index=row.values.findIndex(v=>String(v)===String(row.control.value));box.value=index<0?'':String(index+1);};
+   const {options,set,paint}=choiceButtons(row,{className:'kimopt',makeLabel:(s,j)=>(j+1)+') '+s,onPaint:'on',sync});
+   box.oninput=()=>{
+@@ -132,6 +133,7 @@ function listening39(model){
+   body.append(opts,answer);item.append(q,body);if(row.feedback)item.append(row.feedback);grid.append(item);
+  });
+  sheet.append(grid);
++ if(model.columns)sheet.style.setProperty('--kim-cols',model.columns);
+  const area=stage(sheet);area.classList.add('listening39');
+  return area;
+ }
+diff --git a/program/engine.css b/program/engine.css
+index bc5e3d5..24c6a3e 100644
+--- a/program/engine.css
++++ b/program/engine.css
+@@ -254,3 +254,47 @@ body.bigOn .shade{display:block}
+   .ring{width:140px;height:140px}.ring>div{width:110px;height:110px}.ivCard{height:170px}
+   .tile{min-height:100px}
+ }
++
++/* ---------- EGE written UI inside a lesson activity ----------
++   The shared exam.css is built for a full-screen exam page (height:100%, overflow hidden).
++   Inside a lesson card it must grow with its content and keep a clear, readable layout. */
++.act .ege-written{height:auto;min-height:0;overflow:visible;border-radius:10px}
++.act .ege-written .exam-main{height:auto;min-height:0;overflow:visible}
++.act .ege-written .stage{height:auto;min-height:0;align-items:flex-start}
++.act .ege-written .panel{height:auto;max-height:none}
++.act.big .ege-written{font-size:inherit}
++/* listening 3–9 style sheet: 2 columns, options as a clean list of clickable lines */
++.act .ege-written .listening39 .kimsheet{max-width:none;padding:14px 18px!important;font-size:18px}
++.act .ege-written .kimgrid{grid-template-columns:repeat(var(--kim-cols,2),minmax(0,1fr));gap:14px 32px}
++.act .ege-written .kimitem{padding:10px 0 12px;border-bottom:1px solid #e3e7ee}
++.act .ege-written .kimq{font-weight:700;margin-bottom:6px}
++.act .ege-written .kimopts,.act .ege-written .kimopts.row{display:flex!important;flex-direction:column;gap:3px;margin-left:34px}
++.act .ege-written .kimopt{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:6px;padding:4px 8px;font:inherit;color:inherit;line-height:1.35}
++.act .ege-written .kimopt:hover:not(:disabled){background:#f0f3f8;border-color:#d8dee8}
++.act .ege-written .kimopt.on{background:#e3ebfb;border-color:#9db5e8;font-weight:700}
++.act .ege-written .kimopt.ok{background:#e3f4ea;border-color:#1e8e5a;color:#15603d}
++.act .ege-written .kimopt.bad{background:#fbe6e3;border-color:#c62f2f;color:#9b1c1c}
++.act .ege-written .kimopt:disabled{cursor:default}
++.act .ege-written .kimbody{align-items:flex-end}
++.act .ege-written .kimitem>.note{margin:6px 0 0 34px;font-size:15px;color:#3f4b5b;font-family:"Segoe UI",Arial,sans-serif}
++.act .ege-written .kimitem>.note:empty{display:none}
++.act .ege-written .navrow audio{width:min(520px,100%)}
++/* gap-match 11: passage left, fragments right, no forced viewport height */
++.act .ege-written .read{line-height:1.6}
++@media (max-width:900px){.act .ege-written .kimgrid{grid-template-columns:1fr}}
++.act .ege-written .exam-main>.stage:has(>.read),
++.act .ege-written .exam-main>.stage:has(.kimw),
++.act .ege-written .exam-main>.stage:has(.p38),
++.act .ege-written[data-ege-written="30–36"] .exam-main>.stage{height:auto;min-height:0;align-items:start}
++.act .ege-written .exam-main>.stage:has(>.read)>.panel{height:auto;overflow:visible}
++/* fragments / headings stay in view while the passage scrolls */
++.act .ege-written .exam-main>.stage:has(>.read)>.side{position:sticky;top:58px;max-height:calc(100vh - 80px);overflow:auto}
++.act.big .ege-written .exam-main>.stage:has(>.read)>.side{top:0}
++.act .ege-written{background-attachment:scroll}
++/* 19–29: gap = empty answer line; click reveals the answer in green */
++.act .ege-written .fgap{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;margin:2px 2px}
++.act .ege-written .fgap .fnum:not(.program-gap){display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 6px;line-height:1;border-radius:6px}
++.act .ege-written .program-gap{display:inline-block;min-width:8em;height:28px;padding:0 10px;border:1.5px dashed #8fb3aa;border-radius:6px;background:#fff;color:transparent;font:700 16px/25px "Segoe UI",Arial,sans-serif;cursor:pointer;vertical-align:middle}
++.act .ege-written .program-gap:hover{background:#f1f7f5;border-color:#227066}
++.act .ege-written .program-gap.on{border:1.5px solid #1e8e5a;background:#e3f4ea;color:#15603d;min-width:0}
++.act .ege-written .fgap .base{vertical-align:middle}
+diff --git a/program/engine.js b/program/engine.js
+index c966859..bbab09b 100644
+--- a/program/engine.js
++++ b/program/engine.js
+@@ -200,7 +200,7 @@ TYPES.listen=function(a,host){
+   };
+   return {label:q.q,options,values,control,feedback:line};
+  });
+- const root=EgeWritten.render('3–9',{audio,answers:rows});
++ const root=EgeWritten.render('3–9',{audio,answers:rows,first:a.first||(/3\D9/.test(a.ege||'')?3:1),columns:a.columns||2});
+  const summary=EgeWritten.el('div','navrow'),result=EgeWritten.el('span','note');
+  const finish=EgeWritten.el('button','btn main','See result');
+  finish.type='button';finish.onclick=()=>{
+diff --git a/program/lesson.html b/program/lesson.html
+index 913f620..4223339 100644
+--- a/program/lesson.html
++++ b/program/lesson.html
+@@ -4,10 +4,11 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Lesson · Arina EGE - Teacher</title>
+-<link rel="stylesheet" href="engine.css?v=20261130gaps">
++<link rel="stylesheet" href="engine.css?v=20261130layout">
++<link rel="stylesheet" href="../ege-written-exam-ui/exam.css?v=20261130layout">
+ </head>
+ <body>
+-<link rel="stylesheet" href="../ege-written-exam-ui/exam.css"><script src="../ege-written-exam-ui/exam.js"></script><script src="engine.js?v=20261130gaps"></script>
++<script src="../ege-written-exam-ui/exam.js?v=20261130layout"></script><script src="engine.js?v=20261130layout"></script>
+ <script src="data/program.js?v=20261118a"></script>
+ <script>
+ (function(){
+-- 
+2.39.5
+
