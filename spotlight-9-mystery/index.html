@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102820">
+  <title>Little Mysteries · Spotlight 9 Module 3</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="home-button" data-action="home" aria-label="На главную">← <span>Stories</span></button>
+    <div class="brand"><span class="brand-mark">✳</span><span><strong>Little Mysteries</strong><small>SPOTLIGHT 9 · MODULE 3</small></span></div>
+    <nav class="navigation" aria-label="Разделы урока">
+      <button data-nav="home" data-action="home">Stories<span></span></button>
+      <button data-nav="reading" data-action="reading">Reading<span></span></button>
+      <button data-nav="practice" data-action="practice">Practice<span></span></button>
+      <button data-nav="speaking" data-action="speaking">Speaking<span></span></button>
+    </nav>
+    <button class="help-button" data-action="help" aria-label="План урока и помощь">?</button>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <div id="modal" class="modal" hidden></div>
+  <noscript>Для работы тренажёра включите JavaScript в браузере.</noscript>
+</body>
+</html>
