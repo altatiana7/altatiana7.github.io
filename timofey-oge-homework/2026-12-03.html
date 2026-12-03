@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>A Repair Café</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2efe9;color:#302821;font:17px/1.53 system-ui,sans-serif;--accent:#705344;--check:#8a6028}.exam{background:#edf3ee;--accent:#165752;--check:#a66b19;color:#202e2b}.kate{background:#faf1f4;--accent:#7b3655}.top{background:#fff;border-bottom:1px solid #ded7cf}.top>div{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;font-size:.88rem;gap:12px}a{color:var(--accent);font-weight:700}main{max-width:980px;margin:auto;padding:16px 18px 36px}header{margin-bottom:14px}h1{font-size:clamp(28px,5vw,39px);line-height:1.13;margin:0 0 8px}h2{font-size:1.27rem;margin:0 0 9px}p{margin:0 0 12px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.tabs button{background:white;color:var(--accent);border:1px solid #d8d1c9}.tabs button[aria-pressed=true]{background:var(--accent);color:white}button{border:0;border-radius:8px;padding:8px 13px;background:var(--accent);color:white;font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d9972f;outline-offset:3px}.panel{background:#fff;border:1px solid #ddd6cf;border-radius:14px;padding:clamp(14px,3vw,24px)}.card{display:block;width:min(100%,560px);min-height:145px;margin:12px auto;font-size:clamp(20px,4vw,27px);background:#f8f2e9;color:#302821;border:1px solid #dad0c1}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.center{justify-content:center}.quiz fieldset{margin:0 0 9px;border:1px solid #e8e2d9;border-radius:8px;padding:7px 10px}.quiz legend{padding:0 5px;font-weight:650}.quiz label{display:inline-flex;align-items:center;gap:5px;margin:2px 14px 2px 0;cursor:pointer}.quiz input{accent-color:var(--accent)}.check{background:var(--check)}.status{min-height:1.4em;font-weight:700}.gap{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;margin:5px 3px}.gap input{width:7.6em;padding:3px 6px;font:inherit;border:1px solid #8a9e99;border-radius:5px}.formtext{line-height:2}.clock{font-variant-numeric:tabular-nums;font-weight:800}progress{width:100%;accent-color:var(--accent)}textarea{display:block;width:100%;min-height:150px;padding:10px;border:1px solid #bbaaa0;border-radius:8px;font:inherit;color:inherit}[hidden]{display:none!important}.hint{color:#655c54;font-size:.91rem}ul{padding-left:23px}
+</style></head><body class="exam"><div class="top"><div><a id="home">Home</a><span id="tag"></span></div></div>
+<main><header><h1 id="title"></h1><p id="video" hidden></p></header><nav id="tabs" class="tabs" aria-label="Homework sections"></nav><div id="panels"></div><section id="delivery" class="row" hidden><button type="button" id="send" disabled>Send to teacher</button><span id="sent" role="status"></span></section></main>
+<script type="application/json" id="setup">{"title":"A Repair Café","tag":"3 December · ОГЭ · Grammar & Speaking","back":"./","slug":"repair-cafe-20261203","exam":true,"text":["Last Saturday, a new repair café "," its doors in our town library. It was the "," repair café in the area. When I arrived, three volunteers "," to fix an old radio. I brought two broken lamps, but Ben told me that one of "," was not safe to use. The other lamp "," by a volunteer before I left. The café "," open every Saturday since then. Now there are "," volunteers than there were on the opening day. Yesterday, I "," to the head teacher’s office to ask if we could start a repair club. ‘I’ll give you a room next month,’ she said. In other words, she told me she "," us a room the following month."],"forms":[["OPEN",["opened"]],["ONE",["first"]],["TRY",["were trying"]],["THEY",["them"]],["REPAIR",["was repaired"]],["BE",["has been"]],["MANY",["more"]],["GO",["went"]],["GIVE",["would give"]]],"speak":["why some people prefer to replace broken things","what teenagers can repair safely","what schools could do to help pupils learn repair skills","what your attitude to repairing things is"]}</script>
+<script>
+(()=>{"use strict";
+const D=JSON.parse(document.getElementById("setup").textContent), $=id=>document.getElementById(id);
+const mk=(tag,txt=null,cls=null)=>{const a=document.createElement(tag);if(txt!==null)a.textContent=txt;if(cls)a.className=cls;return a};
+const button=(txt,fn,cls)=>{const b=mk("button",txt,cls);b.type="button";b.onclick=fn;return b};
+$("home").href=D.back;$("tag").textContent=D.tag;$("title").textContent=D.title;
+if(D.video){const a=mk("a","Optional: rewatch the TED-Ed video");a.href=D.video;a.target="_blank";a.rel="noopener noreferrer";$("video").append(a);$("video").hidden=false}
+let s={};const sk="TEH:homework:"+D.slug;
+try{s=JSON.parse(localStorage.getItem(sk)||"{}")||{}}catch{}
+s.answers=s.answers||{};s.results=s.results||{};const save=()=>{try{localStorage.setItem(sk,JSON.stringify(s))}catch{}};
+const sections=[];
+function panel(label,id){
+const p=mk("section",null,"panel");p.id=id;
+const t=button(label,()=>{sections.forEach(([b,v])=>{b.setAttribute("aria-pressed",String(v===p));v.hidden=v!==p})});
+sections.push([t,p]);t.setAttribute("aria-controls",id);$("tabs").append(t);$("panels").append(p);return p
+}
+function say(value,status){
+if(!("speechSynthesis" in window)){status.textContent="Audio is not available in this browser.";return}
+const u=new SpeechSynthesisUtterance(value);u.lang="en-GB";u.rate=.88;
+const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().replace("_","-")==="en-gb");
+u.voice=voices.find(v=>/Sonia|Libby|Kate|Serena|female/i.test(v.name))||voices[0]||null;
+u.onerror=()=>{status.textContent="Audio unavailable on this device."};speechSynthesis.cancel();speechSynthesis.speak(u)
+}
+if(D.cards){
+const p=panel("Flashcards","cards");p.append(mk("h2","Review the expressions"));
+const c=button("",()=>{flip=!flip;render()},"card"), row=mk("div",null,"row center"), note=mk("div",null,"hint"), aud=mk("span",null,"hint");aud.setAttribute("role","status");let i=0,flip=false;
+function render(){c.textContent=D.cards[i][flip?1:0];c.lang=flip?"ru":"en";c.setAttribute("aria-pressed",String(flip));note.textContent=(i+1)+" / "+D.cards.length;aud.textContent=""}
+function move(delta){i=(i+delta+D.cards.length)%D.cards.length;flip=false;render()}
+row.append(button("Previous",()=>move(-1)),button("Listen",()=>say(D.cards[i][0],aud)),button("Next",()=>move(1)),note);p.append(c,row,aud);render()
+}
+function flag(msg){const o=mk("p",msg||"","status");o.setAttribute("role","status");return o}
+(D.groups||[]).forEach(([name,qs],g)=>{
+const p=panel(name,"practice-"+g), box=mk("div",null,"quiz"), result=flag();const key="g"+g;
+p.append(mk("h2",name),mk("p","Choose the best option for each sentence. You can check the set once."),box);
+const inputs=[];
+qs.forEach(([prompt,opts],j)=>{
+const field=mk("fieldset");field.append(mk("legend",(j+1)+". "+prompt));opts.forEach((value,k)=>{
+const l=mk("label"),a=mk("input");a.type="radio";a.name=key+"q"+j;a.value=k;a.checked=s.answers[key]?.[j]===k;a.disabled=Number.isInteger(s.results[key]);
+a.onchange=()=>{(s.answers[key]||(s.answers[key]={}))[j]=k;save()};inputs.push(a);l.append(a,document.createTextNode(value));field.append(l)});box.append(field)
+});
+const b=button("Check",()=>{
+if(Number.isInteger(s.results[key]))return;
+const answers=s.answers[key]||{};if(Object.keys(answers).length!==qs.length){result.textContent="Choose an answer for every item before checking.";return}
+s.results[key]=qs.reduce((n,q,j)=>n+Number(answers[j]===q[2]),0);save();inputs.forEach(a=>a.disabled=true);render();refreshSend();
+},"check");
+function render(){b.disabled=Number.isInteger(s.results[key]);if(b.disabled)result.textContent="Score: "+s.results[key]+" / "+qs.length}
+p.append(b,result);render()
+});
+if(D.forms){
+const p=panel("20–28 · Grammar","grammar"), content=mk("p",null,"formtext"), result=flag(), fields=[];
+p.append(mk("h2","Grammar · Tasks 20–28"),mk("p","Преобразуйте слово в скобках так, чтобы оно грамматически соответствовало тексту. Впишите ответы в пропуски."),content);
+D.forms.forEach(([base],j)=>{
+content.append(document.createTextNode(D.text[j]));const label=mk("label",null,"gap"),a=mk("input");a.setAttribute("aria-label","Task "+(20+j)+": "+base);a.autocomplete="off";a.value=s.answers["f"+j]||"";a.disabled=Number.isInteger(s.results.grammar);a.oninput=()=>{s.answers["f"+j]=a.value;save()};fields.push(a);
+label.append(mk("b",String(20+j)),a,mk("small","("+base+")"));content.append(label)
+});
+content.append(document.createTextNode(D.text.at(-1)));
+const norm=x=>x.toLowerCase().replace(/\s+/g,"");
+const b=button("Проверить",()=>{if(Number.isInteger(s.results.grammar))return;if(fields.some(a=>!a.value.trim())){result.textContent="Заполните все девять пропусков.";return}
+s.results.grammar=D.forms.reduce((n,[_,keys],j)=>n+Number(keys.some(k=>norm(k)===norm(fields[j].value))),0);save();fields.forEach(a=>a.disabled=true);render()},"check");
+function render(){b.disabled=Number.isInteger(s.results.grammar);if(b.disabled)result.textContent="Результат: "+s.results.grammar+" / "+D.forms.length}
+p.append(b,result);render()
+}
+if(D.speak){
+const p=panel("3 · Speaking","speaking");p.append(mk("h2","Speaking · Task 3"),mk("p","You are going to give a talk about repairing things instead of throwing them away. Remember to say:"));
+const ul=mk("ul");D.speak.forEach(x=>ul.append(mk("li",x)));p.append(ul,mk("p","Give a talk of 10–12 sentences. Cover all four points and include a reason or an example."));
+const row=mk("div",null,"row"), clock=mk("span","01:30","clock"), bar=mk("progress"), timerMsg=flag("Preparation: 1 minute 30 seconds. Speaking: up to 2 minutes.");bar.max=90;bar.value=90;bar.setAttribute("aria-label","Timer remaining");
+let tick=null;
+function run(seconds,label){clearInterval(tick);const end=Date.now()+seconds*1000;bar.max=seconds;timerMsg.textContent=label;
+function show(){const left=Math.max(0,Math.ceil((end-Date.now())/1000));clock.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");bar.value=left;if(!left){clearInterval(tick);timerMsg.textContent=label==="Preparation"?"Preparation complete. Start speaking.":"Speaking time is up."}}
+tick=setInterval(show,200);show()}
+const mark=button("Отметить монолог выполненным",()=>{s.results.speaking=true;save();mark.disabled=true;mark.textContent="Монолог отмечен"});if(s.results.speaking){mark.disabled=true;mark.textContent="Монолог отмечен"};row.append(button("Start preparation",()=>run(90,"Preparation")),button("Start speaking",()=>run(120,"Speaking")),clock);p.append(row,bar,timerMsg,mark)
+}
+if(D.writing){
+const p=panel("Writing","writing");const a=mk("textarea");a.setAttribute("aria-label","Your response");a.value=s.writing||"";const n=mk("p","","hint");const count=()=>{const v=a.value.trim();n.textContent=(v?v.split(/\s+/).length:0)+" words · Saved on this device only. Copy your response or bring it to class."};a.oninput=()=>{s.writing=a.value;save();count()};p.append(mk("h2","Writing · 80–100 words"),mk("p",D.writing),a,n);count()
+}
+const PAGE="2026-12-03", send=$("send"), out=$("sent");let sending=false;
+function refreshSend(){
+if(!D.send)return;
+const api=window.HWSent, done=api&&api.isSent("nikita",PAGE);
+send.disabled=sending||!api||done||!D.groups.every((_,j)=>Number.isInteger(s.results["g"+j]));
+if(done&&!out.textContent)out.textContent=api.badge("nikita",PAGE).includes("hwwait")?"Saved here. Delivery is pending.":"Already sent.";
+}
+if(D.send){$("delivery").hidden=false;send.onclick=async()=>{
+if(send.disabled||!confirm("Send this homework to your teacher?"))return;
+sending=true;refreshSend();try{
+const scores=[s.results.g0+" / "+D.groups[0][1].length,s.results.g1+" / "+D.groups[1][1].length];
+const answers=D.groups.flatMap(([,qs],g)=>qs.map((q,j)=>{const k=s.answers["g"+g][j];return {answer:q[1][k],ok:k===q[2]}}));
+const receipt=await HWSent.submit({student:"nikita",name:"Никита",page:PAGE,title:"3 December · "+D.title,data:{vocabulary:scores[0],phrasal_verbs:scores[1],answers}});out.textContent=receipt.pending?"Saved here. It will be sent when the connection is available.":"Sent to your teacher.";if(window.HWLock)HWLock.page({id:"nikita:"+PAGE,home:"index.html",keep:"#cards"});
+}catch(e){out.textContent="Could not send. Please try again."}finally{sending=false;refreshSend()}
+};refreshSend();if(window.HWLock)HWLock.page({id:"nikita:"+PAGE,home:"index.html",keep:"#cards"})}
+if(sections.length)(sections.find(([,p])=>"#"+p.id===location.hash)||sections[0])[0].click();
+})();
+</script></body></html>
