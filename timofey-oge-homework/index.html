@@ -5,62 +5,60 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Timofey — OGE Homework</title>
 <style>
+/* Same calm turquoise look as the hub (../timofey/). One date at a time, so everything fits without scrolling. */
 :root{
-  --bg:#cdd6dc; --card:#edf1f3; --card2:#dde4e8; --ink:#1d2932; --muted:#566673; --line:#b3c0c9; --steel:#44637d;
-  --accent:#41705f; --ok:#2f6f54; --okbg:#e3f1ea;
-  --serif:Georgia,"Times New Roman",Times,serif;
+  --bg:#dff3f1; --ink:#10282b; --muted:#4f6b6e; --teal:#16808a; --line:#bfe2de; --soft:#c7ebe7;
+  --ok:#2f7d5b;
+  --sans:"Segoe UI","Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"Courier New",monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;color:var(--ink);font-family:var(--serif);background:var(--bg);
-  background-image:linear-gradient(rgba(40,60,75,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(40,60,75,.07) 1px,transparent 1px);
-  background-size:32px 32px}
+html,body{margin:0;height:100%}
+body{font-family:var(--sans);color:var(--ink);background:linear-gradient(110deg,#e9f7f5 0%,var(--bg) 55%,#cfebe8 100%)}
 a{color:inherit;text-decoration:none}
-.page{height:100%;display:flex;flex-direction:column;gap:12px;padding:14px 18px}
-.top{flex:0 0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);border-radius:6px;background:var(--card2);font-size:15px;font-weight:700;padding:5px 12px}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.top h1{margin:0;font-size:22px;flex:1}
-.legend{display:flex;gap:8px;font-size:14px;color:var(--muted);align-items:center}
+button{font:inherit;color:inherit}
+.page{height:100%;display:flex;flex-direction:column;gap:10px;padding:0 12px 10px}
 
-.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.tab{padding:7px 16px;background:var(--steel);color:#e6edf2;font-size:16px}
-.tab b{color:#a8d8c2}
+.top{flex:0 0 46px;display:flex;align-items:center;gap:12px;margin:0 -12px;padding:0 12px;background:#1f4f55;color:#e3f1ef}
+.btn{border:0;border-radius:8px;background:#fff;color:var(--ink);font-size:15px;font-weight:600;padding:5px 12px}
+.top h1{margin:0;flex:1;font-size:15px;font-weight:600}
+.legend{display:flex;gap:6px;align-items:center;margin-left:auto}
 
-.practice .row{display:grid;grid-template-columns:repeat(6,auto);gap:8px;padding:10px 12px}
-.sec{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;padding:0 10px;
-  border:1px solid var(--line);border-radius:6px;background:var(--card2);font-size:17px;font-weight:700;white-space:nowrap}
-.sec span{color:var(--muted);font-weight:400}
-.sec:hover{border-color:var(--accent);color:var(--accent)}
 
-.hw{flex:1;min-height:0;display:flex;flex-direction:column}
-.hw .list{flex:1;min-height:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:12px}
-.day{border:1px solid var(--line);border-radius:8px;background:#f6f8f9}
-.day-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line)}
-.day-h h2{margin:0;font-size:20px}
-.day-h .cnt{font-size:16px;color:var(--muted)}
-.day-h .cnt.all{color:var(--ok);font-weight:700}
-.rows{display:grid;grid-template-columns:1fr;gap:4px 22px;padding:8px 14px 10px}
-.rows.one{grid-template-columns:1fr}
+.practice{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.practice .lab{font-family:var(--mono);font-size:15px;color:var(--muted);margin-right:4px}
+.sec{display:inline-flex;align-items:center;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.85);font-size:17px}
+.sec:hover{background:#fff;border-color:#7cc7c0}
 
-.r{display:flex;align-items:center;gap:10px;min-height:42px}
-.r .lab{flex:0 0 150px;font-size:17px;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border:1px solid var(--line);border-radius:6px;
-  background:var(--card2);font-size:16px;font-weight:700;white-space:nowrap}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
-.chip i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
-.chip.done{border-color:var(--ok);color:var(--ok);background:#fff}
-.chip.done i{color:var(--ok)}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.day{display:inline-flex;align-items:baseline;gap:10px;height:42px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.6);cursor:pointer;font-size:18px}
+.day small{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.day.on{background:#fff;border-color:var(--teal);box-shadow:inset 0 -3px 0 var(--teal)}
+.day.all small{color:var(--ok)}
+.day:hover{border-color:#7cc7c0}
+
+.card{flex:1;min-height:0;overflow:auto;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:12px;padding:6px 18px}
+.r{display:flex;align-items:center;gap:14px;min-height:50px;border-top:1px solid #e1f1ef}
+.r:first-child{border-top:0}
+.r .sl{flex:0 0 150px;font-size:18px;font-weight:600}
+.grp{display:flex;align-items:center;gap:6px;margin-right:16px}
+.grp em{font-style:normal;font-size:16px;color:var(--muted);margin-right:2px}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;height:36px;padding:0 10px;
+  border:1px solid var(--line);border-radius:8px;background:#fff;font-family:var(--mono);font-size:16px;white-space:nowrap}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.done{border-color:var(--ok);color:var(--ok)}
 .chip.sent{border-color:var(--ok);background:var(--ok);color:#fff}
-.chip.sent i{color:#d6efe3}
+.chip.done::after,.chip.sent::after{content:"✓";font-size:13px}
+.legend .chip{font-family:var(--sans);font-size:14px;height:30px;min-width:0;color:var(--ink)}
+.legend .chip.sent{color:#fff}
 
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:900px){
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:800px){
   html,body{height:auto}
-  .practice .row{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sec{white-space:normal}
-  .rows{grid-template-columns:1fr}
-  .hw .list{overflow:visible}
+  .page{height:auto;padding:12px}
+  .card{overflow:visible}
+  .r{flex-wrap:wrap;padding:6px 0}
+  .r .sl{flex-basis:100%}
 }
 </style>
 </head>
@@ -69,20 +67,12 @@ a{color:inherit;text-decoration:none}
   <header class="top">
     <a class="btn" href="../timofey/">← Hub</a>
     <h1>OGE Homework</h1>
-    <div class="legend">
-      <span class="chip">To do</span><span class="chip done">Done <i>✓</i></span><span class="chip sent">Sent <i>✓</i></span>
-    </div>
+    <div class="legend"><span class="chip">To do</span><span class="chip done">Done</span><span class="chip sent">Sent</span></div>
   </header>
 
-  <section class="panel practice">
-    <div class="tab"><b>//</b> practice · 2 examples in each section</div>
-    <div class="row" id="practice"></div>
-  </section>
-
-  <section class="panel hw">
-    <div class="tab"><b>//</b> homework</div>
-    <div class="list" id="list"></div>
-  </section>
+  <nav class="practice" id="practice"><span class="lab">practice:</span></nav>
+  <div class="days" id="days" role="tablist"></div>
+  <section class="card" id="card"></section>
 </div>
 
 <script src="../timofey-oge/oge-data.js?v=20261024"></script>
@@ -91,9 +81,9 @@ a{color:inherit;text-decoration:none}
 (function(){
   "use strict";
   var $=function(id){return document.getElementById(id);};
-  try{if(self!==top)document.body.classList.add("embed");}catch(e){}
-  var T="../timofey-oge/?from=hw&v=20261112b#";
-  var P="../timofey-homework/oge-practice.html?v=20261112b#";
+  try{if(self!==top)document.documentElement.classList.add("embed");}catch(e){}
+  var T="../timofey-oge/?from=hw&v=20261113a#";
+  var P="../timofey-homework/oge-practice.html?v=20261113a#";
 
   /* ---- what Timofey has done: read from this device ---- */
   function read(k){try{return JSON.parse(localStorage.getItem(k)||"null")||null;}catch(e){return null;}}
@@ -115,8 +105,8 @@ a{color:inherit;text-decoration:none}
   function trainer(id,n){
     var k=id+":"+n;if(RECEIVED.indexOf(k)>=0)return "sent";var r=S.res[k];if(!r)return "";
     if(S.sent[k]||r.sent)return "sent";
-    var stepper=/^(tf|mt|gr|wf)$/.test(id);
-    if(stepper?filled(r.a)>=size(id,n):id==="s2"?filled(r.a)>=size(id,n):r.done)return "done";
+    var stepper=/^(tf|mt|gr|wf|s2)$/.test(id);
+    if(stepper?filled(r.a)>=size(id,n):r.done)return "done";
     return "";
   }
   function words(t){return ((t||"").match(/[A-Za-z0-9'’-]+/g)||[]).length;}
@@ -132,60 +122,63 @@ a{color:inherit;text-decoration:none}
 
   /* ---- practice: 2 examples per section ---- */
   [["Reading","tf"],["Grammar","gr"],["Word formation","wf"],["Writing","wr"],["Speaking","s2"],["Book 2026","bks"]].forEach(function(s){
-    var a=document.createElement("a");a.className="sec";a.href=T+s[1];a.innerHTML=s[0]+"<span>›</span>";$("practice").appendChild(a);
+    var a=document.createElement("a");a.className="sec";a.href=T+s[1];a.textContent=s[0];$("practice").appendChild(a);
   });
 
-  /* ---- homework by date (newest first) ---- */
-  function items(n){
+  /* ---- homework by date: row = [section, [[group name, chips]]] ---- */
+  function nums(id,ns){return ns.map(function(n){return {label:String(n).padStart(2,"0"),href:T+id+"/"+n,st:trainer(id,n)};});}
+  function trainerRows(ns){
     return [
-      ["Reading",[["T/F","tf",n],["Matching","mt",n]]],
-      ["Grammar",[["Task","gr",n]]],
-      ["Word formation",[["Task","wf",n]]],
-      ["Writing",[["Email","wr",n]]],
-      ["Speaking",[["Aloud","s1",n],["Interview","s2",n],["Talk","s3",n]]]
+      ["Reading",[["T/F",nums("tf",ns)],["Matching",nums("mt",ns)]]],
+      ["Grammar",[["Tasks",nums("gr",ns)]]],
+      ["Word formation",[["Tasks",nums("wf",ns)]]],
+      ["Writing",[["Email",nums("wr",ns)]]],
+      ["Speaking",[["Aloud",nums("s1",ns)],["Interview",nums("s2",ns)],["Talk",nums("s3",ns)]]]
     ];
   }
-  function trainerRows(ns){
-    return items(0).map(function(row){
-      var chips=[];
-      row[1].forEach(function(c){ns.forEach(function(n){
-        chips.push({label:c[0]+" "+String(n).padStart(2,"0"),href:T+c[1]+"/"+n,st:trainer(c[1],n)});
-      });});
-      return [row[0],chips];
+  var DAYS=[
+    {date:"9 Nov",rows:[
+      ["Writing",[["Email",[0,1,2].map(function(i){return {label:String(i+1),href:P+i,st:practiceLetter(i)};})]]],
+      ["Reading",[["Text",[0,1,2,3].map(function(i){return {label:String(i+1),href:P+(i+3),st:practiceReading(i)};})]]],
+      ["Speaking",[["",[["Aloud","s1"],["Interview","s2"],["Talk","s3"]].map(function(c){return {label:c[0],href:T+c[1],st:null};})]]]
+    ]},
+    {date:"17 Oct",rows:trainerRows([4,5,6])},
+    {date:"8 Oct",rows:trainerRows([3]).concat([["Book 2026",[["Variant",[{label:"3",href:T+"bks/3",st:trainer("bks",3)}]]]]])}
+  ];
+  DAYS.forEach(function(d){
+    var all=0,ok=0;
+    d.rows.forEach(function(r){r[1].forEach(function(g){g[1].forEach(function(c){if(c.st!==null){all++;if(c.st)ok++;}});});});
+    d.all=all;d.ok=ok;
+  });
+
+  function show(i){
+    try{sessionStorage.setItem("timofey-oge-hw-day",String(i));}catch(e){}
+    [].forEach.call($("days").children,function(b,k){b.classList.toggle("on",k===i);b.setAttribute("aria-selected",k===i);});
+    var card=$("card");card.replaceChildren();
+    DAYS[i].rows.forEach(function(r){
+      var row=document.createElement("div");row.className="r";
+      var sl=document.createElement("div");sl.className="sl";sl.textContent=r[0];row.appendChild(sl);
+      r[1].forEach(function(g){
+        var grp=document.createElement("div");grp.className="grp";
+        if(g[0]){var em=document.createElement("em");em.textContent=g[0];grp.appendChild(em);}
+        g[1].forEach(function(c){
+          var a=document.createElement("a");a.href=c.href;a.className="chip"+(c.st?" "+c.st:"");a.textContent=c.label;
+          if(c.st)a.title=c.st==="sent"?"Sent to Tatyana":"Done";
+          grp.appendChild(a);
+        });
+        row.appendChild(grp);
+      });
+      card.appendChild(row);
     });
   }
-  var DAYS=[
-    {date:"9 November",rows:[
-      ["Writing",[0,1,2].map(function(i){return {label:"Email "+(i+1),href:P+i,st:practiceLetter(i)};})],
-      ["Reading",[0,1,2,3].map(function(i){return {label:"Text "+(i+1),href:P+(i+3),st:practiceReading(i)};})],
-      ["Speaking",[["Reading aloud","s1"],["Interview","s2"],["Talk","s3"]].map(function(c){return {label:c[0],href:T+c[1],st:null};})]
-    ]},
-    {date:"17 October",one:true,rows:trainerRows([4,5,6])},
-    {date:"8 October",one:true,rows:trainerRows([3]).concat([["Book 2026",[{label:"Variant 3",href:T+"bks/3",st:trainer("bks",3)}]]])}
-  ];
-
-  DAYS.forEach(function(d){
-    var day=document.createElement("article");day.className="day";
-    var all=0,ok=0;
-    var rows=document.createElement("div");rows.className="rows"+(d.one?" one":"");
-    d.rows.forEach(function(r){
-      var row=document.createElement("div");row.className="r";
-      var lab=document.createElement("div");lab.className="lab";lab.textContent=r[0];
-      var chips=document.createElement("div");chips.className="chips";
-      r[1].forEach(function(c){
-        var a=document.createElement("a");a.href=c.href;a.className="chip"+(c.st?" "+c.st:"");
-        a.textContent=c.label;
-        if(c.st){var i=document.createElement("i");i.textContent=c.st==="sent"?"sent ✓":"done ✓";a.appendChild(i);}
-        if(c.st!==null){all++;if(c.st)ok++;}
-        chips.appendChild(a);
-      });
-      row.append(lab,chips);rows.appendChild(row);
-    });
-    var h=document.createElement("div");h.className="day-h";
-    var h2=document.createElement("h2");h2.textContent=d.date;
-    var cnt=document.createElement("div");cnt.className="cnt"+(ok===all?" all":"");cnt.textContent=ok===all?"all done ✓":ok+" / "+all+" done";
-    h.append(h2,cnt);day.append(h,rows);$("list").appendChild(day);
+  DAYS.forEach(function(d,i){
+    var b=document.createElement("button");b.type="button";b.className="day"+(d.ok===d.all?" all":"");b.setAttribute("role","tab");
+    b.textContent=d.date;var s=document.createElement("small");s.textContent=d.ok===d.all?"all done":d.ok+"/"+d.all+" done";b.appendChild(s);
+    b.addEventListener("click",function(){show(i);});$("days").appendChild(b);
   });
+  /* coming back from a task keeps the same date open */
+  var start=0;try{start=Math.min(DAYS.length-1,Math.max(0,parseInt(sessionStorage.getItem("timofey-oge-hw-day")||"0",10)||0));}catch(e){}
+  show(start);
 })();
 </script>
 </body>

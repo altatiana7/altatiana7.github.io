@@ -1,0 +1,13 @@
+"Выбери слово, которое подходит по смыслу."	"Choose the word that fits."
+"Поставь слово в скобках в нужную форму. Вводи ответ полностью."	"Put the word in brackets into the correct form. Type the full answer."
+"Образуй новое слово от слова в скобках."	"Form a new word from the word in brackets."
+"Прочитай текст. Выбери True, False или Not stated."	"Read the text. Choose True, False or Not stated."
+"Ответь на все три вопроса Бена. Напиши 100–120 слов."	"Answer all three of Ben's questions. Write 100–120 words."
+"Интервью: 4 карточки по 6 вопросов, на каждый ответ 40 секунд."	"Interview: 4 cards, 6 questions each, 40 seconds for each answer."
+const OGE_SEC="ОГЭ Reading";	const OGE_SEC="OGE Reading";
+"ОГЭ · чтение · задание от 6 ноября"	"OGE · Reading · 6 November"
+"Домашка от 6 ноября: два текста ОГЭ, к каждому 8 вопросов True / False / Not stated. Всего 16 баллов."	"Homework 6 November: two OGE texts, 8 True / False / Not stated questions each. 16 points in total."
+"Пока заданий нет."	"No homework yet."
+aria-label="Разделы"	aria-label="Sections"
+>Ответы уходят Татьяне автоматически<	>Answers go to Tatyana automatically<
+<html lang="ru">	<html lang="en">

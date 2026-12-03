@@ -1,0 +1,45 @@
+/* Компактный вид страниц Тимофея (по образцу домашки ЕГЭ Кати/Риты):
+   одна тёмная полоса сверху (← Hub, выбор раздела, счёт), без бокового меню,
+   средний ровный шрифт, задание занимает всю высоту окна. Подключается последним. */
+:root{
+  --c-bar:#1f4f55; --c-bg:#eef7f6; --c-card:#fff; --c-line:#c9e3e0; --c-ink:#10282b; --c-muted:#4f6b6e;
+  --c-acc:#16808a; --c-acc2:#0f6670;
+}
+html,body{font-family:"Segoe UI",Roboto,Arial,sans-serif!important;font-size:17px!important;color:var(--c-ink)!important;
+  background:var(--c-bg)!important;background-image:none!important}
+body{grid-template-rows:46px minmax(0,1fr)!important}
+button,input,textarea,select{font-family:inherit!important}
+
+/* верхняя полоса */
+.top{background:var(--c-bar)!important;color:#e3f1ef!important;gap:10px!important;padding:0 12px!important}
+.top b{color:#9fe0d6!important}
+.top .grow{font-size:15px!important;color:#cfe7e3}
+.top .note{font-size:13px!important;color:#b9d6d2!important}
+.top .stat{font-size:15px!important}
+.top .btn{background:#fff!important;border:0!important;color:var(--c-ink)!important;font-size:15px!important;font-weight:600!important;padding:5px 12px!important;border-radius:8px!important}
+.secsel{height:32px;max-width:340px;border:0;border-radius:999px;background:#d6efec;color:var(--c-ink);font-size:15px;font-weight:600;padding:0 12px;cursor:pointer}
+.secsel:focus-visible{outline:2px solid #9fe0d6}
+
+/* без бокового меню: задание на всю ширину */
+.shell{grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding:8px 12px 10px!important}
+.shell>.nav{display:none!important}
+.panel{background:transparent!important;border:0!important;border-radius:0!important}
+.tab{background:transparent!important;color:var(--c-ink)!important;font-size:15px!important;font-weight:700!important;padding:0 2px 6px!important;white-space:normal!important}
+.tab b{color:var(--c-acc)!important}
+.body{padding:0!important;gap:8px!important}
+
+/* панели с текстом и вопросами */
+.source{background:var(--c-card)!important;border:1px solid var(--c-line)!important;border-radius:12px!important;padding:12px 16px!important}
+.btn{font-size:16px!important;font-weight:600!important;padding:6px 14px!important;border-radius:9px!important}
+.btn.primary{background:var(--c-acc)!important;border-color:var(--c-acc)!important;color:#fff!important}
+.btn.primary:hover{background:var(--c-acc2)!important}
+.num{width:36px!important;height:34px!important;border-radius:50%!important;font-size:15px!important}
+.num.cur{border-color:var(--c-acc)!important;color:var(--c-acc)!important;box-shadow:0 0 0 1px var(--c-acc)!important}
+h1,h2,h3{font-size:18px!important}
+
+@media(max-width:820px){
+  body{display:block!important}
+  .top{flex-wrap:wrap!important;padding:6px 10px!important}
+  .secsel{max-width:100%}
+}
+.focus .tab{display:none!important}

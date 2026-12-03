@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"timofey-site","runtimeExecutable":"powershell","runtimeArgs":["-NoProfile","-ExecutionPolicy","Bypass","-File",".claude/serve-site.ps1"],"port":8766}]}

@@ -102,23 +102,15 @@ h1 .cur{display:inline-block;width:.55em;height:.08em;margin-left:.1em;backgroun
 <script>
 (()=>{
   const $=id=>document.getElementById(id);
-  const V='20261112e';
+  const V='20261113a';
   const PAGES={
     oge:['OGE Homework','../timofey-oge-homework/?v='+V],
     homework:['ON SCREEN Homework','../timofey-homework/?v='+V],
     practice:['OGE Practice','../timofey-oge/?v='+V+'#reading']
   };
   const screen=$('screen');
-  function openPage(key){
-    const p=PAGES[key];if(!p)return;
-    $('title').textContent=p[0];
-    const ws=$('ws');ws.innerHTML='';
-    const f=document.createElement('iframe');f.title=p[0];f.src=p[1];
-    /* inner pages have their own "← Hub" link; the bar above already has one */
-    f.addEventListener('load',()=>{try{f.contentDocument.querySelectorAll('a[href="../timofey/"]').forEach(a=>a.style.display='none');}catch(e){}});
-    ws.appendChild(f);
-    screen.classList.add('open');screen.setAttribute('aria-hidden','false');
-  }
+  /* each section opens as its own full page with one dark bar and its own "← Hub" link */
+  function openPage(key){const p=PAGES[key];if(p)location.href=p[1];}
   function closeScreen(){screen.classList.remove('open');screen.setAttribute('aria-hidden','true');$('ws').innerHTML='';}
   document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));
   $('back').addEventListener('click',closeScreen);
