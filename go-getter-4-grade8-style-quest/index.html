@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Quest · Go Getter 4 — English Revision · Grade 8</title>
+<meta name="description" content="Интерактивный урок-повторение для 8 класса: одежда и стиль, степени сравнения, артикли, порядок прилагательных, чтение, аудирование, говорение.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="hanger" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 18a6 6 0 1 1 9 5.2c-2 1.1-3 2.3-3 4.3V30"/><path d="M32 30 6 46a3 3 0 0 0 1.6 5.5h48.8A3 3 0 0 0 58 46L32 30Z"/></svg>
+  </div>
+  <div class="htitle">
+    <h1>Style Quest · Go Getter 4</h1>
+    <p>English Revision · Grade 8</p>
+  </div>
+  <div class="hcards">
+    <div class="goal"><div class="gi">🎯</div><div><b>Lesson goal:</b><span>Revise vocabulary, grammar and skills about clothes, style and everyday life.</span></div></div>
+    <button class="timer-card" id="lessonTimer" title="Нажми, чтобы запустить/остановить таймер урока">⏱️ <span>60 min</span></button>
+    <div class="stars" id="stars" title="Звёзды">⭐ <span>0</span></div>
+    <button class="icon-btn" id="soundBtn" title="Звук">🔊</button>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="side" id="side">
+    <button data-view="home" class="active"><span class="ic">🏠</span>Home</button>
+    <button data-view="vocab"><span class="ic">🗂️</span>Vocabulary<span class="chk">✓</span></button>
+    <button data-view="training"><span class="ic">🏋️</span>Training<span class="chk">✓</span></button>
+    <button data-view="reading"><span class="ic">📖</span>Reading<span class="chk">✓</span></button>
+    <button data-view="listening"><span class="ic">🎧</span>Listening<span class="chk">✓</span></button>
+    <button data-view="speaking"><span class="ic">💬</span>Speaking<span class="chk">✓</span></button>
+    <button data-view="outfit"><span class="ic">👗</span>Outfit Creator<span class="chk">✓</span></button>
+    <button data-view="memory"><span class="ic">🎮</span>Photo Memory<span class="chk">✓</span></button>
+    <button data-view="quiz"><span class="ic">🏆</span>Quiz<span class="chk">✓</span></button>
+    <button data-view="teacher"><span class="ic">⚙️</span>Teacher Mode</button>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section class="view active" id="v-home">
+      <div class="cards" id="homeCards"></div>
+      <div class="mini-row">
+        <button class="mini" data-go="memory"><span class="mi">🎮</span><span><b>Photo Memory</b><span>Memory cards & photo challenge</span></span></button>
+        <button class="mini" data-go="quiz"><span class="mi">🏆</span><span><b>Final Quiz</b><span>15 questions · get your mark</span></span></button>
+        <button class="mini" data-go="training" data-sub="order"><span class="mi">🔤</span><span><b>Order of Adjectives</b><span>a lovely long red silk dress</span></span></button>
+      </div>
+      <div class="youwill" id="youWill"></div>
+    </section>
+
+    <!-- VOCABULARY -->
+    <section class="view" id="v-vocab">
+      <div class="vtitle"><div class="vi">🗂️</div><div><h2>Vocabulary</h2><p>Learn and revise key words.</p></div></div>
+      <div class="subtabs" data-for="vocab"><button data-sub="bank" class="active">📚 Word Bank</button><button data-sub="cards">🃏 Flashcards</button><button data-sub="vquiz">⚡ Quick Check</button></div>
+      <div class="sub active" data-sub="bank"><div class="panel"><div class="filters" id="vFilters"></div><div id="vList"></div></div></div>
+      <div class="sub" data-sub="cards"><div class="panel"><div class="fc-wrap">
+        <div class="hint" id="fcMeta"></div><div class="bar"><i id="fcBar"></i></div>
+        <div class="fc" id="fc"><div class="fc-in"><div class="fc-f fc-front" id="fcFront"></div><div class="fc-f fc-back" id="fcBack"></div></div></div>
+        <div class="row c"><button class="rbtn" id="fcPrev">◀</button><button class="btn pk" id="fcAgain">🔁 Again</button><button class="btn g" id="fcKnow">✓ I know it</button><button class="rbtn" id="fcNext">▶</button></div>
+        <div class="row c"><button class="btn sm y" id="fcSay">🔊 Listen</button><button class="btn sm ghost" id="fcShuffle">🔀 Shuffle</button><button class="btn sm ghost" id="fcMode">🇷🇺 → 🇬🇧</button></div>
+      </div></div></div>
+      <div class="sub" data-sub="vquiz"><div class="panel" id="vqBox"></div></div>
+    </section>
+
+    <!-- TRAINING -->
+    <section class="view" id="v-training">
+      <div class="vtitle"><div class="vi">🏋️</div><div><h2>Training</h2><p>Practise vocabulary and grammar in different tasks.</p></div></div>
+      <div class="subtabs" data-for="training">
+        <button data-sub="comp" class="active">📈 Comparatives</button>
+        <button data-sub="art">🅰️ Articles</button>
+        <button data-sub="order">🔤 Order of Adjectives</button>
+        <button data-sub="phr">🧩 Phrasal verbs</button>
+      </div>
+      <div class="sub active" data-sub="comp"><div class="panel">
+        <div class="rule"><b>Comparatives & superlatives:</b> cheap → cheap<b>er</b> → the cheap<b>est</b> · comfortable → <b>more</b> comfortable → <b>the most</b> comfortable · good → better → the best · bad → worse → the worst<br>
+          <b>much / far</b> + comparative: <i>much cheaper</i> · <b>(not) as … as</b>: <i>not as warm as</i> · <b>less … than</b> · <b>the more …, the more …</b> · <b>more and more</b></div>
+        <div id="compList"></div><div class="feedback" id="compFb"></div><div class="row c mt"><button class="btn ghost" data-reset="comp">↺ Try again</button></div>
+      </div></div>
+      <div class="sub" data-sub="art"><div class="panel">
+        <div class="rule p"><b>a / an</b> — один из многих, впервые упоминаем, профессия: <i>a jacket, an orange hoodie, She's a designer.</i><br>
+          <b>the</b> — уже известно / единственное / превосходная степень: <i>the jacket I bought, the sun, the most expensive shop</i><br>
+          <b>— (zero)</b> — в общем смысле (мн. ч., неисчисл.), города, дни недели: <i>Jeans are popular. Paris. on Saturdays</i></div>
+        <div id="artList"></div><div class="feedback" id="artFb"></div><div class="row c mt"><button class="btn ghost" data-reset="art">↺ Try again</button></div>
+      </div></div>
+      <div class="sub" data-sub="order"><div class="panel">
+        <div class="rule y"><b>Order of adjectives</b> — порядок прилагательных перед существительным:
+          <div class="order-rule"><span>1 opinion</span><span>2 size / length</span><span>3 age</span><span>4 shape / fit</span><span>5 colour</span><span>6 pattern</span><span>7 origin</span><span>8 material</span><span>NOUN</span></div>
+          <i>a <b>lovely long red silk</b> dress · <b>stylish new black leather</b> boots · a <b>cool baggy grey cotton</b> hoodie</i></div>
+        <div class="subtabs" style="margin-bottom:10px" id="orderModes"><button data-m="build" class="active">🧱 Build the phrase</button><button data-m="choose">✅ Choose the correct one</button><button data-m="fix">🛠️ Find the mistake</button></div>
+        <div id="orderBox"></div>
+      </div></div>
+      <div class="sub" data-sub="phr"><div class="panel">
+        <div class="rule"><b>put on</b> надеть · <b>take off</b> снять · <b>try on</b> примерить · <b>dress up</b> нарядиться · <b>go with</b> сочетаться · <b>hang up</b> повесить · <b>wear out</b> износить · <b>show off</b> хвастаться<br>
+          <b>fit</b> — подходит по размеру · <b>suit</b> — идёт, к лицу · <b>match</b> — совпадает (цвет/стиль) · <b>wear</b> — носить (одежду) · <b>carry</b> — нести (сумку)</div>
+        <div id="phrList"></div><div class="feedback" id="phrFb"></div><div class="row c mt"><button class="btn ghost" data-reset="phr">↺ Try again</button></div>
+      </div></div>
+    </section>
+
+    <!-- READING -->
+    <section class="view" id="v-reading">
+      <div class="vtitle"><div class="vi">📖</div><div><h2>Reading</h2><p>Read three stories and check your understanding.</p></div></div>
+      <div class="stabs" id="sTabs"></div>
+      <div class="panel" id="storyBox"></div>
+    </section>
+
+    <!-- LISTENING -->
+    <section class="view" id="v-listening">
+      <div class="vtitle"><div class="vi">🎧</div><div><h2>Listening</h2><p>Listen to teens talking about style and do the tasks. (10 tasks)</p></div></div>
+      <div id="listenBox"></div>
+      <div class="panel" id="listenRes" style="display:none"></div>
+    </section>
+
+    <!-- SPEAKING -->
+    <section class="view" id="v-speaking">
+      <div class="vtitle"><div class="vi">💬</div><div><h2>Speaking</h2><p>Discuss the questions and express your opinion.</p></div></div>
+      <div class="subtabs" data-for="speaking"><button data-sub="qs" class="active">❓ Question cards</button><button data-sub="cmp">🖼️ Compare photos</button></div>
+      <div class="sub active" data-sub="qs"><div class="panel" id="spBox"></div></div>
+      <div class="sub" data-sub="cmp"><div class="panel" id="cmpBox"></div></div>
+    </section>
+
+    <!-- OUTFIT -->
+    <section class="view" id="v-outfit">
+      <div class="vtitle"><div class="vi">👗</div><div><h2>Outfit Creator</h2><p>Create a modern outfit for different situations — and describe it with adjectives in the right order!</p></div></div>
+      <div class="sits" id="sits"></div>
+      <div class="oc">
+        <div class="mannequin" id="manq"></div>
+        <div><div id="cats"></div>
+          <div class="panel"><h3>📝 Describe your outfit</h3><div class="desc" id="desc">Choose clothes to see your description.</div>
+            <div class="row mt"><button class="btn y" id="ocSay">🔊 Read aloud</button><button class="btn g" id="ocCheck">✓ Check my outfit</button><button class="btn ghost" id="ocRandom">🎲 Random</button><button class="btn ghost" id="ocClear">↺ Clear</button></div>
+            <div class="feedback" id="ocFb"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORY -->
+    <section class="view" id="v-memory">
+      <div class="vtitle"><div class="vi">🎮</div><div><h2>Photo Memory</h2><p>Train your memory — find pairs and remember the details!</p></div></div>
+      <div class="subtabs" data-for="memory"><button data-sub="pairs" class="active">🃏 Memory Cards</button><button data-sub="photo">📸 Photo Challenge</button></div>
+      <div class="sub active" data-sub="pairs"><div class="panel" id="memBox"></div></div>
+      <div class="sub" data-sub="photo"><div class="panel" id="pcBox"></div></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="view" id="v-quiz">
+      <div class="vtitle"><div class="vi">🏆</div><div><h2>Final Quiz</h2><p>15 questions: vocabulary, comparatives, articles, order of adjectives.</p></div></div>
+      <div class="panel" id="quizBox"></div>
+    </section>
+
+    <!-- TEACHER -->
+    <section class="view" id="v-teacher">
+      <div class="vtitle"><div class="vi">⚙️</div><div><h2>Teacher Mode</h2><p>Lesson plan, answer keys and classroom tools.</p></div></div>
+      <div class="tgrid">
+        <div>
+          <div class="panel"><h3>🗓️ Lesson plan · 60 min</h3><div class="plan" id="plan"></div></div>
+          <div class="panel"><h3>🔑 Answer keys</h3><div id="keys"></div></div>
+        </div>
+        <div>
+          <div class="panel"><h3>🎲 Random student</h3><textarea id="names" placeholder="Впишите имена учеников — по одному в строке"></textarea>
+            <div class="picked" id="picked">?</div><div class="row c"><button class="btn pk" id="pick">🎲 Pick a student</button></div></div>
+          <div class="panel"><h3>🛠️ Tools</h3>
+            <div class="row"><button class="btn ghost" id="projBtn">📽️ Projector mode (bigger text)</button></div>
+            <div class="row mt"><button class="btn ghost" id="timerReset">⏱️ Reset lesson timer</button></div>
+            <div class="row mt"><button class="btn ghost" id="resetAll">↺ Reset students' progress</button></div>
+            <p class="hint">Совет: каждое задание имеет свою ссылку, например <code>#training/order</code> — удобно отправлять ученикам.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">Style Quest · Go Getter 4 · English Revision · Grade 8 👗👟🧢</p>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+<script src="app.js"></script>
+</body>
+</html>

@@ -81,15 +81,16 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   </div>
 </div>
 
-<script src="../timofey-oge/oge-data.js?v=20261024"></script>
-<script src="../timofey-oge/oge-book.js?v=20261024"></script>
+<script src="../shared/supabase-config.js?v=20261127"></script>
+<script src="../timofey-oge/oge-data.js?v=20261127"></script>
+<script src="../timofey-oge/oge-book.js?v=20261127"></script>
 <script>
 "use strict";
-const DB_URL="https://lzxcmrlubhjfdhtqvqzt.supabase.co",DB_KEY="sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI",CK="arina-teacher-code";
+const CFG=window.TIMOFEY_CONFIG||{},DB_URL=CFG.supabaseUrl||"",DB_KEY=CFG.supabaseAnonKey||"",CK=CFG.teacherCodeKey||"arina-teacher-code";
 const SECN={gr:"Grammar · 20–28",wf:"Word formation · 29–34",bkg:"Сборник 2026 · Grammar",bkw:"Сборник 2026 · Word formation"};
 const ROUND=10,SEC=15;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=CFG.esc||(s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const secOf=id=>(String(id).match(/^timofey-oge-(\w+)-(\d+)$/)||[]);
 
@@ -98,8 +99,14 @@ let pool=[],round=[],cur=0,res=[],timer=null,G=0,R=0;
 /* предложение с пропуском из текста задания */
 function sentenceFor(text,k){
   const mark="‹"+k+"›";if(!text||text.indexOf(mark)<0)return "";
-  const parts=text.split(/\n+/).flatMap(p=>p.match(/[^.!?]+[.!?]+["”»’)]*|[^.!?]+$/g)||[p]);
-  const s=(parts.find(p=>p.includes(mark))||"").trim();
+  const DOT="\uE000";
+  const safeText=text
+    .replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr|vs|etc)\./gi,"$1"+DOT)
+    .replace(/\b([ap])\.m\./gi,"$1"+DOT+"m"+DOT)
+    .replace(/\b(e\.g|i\.e)\./gi,m=>m.replace(/\./g,DOT))
+    .replace(/(\d)\.(\d)/g,"$1"+DOT+"$2");
+  const parts=safeText.split(/\n+/).flatMap(p=>p.match(/[^.!?]+[.!?]+["”»’)]*|[^.!?]+$/g)||[p]);
+  const s=((parts.find(p=>p.includes(mark))||"").split(DOT).join(".")).trim();
   return esc(s).replace(mark,'<span class="gapx">______</span>').replace(/‹\d+›/g,"…");
 }
 function toItem(row,d,i){

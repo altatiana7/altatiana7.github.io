@@ -1,11 +1,12 @@
-const TEACHER=/[?&]teacher=1\b/.test(location.search); // режим учителя: ничего не отправляется
+function hasTeacherCode(){if(typeof TIMOFEY_CONFIG!=="undefined"&&TIMOFEY_CONFIG.hasTeacherCode)return TIMOFEY_CONFIG.hasTeacherCode();try{return Boolean(localStorage.getItem("arina-teacher-code"));}catch(e){return false;}}
+const TEACHER=/[?&]teacher=1\b/.test(location.search)&&hasTeacherCode(); // режим учителя: ничего не отправляется
 const KEY=TEACHER?SETKEY+".teacher":SETKEY;
 let state={answers:{},lastSubmission:null,feedback:null,audioName:null};
 let storageOK=true;
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.answers&&typeof s.answers==="object")state=Object.assign(state,s);}catch(e){storageOK=false;}
 
 const $=id=>document.getElementById(id), main=$("main"), nav=$("nav");
-const pos={};
+const pos={}, recordURLs={}, recordNames={};
 let current=null, media=null, stream=null, chunks=[], recordURL=null, tick=null, speakToken=0;
 
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -24,7 +25,7 @@ function save(){
   clearTimeout(save.t);save.t=setTimeout(sendHW,1500);
 }
 /* ---------- ответы сразу уходят Татьяне (та же база, что у заданий ОГЭ) ---------- */
-const DB_URL="https://lzxcmrlubhjfdhtqvqzt.supabase.co",DB_KEY="sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI";
+const DB_URL=(typeof TIMOFEY_CONFIG!=="undefined"&&TIMOFEY_CONFIG.supabaseUrl)||"",DB_KEY=(typeof TIMOFEY_CONFIG!=="undefined"&&TIMOFEY_CONFIG.supabaseAnonKey)||"";
 let lastSent=state.sentSig||"";
 async function sendHW(){
   const st=$("saveStatus");
@@ -35,7 +36,7 @@ async function sendHW(){
   const sig=det.map(d=>d.id+"="+d.chosen).join("~");if(sig===lastSent){st.textContent="Tatyana has your answers ✓";return true;}
   try{
     const r=await fetch(DB_URL+"/rest/v1/rpc/submit_arina_homework",{method:"POST",headers:{apikey:DB_KEY,Authorization:"Bearer "+DB_KEY,"Content-Type":"application/json"},
-      body:JSON.stringify({p_test_id:"timofey-oge-hw-"+QUEST,p_test_title:"Тимофей · On Screen · Домашка · "+TITLE,p_score:0,p_max_score:0,p_answers:{student:"Тимофей",heard:Object.fromEntries(Object.entries(state.answers).filter(([k])=>/^sp\d$/.test(k)))},p_details:det})});
+      body:JSON.stringify({p_test_id:"timofey-oge-hw-"+QUEST,p_test_title:"Тимофей · On Screen · Homework · "+TITLE,p_score:0,p_max_score:0,p_answers:{student:"Тимофей",heard:Object.fromEntries(Object.entries(state.answers).filter(([k])=>/^sp\d$/.test(k)))},p_details:det})});
     if(!r.ok)throw Error("send");
     lastSent=sig;state.sentSig=sig;try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
     st.textContent="Tatyana has your answers ✓";return true;
@@ -175,17 +176,14 @@ function sectionPage(sec){
   draw();
 }
 
-/* ---------- ОГЭ Reading: два текста по 8 вопросов, проверка и подсветка ошибок ---------- */
+/* ---------- ОГЭ Reading: два текста по 8 вопросов ---------- */
 const RD_OPTS=["True","False","Not stated"];
-function ogeKey(it){try{return atob(it.key)}catch(e){return ""}}
 function ogeTotals(){
-  let ok=0,filled=0,total=0;
-  OGE_READING.sets.forEach(s=>s.items.forEach(it=>{total++;const a=state.answers[it.id];
-    if(a){filled++;if(a===ogeKey(it))ok++;}}));
-  return {ok:ok,filled:filled,total:total};
+  let filled=0,total=0;
+  OGE_READING.sets.forEach(s=>s.items.forEach(it=>{total++;if(state.answers[it.id])filled++;}));
+  return {ok:0,filled:filled,total:total};
 }
 function ogeReadingPage(){
-  const checked=()=>false; /* самопроверки нет: ответы проверяет учитель */
   let si=Math.min(pos.ogeSet||0,OGE_READING.sets.length-1);
   const bar=el("div","ogebar"), tabs=el("div","ogetabs"), tools=el("div","ogetools");
   const scoreEl=el("b","ogescore","");
@@ -200,8 +198,7 @@ function ogeReadingPage(){
     toast(ok?"Answers sent to Tatyana.":"Could not send. Check the internet and try again.");
     checkBtn.disabled=false;
   },"primary");
-  const resetBtn=el("span");resetBtn.className="hidden";
-  tools.append(checkBtn,resetBtn,scoreEl);
+  tools.append(checkBtn,scoreEl);
   bar.append(tabs,tools);
   main.append(bar,split,foot);
 
@@ -223,14 +220,8 @@ function ogeReadingPage(){
       (it.options||RD_OPTS).forEach(o=>{
         const b=button(o,()=>{state.answers[it.id]=o;save();draw();},"rbtn");
         if(a===o)b.classList.add("sel");
-        if(checked()){
-          if(o===ogeKey(it))b.classList.add("ok");
-          else if(a===o)b.classList.add("bad");
-        }
         btns.append(b);
       });
-      if(checked()&&!a)tx.append(el("span","rmiss","no answer · key: "+ogeKey(it)));
-      else if(checked()&&a!==ogeKey(it))tx.append(el("span","rmiss","correct answer: "+ogeKey(it)));
       tx.append(btns); row.append(num,tx); return row;
     }));
   }
@@ -238,11 +229,8 @@ function ogeReadingPage(){
     pos.ogeSet=si;
     drawTabs(); src.textContent=OGE_READING.sets[si].text; src.scrollTop=0; drawList();
     const t=ogeTotals();
-    scoreEl.textContent=checked()
-      ? "Result: "+t.ok+" of "+t.total+" points"
-      : "Answered "+t.filled+" of "+t.total;
-    scoreEl.className="ogescore"+(checked()?(t.ok===t.total?" full":t.ok*2>=t.total?" half":" low"):"");
-    resetBtn.classList.toggle("hidden",!checked());
+    scoreEl.textContent="Answered "+t.filled+" of "+t.total;
+    scoreEl.className="ogescore";
     const bi=SECTIONS.indexOf(OGE_SEC)-1;
     const back=bi>=0?button("← "+SECTIONS[bi],()=>open(SECTIONS[bi])):null;
     const next=button(nextLabel(OGE_SEC)+" →",()=>goNext(OGE_SEC),"primary");
@@ -256,8 +244,8 @@ const RING=2*Math.PI*46;
 let recCard=0;
 function speakingPage(){
   let c=pos.spC??0, qi=pos.spQ??0, flipped=false;
-  const strip=el("div","strip"), q=el("div","q"), foot=el("div","foot");
-  main.append(strip,q,foot,recorder());
+  const strip=el("div","strip"), q=el("div","q"), foot=el("div","foot"), recBar=recorder();
+  main.append(strip,q,foot,recBar);
   function go(nc,nq){stopSpeech();flipped=false;c=nc;qi=nq;draw();}
   function mark(){
     const h=heard(c);if(!h.includes(qi+1)){h.push(qi+1);h.sort((a,b)=>a-b);state.answers["sp"+(c+1)]=h.join(",");save();}
@@ -276,6 +264,7 @@ function speakingPage(){
   }
   function draw(){
     pos.spC=c;pos.spQ=qi;recCard=c;paintStrip();
+    if(recBar._sync)recBar._sync(c+1);
     q.replaceChildren(speakingCard(c,qi,flipped,mark));
     const isFirst=c===0&&qi===0, isLast=c===SPEAKING.length-1&&qi===SPEAKING[c].questions.length-1;
     const back=button("← Back",()=>qi>0?go(c,qi-1):go(c-1,SPEAKING[c-1].questions.length-1));back.disabled=isFirst;
@@ -332,18 +321,26 @@ function recorder(){
       media=new MediaRecorder(stream);chunks=[];
       media.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
       media.onstop=()=>{
-        stream.getTracks().forEach(t=>t.stop());if(recordURL)URL.revokeObjectURL(recordURL);
-        recordURL=URL.createObjectURL(new Blob(chunks,{type:media.mimeType}));
+        stream.getTracks().forEach(t=>t.stop());
+        if(recordURLs[cardNo])URL.revokeObjectURL(recordURLs[cardNo]);
+        const url=URL.createObjectURL(new Blob(chunks,{type:media.mimeType}));
         const ext=media.mimeType.includes("mp4")?"m4a":media.mimeType.includes("ogg")?"ogg":"webm";
-        state.audioName="Timofey-Card"+cardNo+"-"+Date.now()+"."+ext;
-        state.audioNames=(state.audioNames||[]).concat(state.audioName);save();show();
-        status.textContent="Recording ready. Download the file.";start.disabled=false;stop.disabled=true;
+        const name="Timofey-Card"+cardNo+"-"+Date.now()+"."+ext;
+        recordURLs[cardNo]=url;recordNames[cardNo]=name;recordURL=url;
+        state.audioName=name;
+        state.audioNames=Object.values(recordNames);save();sync(recCard+1);
+        status.textContent="Recording for Card "+cardNo+" ready. Download the file.";start.disabled=false;stop.disabled=true;
       };
       media.start();stop.disabled=false;status.textContent="Recording card "+cardNo+"…";
     }catch(e){start.disabled=false;if(stream)stream.getTracks().forEach(t=>t.stop());toast(e.message||"No access to the microphone. Use a voice recorder.");}
   });
-  function show(){player.src=recordURL;player.classList.remove("hidden");dl.href=recordURL;dl.download=state.audioName;dl.classList.remove("hidden");}
-  bar.append(start,stop,player,dl,status);if(recordURL)show();
+  function sync(cardNo){
+    const u=recordURLs[cardNo],nm=recordNames[cardNo];
+    if(u){player.src=u;player.classList.remove("hidden");dl.href=u;dl.download=nm;dl.textContent="Download Card "+cardNo;dl.classList.remove("hidden");}
+    else{player.removeAttribute("src");player.classList.add("hidden");dl.classList.add("hidden");}
+  }
+  bar._sync=sync;
+  bar.append(start,stop,player,dl,status);sync(recCard+1);
   return bar;
 }
 
@@ -380,12 +377,6 @@ function pickFile(fn){const inp=$("fileInput");inp.value="";inp.onchange=()=>fn(
 function submitPage(){
   main.append(el("p","prompt",count()+" of "+TASKS.length+" answers filled in"));
   const row=el("div","row");
-  if(window.HWSent&&!TEACHER){
-    const ds=el("div","");const drawDone=()=>{ds.innerHTML="";
-      if(HWSent.isSent("timofey",QUEST)){ds.innerHTML=HWSent.badge("timofey",QUEST).replace(" · Готово","");return}
-      ds.append(button("I'm done · send to Tatyana",async()=>{if(!confirm("Send your homework? You can send it only once."))return;
-        await HWSent.submit({student:"timofey",name:"Тимофей",page:QUEST,title:TITLE+" · готово",data:{done:true,answered:count(),total:TASKS.length}});drawDone();},"primary"))};
-    drawDone();main.append(ds);}
   const sendNow=button("Send my answers to the teacher",async()=>{
      sendNow.disabled=true;
      const sent=await sendHW();
@@ -402,7 +393,8 @@ function submitPage(){
   main.append(ol);
 }
 async function readFile(file){if(!file)throw Error("Choose a file.");if(file.size>2000000)throw Error("The file is too big.");return JSON.parse(await file.text());}
-function validAnswers(a){if(!a||Array.isArray(a)||typeof a!=="object")return false;return Object.entries(a).every(([id,v])=>TASKS.some(t=>t.id===id)&&typeof v==="string"&&v.length<=6000);}
+const TASK_BANK=typeof ALL_TASKS!=="undefined"?ALL_TASKS:TASKS;
+function validAnswers(a){if(!a||Array.isArray(a)||typeof a!=="object")return false;return Object.entries(a).every(([id,v])=>TASK_BANK.some(t=>t.id===id)&&typeof v==="string"&&v.length<=6000);}
 async function restore(file){
   try{
     const s=await readFile(file);
@@ -420,15 +412,24 @@ function feedbackPage(){
   const row=el("div","row");row.style.alignItems="center";
   row.append(button("Open the feedback file",()=>pickFile(importFeedback),"primary"));
   const f=state.feedback;
-  if(!f){main.append(row,el("div","box","No feedback yet. Tatyana will send a file after she checks your answers."));return;}
-  const sum=f.items.reduce((n,x)=>n+x.score,0);
-  row.append(el("span","prompt",sum+" / "+MAX_TOTAL+" points"));main.append(row);
+  if(!f||!Array.isArray(f.items)){main.append(row,el("div","box","No feedback yet. Tatyana will send a file after she checks your answers."));return;}
+  const activeIds=new Set(TASKS.map(t=>t.id));
+  const subAns=(state.lastSubmission&&state.lastSubmission.answers)||state.answers||{};
+  const visibleItems=f.items.filter(x=>{
+    const t=TASK_BANK.find(t=>t.id===x.id);
+    if(!t)return false;
+    return activeIds.has(x.id)||Boolean(subAns[x.id])||x.score>0||Boolean(x.comment);
+  });
+  const sum=visibleItems.reduce((n,x)=>n+x.score,0);
+  const totalMax=visibleItems.reduce((n,x)=>{const t=TASK_BANK.find(t=>t.id===x.id);return n+(t?t.max:0);},0);
+  row.append(el("span","prompt",sum+" / "+totalMax+" points"));main.append(row);
   const list=el("div","scroll");list.style.flex="1";
   if(f.general)list.append(el("div","box",f.general));
-  f.items.forEach(x=>{
-    const t=TASKS.find(t=>t.id===x.id), q=el("div","fb"+(x.score<t.max?" bad":""));
+  visibleItems.forEach(x=>{
+    const t=TASK_BANK.find(t=>t.id===x.id);if(!t)return;
+    const q=el("div","fb"+(x.score<t.max?" bad":""));
     const head=el("p");head.append(el("b","",x.score+"/"+t.max+" "),t.section+" · "+t.prompt+(t.word?" ["+t.word+"]":""));
-    q.append(head,el("p","ans",state.lastSubmission.answers[t.id]||"no answer"));
+    q.append(head,el("p","ans",subAns[t.id]||"no answer"));
     if(x.comment)q.append(el("p","",x.comment));
     list.append(q);});
   main.append(list);
@@ -436,10 +437,16 @@ function feedbackPage(){
 async function importFeedback(file){
   try{
     const f=await readFile(file);
-    if(f.app!=="timofey-feedback"||f.schema!==1||f.quest!==QUEST||!Array.isArray(f.items)||f.items.length!==TASKS.length
-      ||!f.items.every((x,i)=>x.id===TASKS[i].id&&Number.isFinite(x.score)&&x.score>=0&&x.score<=TASKS[i].max&&typeof x.comment==="string"&&x.comment.length<=6000)
+    const seen=new Set();
+    if(f.app!=="timofey-feedback"||f.schema!==1||f.quest!==QUEST||!Array.isArray(f.items)||!f.items.length
+      ||!f.items.every(x=>{
+        if(!x||seen.has(x.id))return false;
+        seen.add(x.id);
+        const t=TASK_BANK.find(t=>t.id===x.id);
+        return Boolean(t)&&Number.isFinite(x.score)&&x.score>=0&&x.score<=t.max&&typeof x.comment==="string"&&x.comment.length<=6000;
+      })
       ||typeof f.general!=="string"||f.general.length>10000)throw Error("This is not a feedback file.");
-    if(!state.lastSubmission||f.submissionId!==state.lastSubmission.submissionId)
+    if(state.lastSubmission&&state.lastSubmission.submissionId&&f.submissionId!==state.lastSubmission.submissionId)
       throw Error("This feedback is for another attempt. First restore that answers file in Hand in.");
     state.feedback=f;save();open("Feedback");toast("Feedback loaded.");
   }catch(e){toast(e instanceof SyntaxError?"The file is damaged or it is not .json.":e.message||"Could not load the file.");}

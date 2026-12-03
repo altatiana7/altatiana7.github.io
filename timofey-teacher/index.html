@@ -18,7 +18,6 @@ button{font:inherit;color:inherit}
 
 /* ---------- hub ---------- */
 .hub{height:100vh;display:grid;grid-template-columns:minmax(300px,36%) minmax(0,1fr);gap:22px;padding:18px 22px}
-.hub.locked{visibility:hidden}
 .left{position:relative;min-height:0;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(20,60,120,.18)}
 .left img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block}
 .meet{position:absolute;left:14px;bottom:14px;max-width:62%;background:rgba(235,245,255,.93);backdrop-filter:blur(4px);
@@ -73,15 +72,6 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#1aa4ff,#0b5fe0);-webki
 .ttl{font-size:17px;font-weight:900}.ttl small{font-size:14px;font-weight:700;opacity:.8;margin-right:8px}
 .ws iframe{width:100%;height:100%;border:0;display:block}
 
-/* ---------- access gate ---------- */
-.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center}
-.gate[hidden]{display:none}
-.gate form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;width:min(380px,calc(100vw - 32px));box-shadow:0 18px 40px rgba(20,60,120,.15)}
-.gate h2{margin:0;font-size:24px;font-weight:900}.gate h2 em{font-style:normal;color:var(--blue)}
-.gate input{font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
-.gate input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
-.gate .err{color:#b23a3a;font-size:15px;min-height:1.2em;margin:0}
-.gate button{border:0;border-radius:10px;background:var(--blue2);color:#fff;font-weight:900;font-size:18px;padding:11px;cursor:pointer}
 
 /* ---------- спокойный вид: компактные карточки одного цвета, без теней и лишних декораций ---------- */
 .top{gap:14px}
@@ -118,17 +108,9 @@ h1{font-size:clamp(30px,3.4vw,46px)}
 </style>
 </head>
 <body>
-<div class="gate" id="gate">
-  <form id="gf">
-    <h2>Teacher's <em>Hub</em> · Тимофей</h2>
-    <label for="code">Код доступа (тот же, что для результатов)</label>
-    <input id="code" type="password" autocomplete="current-password" required>
-    <p class="err" id="gerr"></p>
-    <button type="submit">Войти</button>
-  </form>
-</div>
 
-<main class="hub locked" id="hub">
+
+<main class="hub" id="hub">
   <section class="left">
     <img src="./timofey-teacher.jpg?v=20261015b" alt="Timofey">
     <div class="meet">
@@ -163,8 +145,9 @@ h1{font-size:clamp(30px,3.4vw,46px)}
   <div class="ws" id="ws"></div>
 </section>
 
+<script src="../shared/supabase-config.js?v=20261129"></script>
 <script>
-const CK="arina-teacher-code",DB_URL="https://lzxcmrlubhjfdhtqvqzt.supabase.co",DB_KEY="sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI";
+const CFG=window.TIMOFEY_CONFIG||{},CK=CFG.teacherCodeKey||"arina-teacher-code",DB_URL=CFG.supabaseUrl||"",DB_KEY=CFG.supabaseAnonKey||"";
 async function checkCode(code){
   const r=await fetch(DB_URL+"/rest/v1/rpc/get_arina_homework",{method:"POST",headers:{apikey:DB_KEY,Authorization:"Bearer "+DB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_teacher_code:code})});
   if(r.ok){
@@ -185,22 +168,15 @@ async function checkCode(code){
   if([400,401,403].includes(r.status))return false;
   throw Error("net");
 }
-function unlock(){document.getElementById('gate').hidden=true;document.getElementById('hub').classList.remove('locked');}
-(async()=>{
-  const err=document.getElementById('gerr');
+// The navigation hub opens without a code. Protected submissions retain their own access checks.
+document.addEventListener('DOMContentLoaded',async()=>{
   let saved="";try{saved=localStorage.getItem(CK)||""}catch(e){}
-  if(saved){try{if(await checkCode(saved)){unlock();return;}localStorage.removeItem(CK);}catch(e){err.textContent="Нет связи. Для входа требуется подключение к интернету.";}}
-  document.getElementById('gf').addEventListener('submit',async e=>{
-    e.preventDefault();const code=document.getElementById('code').value.trim();err.textContent="Проверяю…";
-    try{if(await checkCode(code)){try{localStorage.setItem(CK,code)}catch(x){}unlock();}else err.textContent="Неверный код.";}
-    catch(x){err.textContent="Нет связи. Проверьте интернет.";}
-  });
-  document.getElementById('code').focus();
-})();
+  if(saved){try{if(!(await checkCode(saved)))localStorage.removeItem(CK);}catch(e){}}
+});
 
 (()=>{
   const $=id=>document.getElementById(id);
-  const V='20261107';
+  const V='20261129';
   const oge=s=>'../timofey-oge/?v='+V+'&teacher=1#'+encodeURIComponent(s);
   const I={
     book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
@@ -216,19 +192,20 @@ function unlock(){document.getElementById('gate').hidden=true;document.getElemen
     timer:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M9.5 3h5"/>'
   };
   const OS=[
-    ['Homework','Домашка On Screen',I.book,'#2f7cf6,#59a8ff','On Screen · ','../timofey-homework/?v='+V+'&teacher=1'],
-    ['Выдача домашки','Выдать / отозвать',I.stack,'#127e75,#2fb5a8','On Screen · ','./assign.html?v=20261107b',1],
-    ['Входящие работы','Домашка, ответы и сдачи',I.check,'#0b5fe0,#1d8cf0','On Screen · ','./submissions.html?v=20261107',1]
+    ['Homework','Homework On Screen',I.book,'#2f7cf6,#59a8ff','On Screen · ','../timofey-homework/?v='+V+'&teacher=1'],
+    ['Выдача Homework','Выдать / отозвать',I.stack,'#127e75,#2fb5a8','On Screen · ','./assign.html?v='+V,1],
+    ['Входящие работы','Homework, ответы и сдачи',I.check,'#0b5fe0,#1d8cf0','On Screen · ','./submissions.html?v='+V,1]
   ];
   const OGE=[
+    ['OGE Game Arena','10 игр · 728 заданий · 2 команды',I.timer,'#087f77,#39b9aa','ОГЭ · ','./game-arena.html',1],
     ['Reading','True/False, matching',I.read,'#22b59a,#46d6b6','ОГЭ · ',oge('reading')],
     ['Grammar','Задания 20–28',I.gear,'#f2832c,#ffab4a','ОГЭ · ',oge('grammar')],
     ['Word formation','Задания 29–34',I.word,'#e8a417,#f6c94a','ОГЭ · ',oge('word formation')],
     ['Writing','Личное письмо',I.pen,'#e25a7a,#ff8aa3','ОГЭ · ',oge('writing')],
     ['Speaking','Чтение, интервью, монолог',I.chat,'#8e5cf0,#b48cff','ОГЭ · ',oge('speaking')],
     ['Сборник 2026','Варианты 1–3',I.stack,'#1f9fd0,#4cc6ef','ОГЭ · ',oge('сборник 2026')],
-    ['Результаты ОГЭ','Проверить работы',I.chart,'#0b5fe0,#1d8cf0','ОГЭ · ','./submissions.html?kind=oge&v=20261107',1],
-    ['Speed Game','Ошибки Тимофея',I.timer,'#d9432c,#f0803c','ОГЭ · ','./oge-speed.html?v=20261107c',1]
+    ['Результаты ОГЭ','Проверить работы',I.chart,'#0b5fe0,#1d8cf0','ОГЭ · ','./submissions.html?kind=oge&v='+V,1],
+    ['Speed Game','Ошибки Тимофея',I.timer,'#d9432c,#f0803c','ОГЭ · ','./oge-speed.html?v='+V,1]
   ];
   const gst=document.createElement('style');
   gst.textContent='.card{position:relative}.hwg{position:absolute;top:-9px;right:12px;font:700 11px/1 Georgia,serif;font-style:normal;color:#1e6b4a;background:#e8f5ef;border:1px solid #b9dcc9;border-radius:999px;padding:3px 8px;box-shadow:0 1px 3px rgba(30,107,74,.18)}';
@@ -238,22 +215,23 @@ function unlock(){document.getElementById('gate').hidden=true;document.getElemen
     const [g1,g2]=grad.split(',');
     b.innerHTML='<div class="ic" style="background:linear-gradient(135deg,'+g1+','+g2+')"><svg viewBox="0 0 24 24">'+icon+'</svg></div><div class="tx"><b></b><span></span></div><i></i>';
     b.querySelector('b').textContent=name;b.querySelector('span').textContent=sub;
-    b.addEventListener('click',()=>openFrame(kind,name,url));
+    b.addEventListener('click',()=>{if(url==='./game-arena.html'){location.assign(url);return;}openFrame(kind,name,url);});
     $(box).appendChild(b);
   }
-  const LES=[['Young Sheldon','Episode 1 · урок',I.film,'#d9632c,#f39a5b','Урок · ','./young-sheldon.html?v=20261015']];
+  const LES=[['OGE Speaking · 19.11.2026','Баллы и рекомендации · урок',I.chat,'#4f7467,#47657f','Урок · ','./oge-speaking.html?v='+V],['Young Sheldon','Episode 1 · урок',I.film,'#d9632c,#f39a5b','Урок · ','./young-sheldon.html?v='+V]];
   OS.forEach(c=>add('g-os',c));LES.forEach(c=>add('g-les',c));OGE.forEach(c=>add('g-oge',c));
   /* Метка «✓ В ДЗ» на карточке Homework: что выдано Тимофею сейчас (из базы) */
   (async()=>{
     try{
-      const r=await fetch('https://lzxcmrlubhjfdhtqvqzt.supabase.co/rest/v1/rpc/get_given_homework',{method:'POST',
-        headers:{apikey:'sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI',Authorization:'Bearer sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI','Content-Type':'application/json'},
+      if(!DB_URL||!DB_KEY)return;
+      const r=await fetch(DB_URL+'/rest/v1/rpc/get_given_homework',{method:'POST',
+        headers:{apikey:DB_KEY,Authorization:'Bearer '+DB_KEY,'Content-Type':'application/json'},
         body:JSON.stringify({p_student:'timofey'})});
       if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
       const card=[...document.querySelectorAll('#g-os .card')].find(c=>c.querySelector('b')?.textContent==='Homework');
       if(!card||card.querySelector('.hwg'))return;
       const g=document.createElement('em');g.className='hwg';g.textContent='✓ В ДЗ';
-      g.title='Отправлено в домашку: '+rows.map(x=>x.title).join(' · ');card.appendChild(g);
+      g.title='Отправлено в Homework: '+rows.map(x=>x.title).join(' · ');card.appendChild(g);
     }catch(e){}
   })();
 

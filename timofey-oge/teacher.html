@@ -76,7 +76,7 @@ body{grid-template-rows:52px minmax(0,1fr)}
 </head>
 <body>
 <header class="top">
-  <a class="btn" href="../timofey/" id="hubLink">← Hub</a>
+  <a class="btn" href="../timofey-teacher/" id="hubLink">← Teacher Hub</a>
   <div class="grow" id="grow"><b>&gt;</b> oge / results</div>
   <div class="note" id="who"></div>
 </header>
@@ -86,20 +86,22 @@ body{grid-template-rows:52px minmax(0,1fr)}
     <div class="body" id="main"></div>
   </main>
 </div>
-<script src="../timofey-homework/tasks.js?v=20261015c"></script>
-<script src="../timofey-homework/common.js?v=20261015c"></script>
-<script src="../timofey-homework/keys.js?v=20261015c"></script>
+<script src="../shared/supabase-config.js?v=20261127"></script>
+<script src="../timofey-homework/tasks.js?v=20261127"></script>
+<script src="../timofey-homework/common.js?v=20261127"></script>
+<script src="../timofey-homework/keys.js?v=20261127"></script>
 <script>
 "use strict";
-const DB_URL="https://lzxcmrlubhjfdhtqvqzt.supabase.co",DB_KEY="sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI",CK="arina-teacher-code",DK="timofey-oge-errdone";
+const CFG=window.TIMOFEY_CONFIG||{},DB_URL=CFG.supabaseUrl||"",DB_KEY=CFG.supabaseAnonKey||"",CK=CFG.teacherCodeKey||"arina-teacher-code",DK="timofey-oge-errdone";
 const $=id=>document.getElementById(id),main=$("main");
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=CFG.esc||(s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])));
 let rows=[],filter="all",done={};try{done=JSON.parse(localStorage.getItem(DK)||"{}")}catch(e){}
 const SET=new URLSearchParams(location.search).get("set")==="hw"?"hw":"oge";
-const SEC={hw:"On Screen · Домашка",bkr:"Сборник 2026 · Чтение",bkg:"Сборник 2026 · Грамматика",bkw:"Сборник 2026 · Словообразование",wr:"Writing · Письмо",tf:"Reading · True/False",mt:"Reading · Matching",gr:"Grammar",wf:"Word formation"};
+const SEC={hw:"On Screen · Homework",bkr:"Сборник 2026 · Чтение",bkg:"Сборник 2026 · Грамматика",bkw:"Сборник 2026 · Словообразование",wr:"Writing · Письмо",tf:"Reading · True/False",mt:"Reading · Matching",gr:"Grammar",wf:"Word formation",listening:"Listening · Аудирование",practice:"ДЗ 9 ноября · Чтение и письма"};
+const PRACTICE_KEYS=CFG.practiceKeys||{};
 const secOf=r=>(String(r.test_id).match(/^timofey-oge-(\w+)-/)||[])[1];
-if(SET==="hw"){document.getElementById("tabt").textContent="// домашка On Screen — ответы Тимофея";document.getElementById("grow").innerHTML="<b>&gt;</b> on screen / homework";document.title="Timofey — домашка On Screen";}
+if(SET==="hw"){document.getElementById("tabt").textContent="// Homework On Screen — ответы Тимофея";document.getElementById("grow").innerHTML="<b>&gt;</b> on screen / homework";document.title="Timofey — Homework On Screen";}
 function msg(t,btn,fn){main.replaceChildren();const d=el("div","msg");d.append(el("span","",t));if(btn){const b=el("button","btn primary",btn);b.type="button";b.onclick=fn;d.append(b);}main.append(d);}
 async function load(ask){
   let code="";try{code=localStorage.getItem(CK)||""}catch(e){}
@@ -113,7 +115,17 @@ async function load(ask){
     const latest={};all.filter(x=>String(x.test_id).startsWith("timofey-oge-")).forEach(x=>{const o=latest[x.test_id];if(!o||new Date(x.created_at)>new Date(o.created_at))latest[x.test_id]=x;});
     rows=Object.values(latest).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
     rows=rows.filter(r=>SET==="hw"?secOf(r)==="hw":secOf(r)!=="hw");
-    rows.forEach(r=>{if(secOf(r)!=="hw"||typeof KEYS==="undefined")return;let sc=0,mx=0;
+    rows.forEach(r=>{
+      if(r.test_id==="timofey-oge-practice-20261109"){
+        let sc=0,mx=0;
+        (Array.isArray(r.details)?r.details:[]).forEach(d=>{
+          if(/^letter\d+$/.test(String(d.id||""))||d.kind==="letter"){d.is_correct=true;d.correct="проверить письмо";return;}
+          const pk=d.id&&PRACTICE_KEYS[d.id];
+          if(pk){mx++;d.correct=pk;d.is_correct=String(d.chosen||"").trim()===pk;if(d.is_correct)sc++;}
+        });
+        r.score=sc;r.max_score=mx;return;
+      }
+      if(secOf(r)!=="hw"||typeof KEYS==="undefined")return;let sc=0,mx=0;
       (Array.isArray(r.details)?r.details:[]).forEach(d=>{const k=KEYS[d.id];if(k===undefined){d.is_correct=true;d.correct="проверить самой";return;}
         mx++;d.is_correct=checkAnswer(d.id,d.chosen)===true;d.correct=k.split("|").join(" / ");if(d.is_correct)sc++;});
       r.score=sc;r.max_score=mx;});
@@ -153,13 +165,14 @@ function draw(){
   const c1=el("button","chip"+(onlyErr?" on":""),"Только с ошибками");c1.type="button";c1.onclick=()=>{window._onlyErr=!onlyErr;draw();};
   const c2=el("button","chip","Обновить");c2.type="button";c2.onclick=()=>load();
   bar.append(c1,c2);dash.append(bar);
-  rows.filter(r=>filter==="all"||secOf(r)===filter).filter(r=>!onlyErr||r.score<r.max_score||secOf(r)==="wr").forEach(r=>{
-    if(secOf(r)==="wr"){const x=(Array.isArray(r.details)?r.details:[])[0]||{},d=el("details","work"),sm=el("summary"),n=x.words||0;
+  rows.filter(r=>filter==="all"||secOf(r)===filter).filter(r=>!onlyErr||(Number(r.score)||0)<(Number(r.max_score)||0)||secOf(r)==="wr").forEach(r=>{
+    if(secOf(r)==="wr"){const x=(Array.isArray(r.details)?r.details:[])[0]||{},d=el("details","work"),sm=el("summary"),n=Number(x.words)||0;
       sm.innerHTML="<span>"+esc(r.test_title)+" · "+esc(new Date(r.created_at).toLocaleDateString("ru-RU"))+"</span><span class='pill"+(n>=100&&n<=120?"":" bad")+"'>"+n+" слов</span>";
       const body=el("div","rows");body.innerHTML="<p style='margin:6px 0'><b>"+esc(x.question||"")+"</b></p><p style='white-space:pre-wrap;margin:6px 0;font-size:16px'>"+esc(x.chosen||"")+"</p><p class='muted'>Отметил ответов на вопросы: "+esc(x.answered)+"/3 · элементы письма: "+esc(x.checks||"")+" · норма 100–120 слов, проверять по критериям К1–К5</p>";
       d.append(sm,body);dash.append(d);return;}
-    const d=el("details","work"),det=Array.isArray(r.details)?r.details:[],bad=r.max_score-r.score;
-    const sm=el("summary");sm.innerHTML="<span>"+esc(r.test_title)+"</span><span class='pill"+(bad?" bad":"")+"'>"+r.score+" / "+r.max_score+"</span>";
+    const scVal=Number(r.score)||0,mxVal=Number(r.max_score)||0;
+    const d=el("details","work"),det=Array.isArray(r.details)?r.details:[],bad=mxVal-scVal;
+    const sm=el("summary");sm.innerHTML="<span>"+esc(r.test_title)+"</span><span class='pill"+(bad?" bad":"")+"'>"+scVal+" / "+mxVal+"</span>";
     const body=el("div","rows");body.innerHTML='<div class="r1 h"><span>Задание</span><span>Ответ Тимофея</span><span>Верно</span><span></span></div>';
     det.forEach((x,i)=>{if(onlyErr&&x.is_correct)return;const key=r.test_id+"|"+i+"|"+x.chosen,row=el("div","r1"+(done[key]?" done":""));
       row.innerHTML="<span>"+esc(x.question)+"</span><span class='"+(x.is_correct?"o":"w")+"'>"+esc(x.chosen||"—")+"</span><span class='o'>"+esc(x.correct)+"</span>";

@@ -1,39 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timofey — OGE homework 9 November</title><style>
-/* compact view, same as the other Timofey pages: one dark bar, everything fits the window */
-:root{--bar:#1f4f55;--bg:#eef7f6;--line:#c9e3e0;--ink:#10282b;--acc:#16808a;--muted:#4f6b6e}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font:17px/1.45 "Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
-button{font:inherit;cursor:pointer}
-header{flex:0 0 46px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--bar);color:#e3f1ef;white-space:nowrap}
-header a{background:#fff;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:5px 12px;border-radius:8px}
-h1{flex:1;min-width:0;margin:0;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
-#status{font-size:13px;color:#b9d6d2}
-header button{border:0;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600;background:#d6efec;color:var(--ink)}
-header button.primary{background:var(--acc);color:#fff}
-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:8px 12px 10px}
-.tabs{flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:15px}
-.tabs button.active{background:var(--acc);border-color:var(--acc);color:#fff}
-.panel{flex:1;min-height:0;display:flex;flex-direction:column}
-h2{flex:0 0 auto;margin:0 0 6px;font-size:16px}
-h3{margin:0 0 6px;font-size:16px}
-.split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.split>*{min-height:0}
-.source{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow:auto;font-size:17px;line-height:1.5}
-.split>div:not(.source){display:flex;flex-direction:column;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
-textarea{flex:1;min-height:120px;width:100%;padding:10px 4px;font:17px/1.5 "Segoe UI",Arial,sans-serif;resize:none;border:0;outline:0}
-.muted{flex:0 0 auto;margin:6px 0 0;color:var(--muted);font-size:14px}
-.q{padding:6px 0;border-bottom:1px solid #e1f1ef;font-size:16px}
-.q label{display:inline-block;margin:3px 12px 0 0;font-size:15px}
-.q input{width:16px;height:16px;vertical-align:middle}
-button.primary{border:0;border-radius:8px;padding:7px 14px;background:var(--acc);color:#fff;font-size:15px;font-weight:600}
-.split button.primary{align-self:flex-start;margin-top:8px}
-.speaking{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.speaking article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
-.speaking p{font-size:16px;line-height:1.45}
-.link{display:inline-block;padding:7px 14px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-size:15px}
-@media(max-width:740px){body{display:block;height:auto;overflow:auto}header{flex-wrap:wrap;padding:6px 10px;white-space:normal}.split,.speaking{grid-template-columns:1fr}.source{max-height:60vh}}
-</style></head><body><header><a href="../timofey-oge-homework/">← OGE Homework</a><h1>OGE · 9 November · Reading / Writing / Speaking</h1><span id="status">Saving...</span></header><main><div class="tabs" id="tabs"></div><div class="panel" id="panel"></div></main><script>
+:root{font-family:Arial,sans-serif;color:#18283f;background:#edf3f9}*{box-sizing:border-box}body{margin:0}header{position:sticky;top:0;background:#fff;border-bottom:1px solid #cbd7e3;padding:12px 22px;display:flex;align-items:center;gap:16px;z-index:2}a{color:#125896}header a{font-size:15px}h1{font-size:21px;margin:0;flex:1}main{max-width:1160px;margin:18px auto;padding:0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}button,.link{padding:11px 15px;border:1px solid #afc3d8;border-radius:8px;background:white;color:#173a61;cursor:pointer;font-size:16px}.tabs button.active,.primary{background:#125a86;color:white}.panel{background:white;border:1px solid #d5e0eb;border-radius:12px;padding:21px;min-height:400px}.panel[hidden]{display:none}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.source{font-size:18px;line-height:1.65;white-space:pre-wrap;background:#f2f6fc;border-radius:9px;padding:17px;max-height:70vh;overflow:auto}textarea{display:block;width:100%;min-height:340px;padding:16px;font:18px/1.55 Arial;resize:vertical;border:1px solid #aac0d3;border-radius:8px}.muted{color:#52677e}.q{padding:13px 0;border-bottom:1px solid #e2e9ef;font-size:17px}.q label{display:inline-block;margin:8px 14px 0 0;font-size:15px}.q input{width:18px;height:18px;vertical-align:middle}#status{font-size:14px;color:#386c43}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.speaking{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.speaking article{background:#f1f6fb;border-radius:10px;padding:17px}.speaking p{line-height:1.5}h2{font-size:22px;margin:0 0 17px}@media(max-width:740px){.split,.speaking{grid-template-columns:1fr}.source{max-height:none}header{flex-wrap:wrap}.panel{padding:14px}}
+</style></head><body><header><a href="../timofey-oge-homework/">← OGE Homework</a><h1>OGE · 9 November · Reading / Writing / Speaking</h1><span id="status">Saving...</span></header><main><div class="tabs" id="tabs"></div><div class="panel" id="panel"></div></main><script src="../shared/supabase-config.js?v=20261127"></script><script>
 "use strict";
 const letters=[
 {friend:"Alex",subject:"Smart devices",intro:"I've recently started using a smartwatch to track my daily activity. It's useful, but sometimes I feel that I check it too often.",qs:["What smart devices do you use every day?","How does technology help you with your studies?","What problems can people have if they rely on gadgets too much?"]},
@@ -72,13 +39,25 @@ function reading(setIndex){
  right.append(btn,res);wrap.append(left,right);panel.append(wrap)
 }
 function speaking(){panel.append(elt("h2","OGE · Speaking"));const grid=elt("div",undefined,"speaking");[["Task 1 · Reading aloud","Prepare for 1.5 minutes. Read the text aloud and record yourself."],["Task 2 · Interview","Six questions. Listen to each question and answer within 40 seconds. The question text is on the back of the card."],["Task 3 · Talk","Prepare for 1.5 minutes. Cover all four points of the plan in 2 minutes."]].forEach((a,i)=>{const card=elt("article");card.append(elt("h3",a[0]),elt("p",a[1]));const link=elt("a","Open the trainer →","link");link.href="../timofey-oge/#"+["s1","s2","s3"][i];card.append(link);grid.append(card)});panel.append(grid);panel.append(elt("p","Download your recordings from the trainer and send them to Tatyana.","muted"))}
-const DB_URL="https://lzxcmrlubhjfdhtqvqzt.supabase.co",DB_KEY="sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI";
+const DB_URL=(typeof TIMOFEY_CONFIG!=="undefined"&&TIMOFEY_CONFIG.supabaseUrl)||"",DB_KEY=(typeof TIMOFEY_CONFIG!=="undefined"&&TIMOFEY_CONFIG.supabaseAnonKey)||"";
 async function sendTeacher(){
- const details=Object.entries(answers).filter(([k,v])=>typeof v==="string"&&v.trim()).map(([id,chosen])=>({id,question:id.startsWith("letter")?"Writing · "+id:"Reading · "+(function(){const match=/^r(?:(\d+)_)?(\d+)$/.exec(id);if(!match)return id;const set=match[1]?Number(match[1])-1:0;return readingSets[set]?.q[Number(match[2])]?.[0]||id})(),chosen,correct:"",is_correct:true}));
+ const details=Object.entries(answers).filter(([k,v])=>typeof v==="string"&&v.trim()).map(([id,chosen])=>{
+  if(id.startsWith("letter")){
+   const idx=Number(id.slice(6))||0,L=letters[idx];
+   return {id,kind:"letter",question:"Writing · Email "+(idx+1)+(L?" ("+L.friend+")":""),chosen,correct:"",is_correct:null};
+  }
+  const match=/^r(?:(\d+)_)?(\d+)$/.exec(id);
+  const set=match?(match[1]?Number(match[1])-1:0):-1,qi=match?Number(match[2]):-1;
+  const pair=readingSets[set]?.q[qi];
+  const prompt=pair?.[0]||id,expected=pair?.[1]||"";
+  return {id,question:"Reading "+(set>=0?(set+1)+" · "+(qi+1)+". ":"")+prompt,chosen,correct:expected,is_correct:expected?chosen===expected:null};
+ });
  if(!details.length){status.textContent="Do the tasks first";return}
+ const graded=details.filter(d=>typeof d.is_correct==="boolean");
+ const score=graded.filter(d=>d.is_correct).length,maxScore=graded.length;
  status.textContent="Sending...";
- try{const r=await fetch(DB_URL+"/rest/v1/rpc/submit_arina_homework",{method:"POST",headers:{"apikey":DB_KEY,"Authorization":"Bearer "+DB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_test_id:"timofey-oge-practice-20261109",p_test_title:"Тимофей · ОГЭ · три письма и чтение",p_score:0,p_max_score:0,p_answers:{student:"Тимофей"},p_details:details})});if(!r.ok)throw Error("HTTP "+r.status);status.textContent="Answers sent to Tatyana ✓";try{localStorage.setItem(key+".sent",JSON.stringify({at:Date.now(),ids:details.map(d=>d.id)}))}catch(e){}}catch(e){status.textContent="Could not send. Try again."}
+ try{const r=await fetch(DB_URL+"/rest/v1/rpc/submit_arina_homework",{method:"POST",headers:{"apikey":DB_KEY,"Authorization":"Bearer "+DB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_test_id:"timofey-oge-practice-20261109",p_test_title:"Тимофей · ОГЭ · три письма и чтение",p_score:score,p_max_score:maxScore,p_answers:{student:"Тимофей"},p_details:details})});if(!r.ok)throw Error("HTTP "+r.status);status.textContent="Answers sent to Tatyana ✓";try{localStorage.setItem(key+".sent",JSON.stringify({at:Date.now(),ids:details.map(d=>d.id)}))}catch(e){}}catch(e){status.textContent="Could not send. Try again."}
 }
-const sendButton=elt("button","Send answers to Tatyana","primary");sendButton.onclick=sendTeacher;document.querySelector("header").append(sendButton);
-const btn=elt("button","Download my answers");btn.onclick=()=>{const blob=new Blob([JSON.stringify({student:"Тимофей",assignment:"ОГЭ 09.11.2026",answers},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="timofey-oge-homework.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};document.querySelector("header").append(btn);save();display(Math.min(7,Math.max(0,parseInt(location.hash.slice(1),10)||0)));
+const sendButton=elt("button","Send answers to Tatyana","primary");sendButton.onclick=sendTeacher;document.querySelector("main").append(sendButton);
+const btn=elt("button","Download my answers");btn.onclick=()=>{const blob=new Blob([JSON.stringify({student:"Тимофей",assignment:"ОГЭ 09.11.2026",answers},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="timofey-oge-homework.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};document.querySelector("main").append(btn);save();display(Math.min(7,Math.max(0,parseInt(location.hash.slice(1),10)||0)));
 </script></body></html>
