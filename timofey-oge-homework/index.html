@@ -114,6 +114,9 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
 .teacher.embed .top{display:flex;min-height:36px}
 .teacher.embed .top>a.btn,.teacher.embed .top>h1,.teacher.embed .top>.legend{display:none}
 .teacher.embed .top .teacher-tools{display:flex;flex:1;justify-content:space-between}
+
+/* Compact accordion: only one date open, all dates stay reachable. */
+.page{gap:5px;padding:5px 9px}.hw .list{gap:5px;padding:5px}.day-h{min-height:28px;padding:4px 9px}.day-h h2{font-size:15px}.rows,.rows.one{padding:5px 9px;gap:3px}.r{min-height:28px;gap:6px}.r .lab{flex-basis:125px;font-size:14px}.chip,.teacher .chip{height:27px;font-size:13px;padding:0 7px}.given-mark{height:27px;font-size:11px}.teacher-note{margin:0}.day-h::after{font-size:14px}
 </style>
 </head>
 <body>
@@ -237,7 +240,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
   var recent={};try{recent=JSON.parse(localStorage.getItem("TEH:homework:repair-cafe-20261203")||"{}").results||{}}catch(e){}
   var DAYS=[
     {date:"3 December",rows:[
-      ["Grammar",[{label:"A Repair Café · Tasks 20–28",href:"./2026-12-03.html",st:Number.isInteger(recent.grammar)?"done":""}]],
+      ["Grammar",[{label:"A Repair Café · 20–28",href:"./2026-12-03.html#grammar",st:Number.isInteger(recent.grammar)?"done":""},{label:"A School Weather Station · 20–28",href:"./2026-12-03.html#grammar2",st:Number.isInteger(recent.grammar2)?"done":""}]],
       ["Speaking",[{label:"Task 3 · Monologue",href:"./2026-12-03.html#speaking",st:recent.speaking?"done":""}]]
     ]},
     {date:"29 November",rows:[
@@ -295,7 +298,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
     if(!expanded)day.classList.add("collapsed");
     h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-expanded",String(expanded));
     h.setAttribute("aria-label",d.date+" — "+cnt.textContent+"; expand or collapse");
-    function toggle(){var isCollapsed=day.classList.toggle("collapsed");h.setAttribute("aria-expanded",String(!isCollapsed));}
+    function toggle(){var wasCollapsed=day.classList.contains("collapsed");document.querySelectorAll(".day").forEach(function(other){other.classList.add("collapsed");other.querySelector(".day-h").setAttribute("aria-expanded","false");});if(wasCollapsed){day.classList.remove("collapsed");h.setAttribute("aria-expanded","true");}}
     h.addEventListener("click",toggle);
     h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
     $("list").appendChild(day);
