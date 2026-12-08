@@ -1,56 +1,205 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="ru">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Пять независимых хабов · Tatyana English Hub</title>
+<title>Мои хабы · Tatyana English Hub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:#f1f3f0;color:#1f2b28;
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-a{color:inherit}
-header{background:transparent;border-bottom:1px solid #dce3df}
-.wrap{width:min(100% - 1.5rem,62rem);margin-inline:auto}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;
-  min-height:3rem;padding:.5rem 0}
-.crumb{font-size:.78rem;font-weight:650;color:#17233b;text-decoration:none}
-.crumb:hover{text-decoration:underline}
-main{padding:clamp(1.4rem,4vw,3rem) 0 4rem}
-h1{font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:730;letter-spacing:-.04em;
-  color:#17233b;margin:0 0 .3rem}
-.lead{color:#54635d;font-size:.95rem;max-width:46rem;margin:0 0 1.6rem}
-h2{font-size:.78rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;
-  color:#17233b;margin:1.9rem 0 .7rem}
-ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
-li a.tile{display:flex;flex-direction:column;gap:.3rem;padding:.75rem .8rem;
-  background:#fdfefc;border:1px solid #d8e0db;border-top:3px solid #17233b;
-  border-radius:.6rem;text-decoration:none;transition:background-color .15s,border-color .15s}
-li a.tile:hover{background:#e9eeea;border-color:#17233b}
-li a.tile strong{font-weight:680;font-size:.98rem;line-height:1.25}
-li a.tile small{color:#5d6b64;font-size:.8rem;line-height:1.35}
-li a.tile .tag{color:#17233b;font-size:.68rem;font-weight:750;
-  letter-spacing:.06em;text-transform:uppercase}
-a:focus-visible{outline:3px solid #17233b;outline-offset:2px}
-.note{margin-top:2rem;padding:.85rem 1rem;background:#fbf7ec;border:1px solid #e6dcc0;
-  border-radius:.6rem;font-size:.85rem;color:#5c5340}
-.badge{display:inline-block;padding:.1rem .45rem;border-radius:.3rem;
-  background:#17233b;color:#fff;font-size:.68rem;font-weight:700}
-.empty{padding:1.1rem 1.2rem;background:#fdfefc;border:1px dashed #c9d3cd;
-  border-radius:.6rem;color:#5d6b64;font-size:.9rem}
-@media(max-width:420px){ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
-  li a.tile{padding:.6rem}li a.tile strong{font-size:.9rem}}
-</style></head><body>
-<header><div class="wrap"><span style="font-size:.78rem;color:#8a948e">Tatyana English Hub</span></div></header>
-<main class="wrap">
-<h1>Пять хабов</h1>
-<p class="lead">Каждый хаб — отдельный репозиторий со своим адресом, своим хранилищем
-и своей историей коммитов. Правка одного физически не затрагивает остальные: связь между
-хабами только обычные гиперссылки. Ядро автодомашки <code>Tatyana-English-Hub</code>
-не тронуто — все его адреса, папки учеников и ИИ-источники остались прежними.</p>
-<h2>Хабы</h2>
-<ul><li><a class="tile" href="english-exam-trainers/" style="border-top-color:#1856a4"><span class="tag" style="color:#1856a4">21 тренажёр + 6 сайтов учеников</span><strong>Тренажёры ЕГЭ и ОГЭ</strong><small>21 тренажёр (устная часть, чтение, грамматика, письмо, памятки, ОГЭ) + ссылки на сайты Кати, Риты и Арины.</small></a></li><li><a class="tile" href="esl-courses/" style="border-top-color:#8a4b12"><span class="tag" style="color:#8a4b12">15 кнопок · 1 перенос</span><strong>Курсы английского · ESL</strong><small>Мая, Никита, Габи, Кейт, Даша и школьные учебники. Витрина ссылок: сами сайты остаются в ядре, перенесён только один заброшенный репозиторий.</small></a></li><li><a class="tile" href="lesson-games/" style="border-top-color:#7636a4"><span class="tag" style="color:#7636a4">3 страниц</span><strong>Игры для урока</strong><small>Game Studio и Cool Games — игровые тренажёры для живого урока.</small></a></li><li><a class="tile" href="speaking-topics/" style="border-top-color:#14704f"><span class="tag" style="color:#14704f">10 страниц</span><strong>Speaking Topics</strong><small>Темы для говорения: жильё и город, технологии, общество, профессии, повседневность + лексика к ним.</small></a></li><li><a class="tile" href="teacher-market/" style="border-top-color:#a22456"><span class="tag" style="color:#a22456">витрина</span><strong>Разработки на продажу</strong><small>Независимая площадка-витрина для материалов, которые вы продаёте.</small></a></li></ul>
-<div class="note">
-Хабы лежат папками в этом репозитории и публикуются вместе с ним.
-Ядро автодомашки и старые репозитории не изменены.</div>
-</main></body></html>
+  :root {
+    --bg:   #f0eee8;
+    --ink:  #1c1b18;
+    --muted:#5a5850;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Inter', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#111010; --ink:#f0ede3; --muted:#9e9b8e; color-scheme:dark; }
+  }
+  :root[data-theme="dark"] { --bg:#111010; --ink:#f0ede3; --muted:#9e9b8e; color-scheme:dark; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    padding-left:  max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+    padding-block: 0 12px;
+  }
+
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .top-pill {
+    display: inline-block;
+    padding: 3px 12px 4px;
+    border-radius: 0 0 10px 10px;
+    background: #35478c;
+    color: #fff;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+  }
+  a.top-pill:hover { background: #283875; }
+  .page-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .group { margin-bottom: 10px; }
+  .group-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.5;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    position: relative;
+    min-height: 78px;
+  }
+  .card:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+  }
+  .card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .card::after {
+    content: '';
+    position: absolute;
+    right: -16px; top: -16px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.10);
+    pointer-events: none;
+  }
+  .card-body {
+    padding: 10px 13px 11px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+    color: #fff;
+  }
+  .card-sub {
+    font-size: 0.67rem;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.38;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: auto;
+    padding: 2px 7px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.18);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.92);
+    width: fit-content;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+</style>
+</head>
+<body>
+<div class="page-header">
+  <span class="top-pill">TEACHER</span>
+  <h1>Мои хабы</h1>
+</div>
+<div class="group">
+  <div class="group-label">Пять хабов</div>
+  <div class="grid">
+    <a class="card" href="english-exam-trainers/" style="background:linear-gradient(135deg,#1f4e79,#2767ad)">
+      <div class="card-body">
+        <div class="card-title">Тренажёры ЕГЭ и ОГЭ</div>
+        <div class="card-sub">Устная часть, чтение, грамматика, письмо, памятки, ОГЭ + сайты Кати, Риты и Арины</div>
+        <span class="card-tag">21 тренажёр + 6 сайтов</span>
+      </div>
+    </a>
+    <a class="card" href="esl-courses/" style="background:linear-gradient(135deg,#7a4010,#b85e18)">
+      <div class="card-body">
+        <div class="card-title">Курсы английского · ESL</div>
+        <div class="card-sub">Мая, Никита, Габи, Кейт, Даша и школьные учебники</div>
+        <span class="card-tag">15 сайтов</span>
+      </div>
+    </a>
+    <a class="card" href="speaking-topics/" style="background:linear-gradient(135deg,#1f6e45,#16a19a)">
+      <div class="card-body">
+        <div class="card-title">Speaking Topics</div>
+        <div class="card-sub">Жильё и город, технологии, общество, профессии, покупки, глоссарий</div>
+        <span class="card-tag">10 разработок</span>
+      </div>
+    </a>
+    <a class="card" href="lesson-games/" style="background:linear-gradient(135deg,#5a3070,#7a44a0)">
+      <div class="card-body">
+        <div class="card-title">Игры для урока</div>
+        <div class="card-sub">Game Studio и Cool Games — игровые тренажёры для занятия</div>
+        <span class="card-tag">игры</span>
+      </div>
+    </a>
+    <a class="card" href="teacher-market/" style="background:linear-gradient(135deg,#6b1a3a,#a02858)">
+      <div class="card-body">
+        <div class="card-title">Разработки на продажу</div>
+        <div class="card-sub">Витрина авторских материалов на продажу</div>
+        <span class="card-tag">витрина</span>
+      </div>
+    </a>
+  </div>
+</div>
+<div class="group">
+  <div class="group-label">Главный хаб ядра</div>
+  <div class="grid">
+    <a class="card" href="https://altatiana7.github.io/Tatyana-English-Hub/my-hub.html" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#1c1b18,#4a4740)">
+      <div class="card-body">
+        <div class="card-title">Мои сайты · my-hub</div>
+        <div class="card-sub">Основная учительская доска в Tatyana-English-Hub</div>
+        <span class="card-tag">teacher hub</span>
+      </div>
+    </a>
+  </div>
+</div>
+</body>
+</html>
