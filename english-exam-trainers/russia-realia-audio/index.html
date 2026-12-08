@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EGE Russia Realities — Audio Card Trainer</title>
+<style>
+:root{
+  --bg1:#f8fffd;--bg2:#e8f7f4;--card:#fff;--line:#cfe7e0;--accent:#167466;--accent2:#22a08d;--text:#173b37;--muted:#637f7a;--soft:#edf8f5;--cream:#fff8eb;--shadow:0 16px 34px rgba(15,83,73,.13);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 10% 0%,#fff 0,#f4fcfa 34%,var(--bg2) 100%);color:var(--text);min-height:100vh;padding:22px}
+.wrap{max-width:980px;margin:0 auto}
+.header{background:linear-gradient(135deg,#fff,var(--soft));border:1px solid var(--line);border-radius:28px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px;color:var(--accent)}
+.sub{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.main{background:var(--card);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);padding:22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pill{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--accent);font-weight:700;font-size:14px}
+.stage{background:#f7fcfb;border:2px dashed var(--line);border-radius:24px;min-height:92px;padding:18px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:800;color:var(--accent)}
+.timer{text-align:center;font-size:44px;font-weight:900;color:var(--accent);margin:15px 0 4px;letter-spacing:1px}
+.timer-note{text-align:center;color:var(--muted);font-size:13px;margin-bottom:16px}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 20px}
+button{border:none;border-radius:17px;padding:14px 18px;min-width:158px;cursor:pointer;font-size:16px;font-weight:800;transition:.15s transform,.15s opacity}
+button:hover{transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.primary{background:var(--accent);color:#fff;box-shadow:0 8px 17px rgba(22,116,102,.20)}
+.secondary{background:#edf8f5;color:var(--accent);border:1px solid var(--line)}
+.ghost{background:#fff;color:var(--accent);border:1px solid var(--line)}
+.answer-card{width:100%;min-height:310px;border-radius:30px;background:linear-gradient(180deg,#fff,var(--cream));border:1px solid #eadfca;box-shadow:var(--shadow);padding:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.18s transform,.18s box-shadow;text-align:center}
+.answer-card:hover{transform:translateY(-2px);box-shadow:0 20px 38px rgba(15,83,73,.16)}
+.front h2{font-size:38px;margin:0 0 10px;color:var(--accent)}
+.front p{font-size:19px;line-height:1.55;margin:0;color:var(--muted)}
+.back{display:none;text-align:left;width:100%}
+.back h3{font-size:29px;color:var(--accent);margin:0 0 14px;text-align:center}
+.answer-text{font-size:25px;line-height:1.62;font-weight:700;color:var(--text)}
+.tip{font-size:13px;color:var(--muted);text-align:center;margin-top:11px}
+.progress{width:100%;height:11px;border-radius:999px;overflow:hidden;background:#edf7f4;border:1px solid var(--line);margin-top:16px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+.voice{font-size:13px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.45}
+.voice.bad{color:#a05c00;font-weight:700}
+@media(max-width:700px){body{padding:12px}h1{font-size:25px}.stage{font-size:18px;min-height:80px}.timer{font-size:36px}button{min-width:135px;font-size:14px}.front h2{font-size:29px}.answer-card{min-height:280px;padding:20px}.answer-text{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>EGE Speaking Trainer: Russian Cultural Realities</h1>
+    <p class="sub">Audio-only questions. The question text is hidden. Listen, answer aloud in 2–3 sentences, then click the big card to reveal a more concrete model answer.</p>
+  </div>
+  <div class="main">
+    <div class="meta">
+      <div class="pill" id="counter">Question 1 / 40</div>
+      <div class="pill" id="theme">Theme</div>
+      <div class="pill">Question hidden</div>
+    </div>
+    <div class="stage" id="stage">Press “Play question”.</div>
+    <div class="timer" id="timer">00:40</div>
+    <div class="timer-note">40 seconds for one answer</div>
+    <div class="btns">
+      <button class="primary" id="play">🔊 Play question</button>
+      <button class="secondary" id="repeat">🔁 Repeat</button>
+      <button class="ghost" id="startTimer">⏱ Start timer</button>
+      <button class="primary" id="next">➡ Next</button>
+    </div>
+    <div class="answer-card" id="answerCard">
+      <div class="front" id="front">
+        <h2>Click for Answer</h2>
+        <p>The model answer appears on this large card only after the student answers aloud.</p>
+      </div>
+      <div class="back" id="back">
+        <h3>Model answer</h3>
+        <div class="answer-text" id="answerText"></div>
+      </div>
+    </div>
+    <div class="tip">The question is not displayed on the screen.</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="voice" id="voiceInfo">Loading British male voice…</div>
+  </div>
+</div>
+<script>
+const items = [
+  {
+    "theme": "Geography / places",
+    "q": "What natural places in Russia would you recommend visiting?",
+    "a": "I would recommend visiting Lake Baikal in Siberia. It is not only a beautiful natural place, but also an important cultural symbol connected with Siberian identity and respect for nature."
+  },
+  {
+    "theme": "Geography / places",
+    "q": "What famous places in Russia do tourists usually visit?",
+    "a": "Tourists usually visit Red Square and the Kremlin in Moscow, the Hermitage in Saint Petersburg, Lake Baikal and the Golden Ring towns. These places show Russian history, art, architecture and nature."
+  },
+  {
+    "theme": "Geography / places",
+    "q": "Which places in Russia do you think are the most impressive?",
+    "a": "I think Lake Baikal, Kamchatka and the Altai Mountains are the most impressive. They show that Russia is not only about big cities, but also about wild nature and regional traditions."
+  },
+  {
+    "theme": "Cities / travel",
+    "q": "What Russian city would you recommend visiting, and why?",
+    "a": "I would recommend visiting Saint Petersburg. It is famous for the Hermitage, the Winter Palace, bridges and classical architecture, so it helps visitors understand the cultural image of imperial Russia."
+  },
+  {
+    "theme": "Cities / travel",
+    "q": "Which Russian cities are well known for their history or culture?",
+    "a": "Moscow, Saint Petersburg, Kazan and Veliky Novgorod are well known for their history and culture. Each of them represents a different part of Russian heritage, from ancient history to multicultural traditions."
+  },
+  {
+    "theme": "Cities / travel",
+    "q": "If someone wants to see real Russia, what places would you suggest?",
+    "a": "I would suggest visiting the Golden Ring towns, such as Suzdal, Vladimir or Yaroslavl. They are famous for old churches, wooden houses, traditional crafts and a calmer way of life."
+  },
+  {
+    "theme": "History",
+    "q": "What important moments in Russian history would you recommend learning about?",
+    "a": "I would recommend learning about the reforms of Peter the Great, the Great Patriotic War and the first human space flight. These moments are often mentioned in Russian culture, school education and family memory."
+  },
+  {
+    "theme": "History",
+    "q": "What important historical event in Russia would you recommend reading about?",
+    "a": "I would recommend reading about the Great Patriotic War of 1941 to 1945. It is important because Victory Day on the ninth of May is still one of the most meaningful national holidays in Russia."
+  },
+  {
+    "theme": "History",
+    "q": "Which historical places in Russia do you think are the most famous?",
+    "a": "The Kremlin and Red Square are probably the most famous historical places in Russia. They are connected with state history, official ceremonies and many cultural symbols of the country."
+  },
+  {
+    "theme": "Culture / food",
+    "q": "What traditional Russian dishes would you recommend trying?",
+    "a": "I would recommend trying blini, pelmeni and shchi. Blini are connected with Maslenitsa, pelmeni are popular in many families, and shchi is a traditional cabbage soup."
+  },
+  {
+    "theme": "Culture / food",
+    "q": "Which Russian dishes are well known in your country or in Russia?",
+    "a": "In Russia, many people know blini, pelmeni, shchi, syrniki, kasha and pirozhki. These dishes are often associated with home cooking and family meals."
+  },
+  {
+    "theme": "Writers / culture",
+    "q": "Which Russian writers or poets are popular among teenagers in Russia?",
+    "a": "Teenagers in Russia usually know Pushkin, Lermontov, Gogol, Chekhov and Bulgakov because they study them at school. Bulgakov is often popular because his works feel mysterious and unusual."
+  },
+  {
+    "theme": "Writers / culture",
+    "q": "Which famous Russian writers would you recommend reading, and why?",
+    "a": "I would recommend reading Pushkin and Chekhov. Pushkin is central to Russian literary culture, and Chekhov is good for learners because many of his stories are short but meaningful."
+  },
+  {
+    "theme": "Science / discoveries",
+    "q": "Which Russian scientists do you know who made an important contribution to science or history?",
+    "a": "I know Dmitri Mendeleev, Ivan Pavlov and Konstantin Tsiolkovsky. Mendeleev developed the periodic table, Pavlov is linked with physiology, and Tsiolkovsky influenced the idea of space exploration."
+  },
+  {
+    "theme": "Mixed / integration",
+    "q": "What part of Russian culture or history would you recommend learning more about?",
+    "a": "I would recommend learning more about Russian literature, space history and traditional holidays. These topics help foreigners understand both the serious and the everyday side of Russian culture."
+  },
+  {
+    "theme": "Geography / places",
+    "q": "Why do many tourists want to see Russian nature?",
+    "a": "Many tourists want to see Russian nature because it is extremely diverse. They can visit Siberian forests, the Russian Caucasus Mountains, Kamchatka volcanoes and Lake Baikal."
+  },
+  {
+    "theme": "Geography / places",
+    "q": "Would you prefer to travel to the mountains or to a lake? Why?",
+    "a": "I would prefer to travel to a lake, especially Lake Baikal. It is peaceful and beautiful, and it is also connected with local legends and the culture of Siberia."
+  },
+  {
+    "theme": "Geography / places",
+    "q": "What natural place in your region would you recommend?",
+    "a": "I would recommend visiting a local river, forest or nature park in my region. Such places may not be famous worldwide, but they show the real landscape and everyday life of the area."
+  },
+  {
+    "theme": "Cities / travel",
+    "q": "What can tourists do in Moscow?",
+    "a": "Tourists can visit Red Square, the Kremlin, the Tretyakov Gallery and the Moscow Metro. These places show Russian history, art and even Soviet-era design."
+  },
+  {
+    "theme": "Cities / travel",
+    "q": "Would you like to travel around Russia more? Why?",
+    "a": "Yes, I would like to travel around Russia more. Every region has its own nature, food, traditions and historical memory, so travelling inside the country can be very educational."
+  },
+  {
+    "theme": "History",
+    "q": "What historical period would be interesting for foreign teenagers?",
+    "a": "I think the period of Peter the Great would be interesting. He founded Saint Petersburg in 1703 and changed many parts of Russian life, so this period explains a lot about Russian-European cultural links."
+  },
+  {
+    "theme": "History",
+    "q": "Why is it important to learn about Russian history?",
+    "a": "It is important because history explains national holidays, monuments and cultural symbols. For example, you cannot fully understand Victory Day without knowing the history of the Great Patriotic War."
+  },
+  {
+    "theme": "History",
+    "q": "What historical event are Russian school students usually familiar with?",
+    "a": "Russian school students are usually familiar with the Great Patriotic War. They learn about it at school, visit memorials and often hear family stories connected with that period."
+  },
+  {
+    "theme": "Culture / food",
+    "q": "What Russian holiday is connected with traditional food?",
+    "a": "Maslenitsa is strongly connected with traditional food. People eat blini, take part in outdoor celebrations and say goodbye to winter, so the holiday combines food and folk tradition."
+  },
+  {
+    "theme": "Culture / food",
+    "q": "What food would you offer to a foreign guest?",
+    "a": "I would offer blini with sour cream or jam, pirozhki and tea. Tea drinking is a familiar Russian tradition, and in old culture it was often connected with the samovar."
+  },
+  {
+    "theme": "Culture / food",
+    "q": "Do teenagers in Russia like traditional food?",
+    "a": "Many teenagers like traditional food when it is cooked at home, especially pelmeni, blini or syrniki. At the same time, they also enjoy international food, so their tastes are mixed."
+  },
+  {
+    "theme": "Writers / culture",
+    "q": "What Russian book could be interesting for teenagers?",
+    "a": "A short story by Chekhov or a story by Gogol could be interesting for teenagers. These texts are not too long, but they show Russian humour, society and human character."
+  },
+  {
+    "theme": "Writers / culture",
+    "q": "Why is Russian literature famous around the world?",
+    "a": "Russian literature is famous because it asks serious questions about life, society and moral choice. Writers such as Tolstoy, Dostoevsky and Chekhov created characters and ideas that are still discussed today."
+  },
+  {
+    "theme": "Writers / culture",
+    "q": "Do you think school students should read classic literature?",
+    "a": "Yes, I think students should read classic literature, but it is better to start with shorter and clearer texts. Then they can understand the cultural context instead of just memorising names."
+  },
+  {
+    "theme": "Science / discoveries",
+    "q": "What Russian achievement in science or history is famous worldwide?",
+    "a": "The first human space flight is famous worldwide. Yuri Gagarin flew into space on the twelfth of April, 1961, and this achievement became a symbol of courage and scientific progress."
+  },
+  {
+    "theme": "Science / discoveries",
+    "q": "Why is space exploration important for Russia?",
+    "a": "Space exploration is important because it is a major part of Russian scientific identity. Names such as Tsiolkovsky, Korolev and Gagarin are connected with national pride and Cosmonautics Day."
+  },
+  {
+    "theme": "Science / discoveries",
+    "q": "What scientist or historical figure would you tell foreign students about?",
+    "a": "I would tell foreign students about Dmitri Mendeleev. His periodic table is studied all over the world, so he is a clear and safe example of Russia’s contribution to science."
+  },
+  {
+    "theme": "Science / discoveries",
+    "q": "Should teenagers learn more about scientists? Why?",
+    "a": "Yes, teenagers should learn more about scientists because their stories show curiosity, discipline and hard work. They also prove that science is part of culture, not just a school subject."
+  },
+  {
+    "theme": "Mixed / integration",
+    "q": "What place would you suggest to someone who wants to see real Russia?",
+    "a": "I would suggest visiting a small historical town or a regional museum. Such places often show local crafts, family traditions and everyday life better than famous tourist routes."
+  },
+  {
+    "theme": "Mixed / integration",
+    "q": "What stereotypes about Russia do foreigners often have?",
+    "a": "Some foreigners think Russia is only cold, snowy and old-fashioned. In fact, the country is very diverse, with modern cities, warm regions, different ethnic cultures and many local traditions."
+  },
+  {
+    "theme": "Mixed / integration",
+    "q": "What can foreign teenagers learn from Russian culture?",
+    "a": "Foreign teenagers can learn about literature, ballet, folk crafts, traditional holidays and space history. These topics show that Russian culture is both classical and modern."
+  },
+  {
+    "theme": "Mixed / integration",
+    "q": "What would you show a foreign friend in your town or region?",
+    "a": "I would show a foreign friend a local museum, a war memorial, a river or a popular park. I would also explain local traditions, because they make the place more personal and memorable."
+  },
+  {
+    "theme": "Mixed / integration",
+    "q": "What Russian museum would you like to visit?",
+    "a": "I would like to visit the Hermitage in Saint Petersburg. It is located in the Winter Palace and is famous for its art collection, so it represents both Russian history and world culture."
+  },
+  {
+    "theme": "Mixed / integration",
+    "q": "What is one thing about Russia that foreign teenagers should know?",
+    "a": "Foreign teenagers should know that Russia is very diverse. It has old towns, modern cities, many ethnic groups, strong literary traditions and a long history of science and exploration."
+  },
+  {
+    "theme": "Mixed / integration",
+    "q": "What Russian cultural symbol would you tell foreigners about?",
+    "a": "I would tell foreigners about the matryoshka doll. It is a famous Russian souvenir connected with folk-style painting, nesting shapes and the image of traditional Russian culture."
+  }
+];
+let index = 0;
+let timerId = null;
+let seconds = 40;
+let selectedVoice = null;
+let answerVisible = false;
+let voicesReady = false;
+
+const $ = id => document.getElementById(id);
+const counter = $('counter'), theme = $('theme'), stage = $('stage'), timer = $('timer'), bar = $('bar');
+const answerCard = $('answerCard'), front = $('front'), back = $('back'), answerText = $('answerText'), voiceInfo = $('voiceInfo');
+
+function fmt(s){ return '00:' + String(s).padStart(2,'0'); }
+function cleanSpeech(text){ return text.replace(/[,;:]/g,' ').replace(/\s+/g,' ').trim(); }
+function stopTimer(){ if(timerId){clearInterval(timerId); timerId=null;} }
+function hideAnswer(){ answerVisible=false; front.style.display='block'; back.style.display='none'; }
+function showAnswer(){ answerVisible=true; front.style.display='none'; back.style.display='block'; }
+function render(){
+  const item = items[index];
+  counter.textContent = `Question ${index+1} / ${items.length}`;
+  theme.textContent = item.theme;
+  answerText.textContent = item.a;
+  stage.textContent = 'Press “Play question”.';
+  seconds = 40; timer.textContent = fmt(seconds);
+  stopTimer(); hideAnswer();
+  bar.style.width = `${(index/items.length)*100}%`;
+}
+function startTimerFn(){
+  stopTimer(); seconds=40; timer.textContent=fmt(seconds); stage.textContent='Speak now.';
+  timerId=setInterval(()=>{
+    seconds--; timer.textContent=fmt(seconds);
+    if(seconds<=0){ stopTimer(); stage.textContent='Time is over. Click the answer card.'; }
+  },1000);
+}
+function pickVoice(){
+  const voices = window.speechSynthesis.getVoices() || [];
+  if(!voices.length) return;
+  voicesReady = true;
+  const maleNames = /(google uk english male|microsoft ryan|ryan|daniel|thomas|oliver|george|arthur|male)/i;
+  const gbMale = voices.find(v => /^en[-_]GB/i.test(v.lang) && maleNames.test(v.name));
+  const gbAnyMaleName = voices.find(v => /english \(united kingdom\)|uk english|british|en[-_]GB/i.test(v.name + ' ' + v.lang) && maleNames.test(v.name));
+  selectedVoice = gbMale || gbAnyMaleName || null;
+  if(selectedVoice){
+    voiceInfo.textContent = `British male voice: ${selectedVoice.name} (${selectedVoice.lang}). Speech speed is optimised.`;
+    voiceInfo.classList.remove('bad');
+  } else {
+    voiceInfo.textContent = 'British male voice was not found on this device. Install/select a UK male voice or open in Chrome/Edge. The trainer will use the best available British voice if possible.';
+    voiceInfo.classList.add('bad');
+    selectedVoice = voices.find(v => /^en[-_]GB/i.test(v.lang)) || voices.find(v => /en/i.test(v.lang)) || voices[0];
+  }
+}
+function speak(text){
+  if(!('speechSynthesis' in window)){ alert('This browser does not support speech synthesis.'); return; }
+  if(!voicesReady) pickVoice();
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.resume();
+  const u = new SpeechSynthesisUtterance(cleanSpeech(text));
+  u.lang = 'en-GB';
+  if(selectedVoice) u.voice = selectedVoice;
+  u.rate = 1.18;
+  u.pitch = 0.90;
+  u.volume = 1;
+  u.onstart = () => stage.textContent = 'Listening…';
+  u.onend = () => stage.textContent = 'Answer aloud, then click the card.';
+  setTimeout(()=>window.speechSynthesis.speak(u), 60);
+}
+$('play').onclick = () => { hideAnswer(); speak(items[index].q); };
+$('repeat').onclick = () => speak(items[index].q);
+$('startTimer').onclick = startTimerFn;
+$('next').onclick = () => { window.speechSynthesis.cancel(); index=(index+1)%items.length; render(); };
+answerCard.onclick = () => { answerVisible ? hideAnswer() : showAnswer(); };
+window.speechSynthesis.onvoiceschanged = pickVoice;
+pickVoice(); render();
+</script>
+</body>
+</html>

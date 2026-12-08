@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЕГЭ по английскому 2026: интерактивная карта ошибок и приёмов</title>
+<style>
+:root{
+  --bg:#f4fbfc;
+  --panel:#ffffff;
+  --ink:#102027;
+  --muted:#60747d;
+  --line:#d5e9ec;
+  --soft:#edf8f9;
+  --a:#009ba2;
+  --a2:#27c3c2;
+  --blue:#315f86;
+  --red:#bd4d55;
+  --redbg:#fff1f2;
+  --green:#147a63;
+  --greenbg:#ecfbf6;
+  --yellow:#8a6400;
+  --yellowbg:#fff8dd;
+  --shadow:0 18px 42px rgba(16,80,90,.13);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(39,195,194,.20), transparent 30%),
+    radial-gradient(circle at 90% 2%, rgba(49,95,134,.10), transparent 32%),
+    linear-gradient(135deg,#f9ffff,#eef8f9 58%,#fff);
+  overflow:hidden;
+}
+.app{
+  height:100vh;
+  display:grid;
+  grid-template-columns:292px minmax(0,1fr);
+  gap:14px;
+  padding:14px;
+}
+.sidebar{
+  background:rgba(255,255,255,.88);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:13px;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+.brand{
+  padding:14px;
+  border:1px solid #cce8eb;
+  border-radius:20px;
+  background:linear-gradient(135deg,#fff,#eafafb);
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 9px;
+  border-radius:999px;
+  background:#e6f7f8;
+  border:1px solid #c2e7ea;
+  color:#056e75;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:900;
+}
+.brand h1{
+  margin:12px 0 7px;
+  font-size:22px;
+  line-height:1.05;
+  letter-spacing:-.02em;
+}
+.brand p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.35;
+}
+.nav{
+  margin-top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  overflow:auto;
+  padding-right:2px;
+}
+.nav button{
+  border:1px solid transparent;
+  background:transparent;
+  color:#234850;
+  text-align:left;
+  border-radius:14px;
+  padding:10px 11px;
+  cursor:pointer;
+  font-weight:850;
+  font-size:13.5px;
+  line-height:1.15;
+}
+.nav button:hover{background:#effafb;border-color:#d7edf0}
+.nav button.active{
+  color:#fff;
+  background:linear-gradient(135deg,var(--a),var(--a2));
+  box-shadow:0 9px 22px rgba(0,155,162,.23);
+}
+.tools{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.tools button,.btn{
+  border:1px solid #c7e5e8;
+  color:#0d6970;
+  background:#fff;
+  border-radius:14px;
+  padding:9px 11px;
+  font-weight:850;
+  cursor:pointer;
+}
+.tools button:hover,.btn:hover{background:#edf9fa}
+.main{
+  min-width:0;
+  background:rgba(255,255,255,.82);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.topbar{
+  flex:0 0 auto;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:12px 16px;
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.86);
+}
+.search{
+  flex:1;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  background:#fff;
+  border:1px solid #cde8eb;
+  border-radius:16px;
+  padding:8px 12px;
+}
+.search-icon{
+  width:18px;height:18px;border:2px solid #7bbfc4;border-radius:50%;position:relative;display:inline-block;flex:0 0 auto;
+}
+.search-icon:after{
+  content:"";position:absolute;width:8px;height:2px;background:#7bbfc4;right:-6px;bottom:-1px;transform:rotate(45deg);border-radius:2px;
+}
+.search input{
+  border:0;outline:0;background:transparent;width:100%;font:inherit;color:var(--ink);
+}
+.badgebar{display:flex;gap:8px;flex-wrap:wrap}
+.badge{
+  padding:8px 10px;
+  border-radius:999px;
+  background:#eefafa;
+  border:1px solid #d2ecef;
+  color:#0f6970;
+  font-size:12px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.content{
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  padding:20px;
+  scroll-behavior:smooth;
+}
+.section{display:none;animation:fade .18s ease-out}
+.section.active{display:block}
+@keyframes fade{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(310px,.88fr);
+  gap:16px;
+  margin-bottom:16px;
+}
+.hero-card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #d1e9ec;
+  border-radius:24px;
+  background:linear-gradient(135deg,#fff,#eef9fb);
+  padding:24px;
+}
+.hero-card:after{
+  content:"ЕГЭ";
+  position:absolute;
+  right:18px;bottom:-20px;
+  font-size:110px;
+  color:rgba(0,155,162,.08);
+  font-weight:1000;
+  line-height:1;
+}
+h2{
+  margin:0 0 10px;
+  font-size:31px;
+  line-height:1.06;
+  letter-spacing:-.03em;
+}
+.section-intro,.hero p{
+  margin:0;
+  color:var(--muted);
+  font-size:15.5px;
+  line-height:1.55;
+  max-width:920px;
+}
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.metric{
+  border:1px solid #d4ebed;
+  border-radius:20px;
+  background:#fff;
+  padding:15px;
+}
+.metric b{font-size:25px;color:#08757b;display:block;margin-bottom:3px}
+.metric span{font-size:12.5px;font-weight:800;color:var(--muted);line-height:1.25}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(220px,1fr));
+  gap:13px;
+  margin-top:15px;
+}
+.grid.two{grid-template-columns:repeat(2,minmax(260px,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(180px,1fr))}
+.card{
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#fff;
+  padding:16px;
+  box-shadow:0 10px 24px rgba(30,80,92,.06);
+}
+.card h3{
+  margin:0 0 9px;
+  font-size:18px;
+  letter-spacing:-.01em;
+}
+.card p,.card li{
+  color:#314b53;
+  font-size:14.5px;
+  line-height:1.48;
+}
+.card ul,.card ol{margin:8px 0 0;padding-left:19px}
+.tag{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:999px;
+  background:#eaf8f9;
+  border:1px solid #cce9ec;
+  color:#0a6e75;
+  font-size:11px;
+  font-weight:1000;
+  letter-spacing:.03em;
+  margin-bottom:9px;
+}
+.bad,.good,.warn,.note{
+  border-radius:15px;
+  padding:11px 12px;
+  margin:8px 0;
+  line-height:1.45;
+  font-size:14.5px;
+}
+.bad{background:var(--redbg);border:1px solid #ffd5d9;color:#81262c}
+.good{background:var(--greenbg);border:1px solid #c9eee3;color:#075542}
+.warn{background:var(--yellowbg);border:1px solid #ffe7a8;color:#664600}
+.note{background:#f7fbfc;border:1px dashed #c6e2e6;color:#31525b}
+.label{
+  display:inline-block;
+  font-size:10.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:1000;
+  opacity:.7;
+  margin-bottom:3px;
+}
+.table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#fff;
+  margin-top:14px;
+}
+.table th,.table td{
+  padding:11px 12px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  vertical-align:top;
+  line-height:1.43;
+  font-size:14px;
+}
+.table th{
+  background:#edf9fa;
+  color:#0c6770;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  font-size:12px;
+}
+.table tr:last-child td{border-bottom:0}
+.acc{display:grid;gap:9px;margin-top:14px}
+.item{
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  background:#fff;
+}
+.item button{
+  width:100%;
+  border:0;
+  background:#fff;
+  color:#183b43;
+  padding:14px 15px;
+  text-align:left;
+  cursor:pointer;
+  font-size:15.5px;
+  font-weight:950;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+.item button:after{content:"+";font-size:22px;color:#08787f}
+.item.open button:after{content:"−"}
+.body{display:none;padding:0 15px 15px}
+.item.open .body{display:block}
+.flow{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(155px,1fr));
+  gap:10px;
+  margin-top:14px;
+}
+.step{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+}
+.step:before{
+  content:attr(data-n);
+  display:inline-flex;
+  align-items:center;justify-content:center;
+  width:27px;height:27px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--a),var(--a2));
+  color:#fff;
+  font-weight:1000;
+  margin-bottom:8px;
+}
+.step h3{font-size:15.5px;margin:0 0 6px}
+.step p{margin:0;color:#455e66;font-size:13.5px;line-height:1.38}
+.flip-layout{
+  display:grid;
+  grid-template-columns:360px minmax(0,1fr);
+  gap:15px;
+  margin-top:15px;
+}
+.flip{
+  min-height:310px;
+  border:1px solid #cde8eb;
+  border-radius:24px;
+  background:linear-gradient(135deg,#fff,#eafafb);
+  box-shadow:0 16px 36px rgba(0,155,162,.12);
+  padding:21px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  user-select:none;
+}
+.flip h3{margin:20px 0 10px;font-size:22px;line-height:1.15}
+.flip p{color:#385760;line-height:1.55}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.quiz{display:grid;gap:12px;margin-top:14px}
+.q{
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#fff;
+  padding:15px;
+}
+.q h3{margin:0 0 10px;font-size:17px}
+.options{display:grid;gap:8px}
+.options button{
+  border:1px solid #d4e9ec;
+  background:#fff;
+  border-radius:14px;
+  padding:10px 11px;
+  text-align:left;
+  cursor:pointer;
+  font-weight:750;
+  color:#254850;
+}
+.options button.correct{background:var(--greenbg);border-color:#9bdccf;color:#075542}
+.options button.wrong{background:var(--redbg);border-color:#ffc4cc;color:#81262c}
+.expl{display:none;margin-top:10px;background:#f7fcfc;border:1px dashed #cde8eb;border-radius:14px;padding:10px;color:#405c63;line-height:1.45}
+.expl.show{display:block}
+.checklist{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(270px,1fr));
+  gap:10px;
+  margin-top:14px;
+}
+.check{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fff;
+  padding:12px;
+}
+.check input{width:19px;height:19px;accent-color:var(--a);margin-top:2px;flex:0 0 auto}
+.check label{font-size:14px;font-weight:760;line-height:1.42;color:#284850}
+.hidden-by-search{display:none!important}
+.small{font-size:13px;color:var(--muted);line-height:1.43}
+.print-note{display:none}
+.code{
+  font-family:Consolas,Monaco,monospace;
+  background:#f3f8f9;
+  border:1px solid #d7e9ec;
+  padding:2px 5px;
+  border-radius:7px;
+  white-space:nowrap;
+}
+
+.sample{
+  background:#fbffff;
+  border:1px solid #d2e9ec;
+  border-radius:16px;
+  padding:12px;
+  line-height:1.6;
+  font-size:14.5px;
+  white-space:pre-wrap;
+}
+.compact-list{margin:8px 0 0;padding-left:18px}
+
+@media (max-width:1080px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100vh;grid-template-columns:1fr;padding:9px}
+  .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  .main{min-height:80vh}
+  .topbar{flex-direction:column;align-items:stretch}
+  .hero,.flip-layout{grid-template-columns:1fr}
+  .grid,.grid.two,.grid.four,.flow,.checklist{grid-template-columns:1fr}
+}
+@media print{
+  body{overflow:auto;background:#fff}
+  .app{display:block;height:auto;padding:0}
+  .sidebar,.topbar,.controls,.tools{display:none}
+  .main{box-shadow:none;border:0}
+  .content{overflow:visible;padding:0}
+  .section{display:block!important;margin-bottom:22px}
+  .card,.q,.step,.item,.check{break-inside:avoid;box-shadow:none}
+  .body{display:block}
+  .print-note{display:block}
+}
+
+.check-progress{
+  margin:14px 0 16px;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:18px;
+  padding:13px;
+  display:grid;
+  gap:9px;
+}
+.check-progress-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  font-size:14px;
+  font-weight:900;
+  color:#17444c;
+}
+.check-progress-track{
+  width:100%;
+  height:12px;
+  border-radius:999px;
+  background:#e8f4f6;
+  overflow:hidden;
+  border:1px solid #d5e9ec;
+}
+.check-progress-fill{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,var(--a),var(--a2));
+  border-radius:999px;
+  transition:.2s;
+}
+.check-note{
+  margin:0 0 12px;
+  color:var(--muted);
+  line-height:1.45;
+  font-size:14.5px;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="kicker">ЕГЭ 2026</span>
+      <h1>Карта ошибок и приёмов по английскому</h1>
+      <p>Рабочая карта ошибок, ловушек и приёмов по всем разделам экзамена.</p>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="active" data-target="start">Старт</button>
+      <button data-target="fipi">Выводы ФИПИ</button>
+      <button data-target="listening">Аудирование 1–9</button>
+      <button data-target="reading">Чтение 10–18</button>
+      <button data-target="grammar">Грамматика и лексика 19–36</button>
+      <button data-target="email">Письмо 37</button>
+      <button data-target="email_full">37: детали</button>
+      <button data-target="project">Проект 38</button>
+      <button data-target="project_full">38: аспекты и фразы</button>
+      <button data-target="common_errors">Частые ошибки</button>
+      <button data-target="speaking">Говорение 1–4</button>
+      <button data-target="culture">Россия и культура</button>
+      <button data-target="forms">Бланки и объём</button>
+      <button data-target="training">Как отрабатывать</button>
+      <button data-target="cards">Карточки ловушек</button>
+      <button data-target="quiz">Мини-тест</button>
+      <button data-target="check">Чек-листы по заданиям</button>
+      <button data-target="sources">Опора</button>
+    </nav>
+    <div class="tools">
+      <button id="resetBtn">Сброс</button>
+      <button onclick="window.print()">Печать</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="search">
+        <span class="search-icon"></span>
+        <input id="search" type="search" placeholder="Поиск: Not stated, passive, письмо, задание 11, проблема, speaking...">
+      </div>
+      <div class="badgebar">
+        <span class="badge">42 задания</span>
+        <span class="badge">82 первичных</span>
+        <span class="badge">3 ч 27 мин</span>
+      </div>
+    </div>
+
+    <div class="content" id="content">
+      <section id="start" class="section active">
+        <div class="hero">
+          <div class="hero-card">
+            <h2>ЕГЭ по английскому: ошибки, ловушки и приёмы</h2>
+            <p>Формат собран как рабочая карта для урока: где ученик обычно теряет баллы, как ловить дистракторы, как проверять ответы и какие мини-навыки нужно отрабатывать отдельно.</p>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>1–9</b><span>аудирование: идея, True/False/NS, полное понимание</span></div>
+            <div class="metric"><b>10–18</b><span>чтение: заголовки, пропуски, детальное понимание</span></div>
+            <div class="metric"><b>19–36</b><span>грамматика, словообразование, лексический выбор</span></div>
+            <div class="metric"><b>37–38</b><span>письмо и проектное письменное высказывание</span></div>
+            <div class="metric"><b>1–4 УЧ</b><span>чтение вслух, вопросы, интервью, проектный монолог</span></div>
+            <div class="metric"><b>0 ошибок</b><span>идеальный режим для бланков и инструкции</span></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <span class="tag">Главная мысль</span>
+            <h3>ЕГЭ проверяет не шаблон, а управление смыслом</h3>
+            <p>Дистракторы почти всегда звучат или выглядят знакомо. Ученик должен спрашивать: это ответ на вопрос задания или просто знакомая фраза?</p>
+          </div>
+          <div class="card">
+            <span class="tag">Самая дорогая ошибка</span>
+            <h3>Не выполнена коммуникативная задача</h3>
+            <p>В письме, говорении и задании 38 язык может быть приличным, но если ответ не на тот вопрос, баллы по содержанию уходят.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Приём урока</span>
+            <h3>После каждого ответа — мини-доказательство</h3>
+            <p>Ученик должен назвать строку, слово-сигнал или часть вопроса, на которую он опирался. Без доказательства ответ считается догадкой.</p>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="step" data-n="1"><h3>Вопрос</h3><p>Что именно спрашивают?</p></div>
+          <div class="step" data-n="2"><h3>Ключ</h3><p>Какие слова нельзя игнорировать?</p></div>
+          <div class="step" data-n="3"><h3>Дистрактор</h3><p>Что похоже на ответ, но не отвечает задаче?</p></div>
+          <div class="step" data-n="4"><h3>Доказательство</h3><p>Какая фраза подтверждает выбор?</p></div>
+          <div class="step" data-n="5"><h3>Проверка</h3><p>Ответ совпадает по смыслу, форме и инструкции?</p></div>
+        </div>
+      </section>
+
+      <section id="fipi" class="section">
+        <h2>Выводы ФИПИ: где реальные слабые места</h2>
+        <p class="section-intro">По аналитике ЕГЭ 2025 чтение стало самым проблемным разделом, а в продуктивных заданиях особенно проседает языковое оформление: в письме — К3, в задании 38 — грамматика, в устной части — ответы без элементарных ошибок.</p>
+
+        <table class="table">
+          <thead><tr><th>Раздел</th><th>Что видно по результатам</th><th>Что делать на уроке</th></tr></thead>
+          <tbody>
+            <tr><td>Аудирование</td><td>Самый высокий средний процент выполнения, но остаются ловушки на знакомые слова, <span class="code">always</span>, <span class="code">some people think</span>, числа и синонимы.</td><td>Тренировать «не хватать первое знакомое слово», а доказывать ответ по смыслу всего фрагмента.</td></tr>
+            <tr><td>Чтение</td><td>Заметно ниже других разделов; проблема — смысловое чтение, главная мысль, контекстуальная догадка.</td><td>Давать задания на выделение главной информации, процент содержания текста и функцию абзацев.</td></tr>
+            <tr><td>Грамматика и лексика</td><td>В тестовой части выполняется достаточно уверенно, но те же навыки плохо переносятся в письмо и говорение.</td><td>Не только тесты: заставлять вставленную форму дословно переводить в предложении.</td></tr>
+            <tr><td>Письмо 37</td><td>К1 и К2 обычно лучше, чем языковое оформление.</td><td>Отрабатывать короткие точные ответы на вопросы без опасного перефраза.</td></tr>
+            <tr><td>Проект 38</td><td>К4 «Грамматика» — одно из самых слабых мест.</td><td>Тренировать 5–7 безопасных сложных конструкций, а не один шаблон.</td></tr>
+            <tr><td>Говорение</td><td>Задание 3 требует 2–3 коммуникативно обусловленные фразы без элементарных ошибок.</td><td>Автоматизировать мини-ответы с полным охватом вопроса: where, when, what, why.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Типичный диагноз</h3>
+            <div class="warn">Ученик «знает правило», пока выбирает вариант в тесте, но теряет его в собственном высказывании.</div>
+            <p>Поэтому отдельный блок подготовки — перенос грамматики и лексики в письмо и устные ответы.</p>
+          </div>
+          <div class="card">
+            <h3>Метапредметные умения</h3>
+            <div class="warn">ФИПИ отдельно подчёркивает: задания 37, 38 и устная часть требуют анализа инструкции, самоконтроля, логики, причинно-следственных связей.</div>
+            <p>Шаблон без понимания задания уже не спасает.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="listening" class="section">
+        <h2>Аудирование 1–9: ловушки и приёмы</h2>
+        <p class="section-intro">Главная опасность — ученик слышит знакомую фразу и сразу выбирает ответ, не проверяя, кто это сказал, с какой оценкой и в каком контексте.</p>
+
+        <div class="grid">
+          <div class="card">
+            <span class="tag">Задание 1</span>
+            <h3>Не совпадение слов, а главная идея</h3>
+            <div class="bad">Some people think shopping is a waste of time → выбрать “Shopping is a waste of time”.</div>
+            <div class="good">Проверить позицию говорящего: если дальше он говорит “but I really love it”, заголовок про waste of time не подходит.</div>
+          </div>
+          <div class="card">
+            <span class="tag">Задание 2</span>
+            <h3>False или Not stated</h3>
+            <div class="bad">Jane had one good guide → Jane is always lucky to have good guides = True.</div>
+            <div class="good">Always расширяет утверждение. Если сказано только про одного гида, это Not stated.</div>
+          </div>
+          <div class="card">
+            <span class="tag">Задания 3–9</span>
+            <h3>Числа и биография</h3>
+            <div class="bad">signed her first contract when she was 15 → she has been a singer for 15 years.</div>
+            <div class="good">Возраст, дата, длительность и количество — разные вещи. Сначала определяем роль числа.</div>
+          </div>
+        </div>
+
+        <div class="acc">
+          <div class="item open">
+            <button>Алгоритм двух прослушиваний</button>
+            <div class="body">
+              <ol>
+                <li>До прослушивания подчеркнуть абсолютные слова: always, never, only, all, every.</li>
+                <li>Во время первого прослушивания ловить общую позицию: одобряет, критикует, сомневается, сравнивает.</li>
+                <li>Во время второго прослушивания проверять дистрактор: где ответ похож, но смысл другой.</li>
+                <li>Если фрагмент пропущен, не застревать. Отметить вероятный вариант и слушать дальше.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="item">
+            <button>Дистракторы, которые звучат слишком заманчиво</button>
+            <div class="body">
+              <table class="table">
+                <thead><tr><th>В аудио</th><th>Почему опасно</th><th>Как проверять</th></tr></thead>
+                <tbody>
+                  <tr><td>Some people think...</td><td>Это может быть не мнение говорящего.</td><td>Слушаем but/however/actually и финальную оценку.</td></tr>
+                  <tr><td>famous / well-known / world-famous</td><td>Может быть синоним правильного ответа.</td><td>Ищем смысловой эквивалент, не точное слово.</td></tr>
+                  <tr><td>15</td><td>Может быть возраст, дата, стаж, номер.</td><td>Задаём вопрос: 15 чего?</td></tr>
+                  <tr><td>not cheap / not expensive</td><td>Отрицание легко переворачивает смысл.</td><td>Перевести фразу целиком.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="item">
+            <button>Мини-упражнение для класса</button>
+            <div class="body">
+              <p>После каждого ответа ученик пишет две короткие строки:</p>
+              <div class="note">Answer: 3. Evidence: “world-famous singer”. Trap: “15” is her age when she signed the contract, not the length of her career.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reading" class="section">
+        <h2>Чтение 10–18: смысл, структура, детали</h2>
+        <p class="section-intro">В чтении чаще всего теряют баллы из-за буквального совпадения слов, невнимания к вопросу и слабого понимания функции абзаца.</p>
+
+        <div class="grid">
+          <div class="card">
+            <span class="tag">Задание 10</span>
+            <h3>Заголовок = смысл большинства текста</h3>
+            <div class="good">Если 30% текста — классификация, а 70% — повадки и внешность, выбираем заголовок про описание/особенности, а не про семейство.</div>
+            <p>Приём: делим текст на «проценты содержания» и выбираем то, чему посвящена основная часть.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Задание 11</span>
+            <h3>Пропуск цепляется за то, что после него</h3>
+            <div class="good">Если в варианте есть cookies, а после пропуска идёт описание печенья, это сильный сигнал.</div>
+            <p>Проверяем местоимения, артикли, this/these/such, логические связки, повтор темы после пропуска.</p>
+          </div>
+          <div class="card">
+            <span class="tag">12–18</span>
+            <h3>Сначала задание, потом строка в тексте</h3>
+            <div class="bad">Ученик видит слово stone в тексте и выбирает ответ по соседней фразе.</div>
+            <div class="good">Сначала перечитать вопрос и варианты. Ответ должен отвечать формулировке задания, а не просто совпадать со строкой.</div>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead><tr><th>Ошибка</th><th>Как выглядит</th><th>Как отработать</th></tr></thead>
+          <tbody>
+            <tr><td>Фокус на словах</td><td>Заголовок и текст имеют 2–3 одинаковых слова, но тема другая.</td><td>Сформулировать текст одним русским предложением без слов из заголовков.</td></tr>
+            <tr><td>Не видят главную мысль</td><td>Берут яркую деталь из примера вместо центральной идеи.</td><td>Спросить: «Если убрать эту деталь, текст всё ещё о том же?»</td></tr>
+            <tr><td>Путают похожие заголовки</td><td>What coral reefs like / What are coral reefs?</td><td>Разобрать грамматику заголовка, особенно вопросительное слово и глагол.</td></tr>
+            <tr><td>Не читают после пропуска</td><td>Подставляют красивое предложение, но оно ломает связность.</td><td>Подчеркнуть слова сразу после пропуска и найти, что они объясняют.</td></tr>
+            <tr><td>Выбирают по памяти</td><td>Ответ кажется знакомым после первого чтения.</td><td>Требовать доказательство: строка/фраза + почему другие варианты не подходят.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="grammar" class="section">
+        <h2>Грамматика и лексика 19–36</h2>
+        <p class="section-intro">Сильный приём: после вставки ответа ученик дословно переводит всё предложение с учётом вставленного слова. Так часто ловятся passive, plural, word formation и collocations.</p>
+
+        <div class="grid">
+          <div class="card">
+            <span class="tag">19–24</span>
+            <h3>Грамматические формы</h3>
+            <ul>
+              <li>время и вид глагола;</li>
+              <li>passive voice;</li>
+              <li>степени сравнения;</li>
+              <li>местоимения;</li>
+              <li>множественное число;</li>
+              <li>притяжательный падеж.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag">25–29</span>
+            <h3>Словообразование</h3>
+            <ul>
+              <li>часть речи по позиции в предложении;</li>
+              <li>суффиксы существительных, прилагательных, наречий;</li>
+              <li>отрицательные приставки;</li>
+              <li>не менять смысл случайным словом.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag">30–36</span>
+            <h3>Лексический выбор</h3>
+            <ul>
+              <li>collocations;</li>
+              <li>phrasal verbs;</li>
+              <li>near-synonyms;</li>
+              <li>предлог или послелог;</li>
+              <li>контекст до и после пропуска.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Проверка «переведи вставленный ответ»</h3>
+            <div class="note">The museum has several art collection / collections. → «У музея есть несколько коллекция / коллекций». Сразу видно, что нужно plural.</div>
+            <div class="note">The house was built in 1890. → «Дом был построен», не «дом построил».</div>
+          </div>
+          <div class="card">
+            <h3>Грамматический топ для повторения</h3>
+            <ul>
+              <li>Present Perfect vs Past Simple;</li>
+              <li>Passive Voice во всех базовых временах;</li>
+              <li>Participle I / Participle II;</li>
+              <li>articles;</li>
+              <li>prepositions;</li>
+              <li>plural and possessive forms.</li>
+            </ul>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead><tr><th>Ловушка</th><th>Нельзя</th><th>Лучше</th></tr></thead>
+          <tbody>
+            <tr><td>suggest / recommend</td><td>I suggest you reading. / I recommend to visit.</td><td>I suggest you read. / I recommend visiting.</td></tr>
+            <tr><td>comfortable / convenient</td><td>a convenient armchair</td><td>a comfortable armchair</td></tr>
+            <tr><td>in contrast / on the contrary</td><td>My city, on the contrary, has few tourists.</td><td>My city, in contrast, has few tourists.</td></tr>
+            <tr><td>look forward to</td><td>I look forward to see you.</td><td>I look forward to seeing you.</td></tr>
+            <tr><td>word formation</td><td>unpossible</td><td>impossible</td></tr>
+            <tr><td>collocation</td><td>make a photo / make your picture</td><td>take a photo / take your picture</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="email" class="section">
+        <h2>Задание 37: электронное письмо</h2>
+        <p class="section-intro">Письмо — базовое задание, здесь не нужно доказывать красоту языка. Нужно точно выполнить коммуникативную задачу: ответить на 3 вопроса, задать 3 вопроса по теме, соблюсти стиль и объём.</p>
+
+        <div class="flow">
+          <div class="step" data-n="1"><h3>Greeting</h3><p>Dear Kevin, / Hello Kevin,</p></div>
+          <div class="step" data-n="2"><h3>Thanks</h3><p>Thanks for your message. / Great to hear from you.</p></div>
+          <div class="step" data-n="3"><h3>Answers</h3><p>3 точных ответа на вопросы друга.</p></div>
+          <div class="step" data-n="4"><h3>Questions</h3><p>3 вопроса по теме из задания.</p></div>
+          <div class="step" data-n="5"><h3>Closing</h3><p>Hope to hear from you soon. Best wishes, Sasha</p></div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Что можно</h3>
+            <div class="good">Шапку From / To / Subject можно переписать, балл не снижается, но она не входит в подсчёт слов.</div>
+            <div class="good">Вопросы другу могут быть разных типов: general, special, alternative. Важна тема и грамматическая правильность.</div>
+            <div class="good">Ссылку на предыдущие контакты можно заменить благодарностью или радостью от письма.</div>
+          </div>
+          <div class="card">
+            <h3>Что опасно</h3>
+            <div class="bad">Дата и адрес в электронном письме — ошибка в организации текста.</div>
+            <div class="bad">Перефраз ответа, который меняет смысл вопроса: favourite device ≠ device you prefer.</div>
+            <div class="bad">Краткое I don’t know без развития обычно не закрывает вопрос полноценно.</div>
+          </div>
+        </div>
+
+        <div class="acc">
+          <div class="item open">
+            <button>Как отвечать на вопросы друга</button>
+            <div class="body">
+              <p>Самый безопасный способ — взять формулировку вопроса и ответить прямо, без красивого опасного перефраза.</p>
+              <table class="table">
+                <thead><tr><th>Вопрос</th><th>Слабый ответ</th><th>Точный ответ</th></tr></thead>
+                <tbody>
+                  <tr><td>What device is your favourite?</td><td>I prefer PCs to mobile phones.</td><td>My favourite device is my laptop because I use it for studying and watching films.</td></tr>
+                  <tr><td>What are your plans for summer?</td><td>I don’t know.</td><td>I am not sure yet, but I think I will visit my grandparents and take an English course.</td></tr>
+                  <tr><td>Who is your favourite writer?</td><td>I like books very much.</td><td>My favourite writer is Alexander Pushkin because his poems are beautiful and easy to remember.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="item">
+            <button>Фразы для начала и конца</button>
+            <div class="body">
+              <div class="good">Thanks for your recent email. / Thanks for writing to me. / Great to hear from you.</div>
+              <div class="good">Hope to hear from you soon. / Please write to me soon. / Looking forward to your email.</div>
+              <div class="warn">I will write you soon и See you soon не равны надежде на последующие контакты.</div>
+              <div class="warn">I look forward to hearing from you — слишком официально; для личного письма безопаснее Looking forward to hearing from you.</div>
+            </div>
+          </div>
+          <div class="item">
+            <button>Вопросы другу: 3 штуки, по теме, прямые</button>
+            <div class="body">
+              <div class="bad">Tell me about your trip?</div>
+              <div class="good">Where did you go? How long did you stay there? What did you like most?</div>
+              <p>Не нужно задавать косвенные вопросы типа <span class="code">Could you tell me where did you go?</span> — это даёт грамматический риск.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="project" class="section">
+        <h2>Задание 38: проектное письменное высказывание</h2>
+        <p class="section-intro">Это не старое opinion essay. Это высказывание по проекту на основе результатов социологического опроса: вступление, данные, сравнение с комментарием, проблема с решением, мнение.</p>
+
+        <div class="flow">
+          <div class="step" data-n="1"><h3>Intro</h3><p>project + topic + survey data.</p></div>
+          <div class="step" data-n="2"><h3>Data</h3><p>2–3 факта с цифрами.</p></div>
+          <div class="step" data-n="3"><h3>Compare</h3><p>1–2 сравнения и комментарий.</p></div>
+          <div class="step" data-n="4"><h3>Problem</h3><p>реальная проблема + конкретное решение.</p></div>
+          <div class="step" data-n="5"><h3>Opinion</h3><p>I think / I believe + причина.</p></div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Аспект 1</h3>
+            <div class="bad">I have found a table.</div>
+            <div class="good">Doing a project on why teenagers choose online courses, I have found some survey data on the subject.</div>
+            <p>Если аудитория уже есть в теме, conducted among можно не дублировать. Если нет — указать аудиторию.</p>
+          </div>
+          <div class="card">
+            <h3>Аспект 2</h3>
+            <div class="bad">Most respondents choose tidying the house.</div>
+            <div class="good">Answering the question about their priorities, 36% of the respondents consider tidying the house the most important thing.</div>
+            <p>Цифры нужны. Примитивное «большинство выбирает уборку» может исказить ситуацию.</p>
+          </div>
+          <div class="card">
+            <h3>Аспект 3</h3>
+            <div class="bad">36% choose A. 34% choose B.</div>
+            <div class="good">The figures for A and B are almost the same: 36% and 34% respectively. This may show that both options are seen as practical preparations.</div>
+          </div>
+          <div class="card">
+            <h3>Аспект 4</h3>
+            <div class="bad">The government should solve this problem.</div>
+            <div class="good">One problem is that students may not know which source to trust. Schools could give a short list of reliable platforms.</div>
+          </div>
+          <div class="card">
+            <h3>Аспект 5</h3>
+            <div class="bad">In conclusion, reading is important.</div>
+            <div class="good">In conclusion, I believe reading is important because it develops imagination and vocabulary.</div>
+          </div>
+          <div class="card">
+            <h3>Стиль</h3>
+            <div class="bad">don’t, can’t, stuff, kids, Let’s...</div>
+            <div class="good">do not, cannot, things/items, children/teenagers, It is necessary to...</div>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead><tr><th>Нюанс</th><th>Безопасное правило</th></tr></thead>
+          <tbody>
+            <tr><td>Числа</td><td>Писать цифрами. Если число словами, это не снижает РКЗ, но даёт логическую ошибку по организации текста.</td></tr>
+            <tr><td>the respondents</td><td>Артикль нужен, если речь о конкретных участниках опроса.</td></tr>
+            <tr><td>statistics</td><td>Statistics show / reveal. Data show или data shows допустимы.</td></tr>
+            <tr><td>prefer</td><td>Использовать только если в вопросе действительно есть контекст предпочтения.</td></tr>
+            <tr><td>quotes</td><td>Если вводим опцию как response/option, кавычки открываем и закрываем.</td></tr>
+            <tr><td>overall</td><td>Не использовать для простого представления отдельных фактов во 2-м абзаце.</td></tr>
+            <tr><td>because</td><td>Не оставлять Because-clause отдельным предложением.</td></tr>
+            <tr><td>problem</td><td>Не писать «судя по статистике», если в статистике нет такой информации.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+
+      <section id="email_full" class="section">
+        <h2>Задание 37: письмо детально</h2>
+        <p class="section-intro">Здесь собраны детали, которые легко пропустить: объём, шапка, дата, ответы на вопросы, собственные вопросы, нормы вежливости, подпись и культурные ловушки.</p>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Структура письма</h3>
+            <div class="sample">Dear Kevin,
+
+Thanks for your email. Great to hear from you.
+
+You asked me about ... . As for ..., ... . Speaking about ..., ... . Personally, I ... because ... .
+
+By the way, I would like to ask you about ... . What ...? Where ...? How long ...?
+
+Hope to hear from you soon.
+
+Best wishes,
+Sasha</div>
+            <p>Каркас не надо растягивать: главная часть письма — 3 точных ответа и 3 вопроса по теме задания.</p>
+          </div>
+          <div class="card">
+            <h3>Объём и оформление</h3>
+            <table class="table">
+              <thead><tr><th>Элемент</th><th>Правило</th></tr></thead>
+              <tbody>
+                <tr><td>Объём</td><td>100–140 слов. Безопасно держаться середины диапазона.</td></tr>
+                <tr><td>Меньше 90 слов</td><td>Работа не проверяется и оценивается в 0.</td></tr>
+                <tr><td>Больше 154 слов</td><td>Проверяется только допустимая часть, финальные элементы могут не попасть в оценивание.</td></tr>
+                <tr><td>To / From / Subject</td><td>Если переписаны, балл не снижается, но в подсчёт слов не входят.</td></tr>
+                <tr><td>Дата и адрес</td><td>В электронном письме не нужны; это ошибка организации текста.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="acc">
+          <div class="item open">
+            <button>Ответы на вопросы друга</button>
+            <div class="body">
+              <div class="good"><span class="label">Правило</span><br>Ответ должен содержательно закрывать весь вопрос: where, when, what, why. Безопаснее повторить смысловое ядро вопроса, чем красиво перефразировать и промахнуться.</div>
+              <table class="table">
+                <thead><tr><th>Вопрос</th><th>Риск</th><th>Безопасно</th></tr></thead>
+                <tbody>
+                  <tr><td>What device is your favourite?</td><td>I prefer PCs to mobile phones.</td><td>My favourite device is my laptop because I use it every day.</td></tr>
+                  <tr><td>Where and when was the contest held?</td><td>It was held at school.</td><td>It was held at school last Friday.</td></tr>
+                  <tr><td>What are your plans for summer?</td><td>I do not know.</td><td>I am not sure yet, but I may go to a summer sports camp.</td></tr>
+                  <tr><td>What places should I write about?</td><td>St Petersburg is beautiful.</td><td>I think you should write about the Hermitage and Peterhof.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="item">
+            <button>3 вопроса другу</button>
+            <div class="body">
+              <ul class="compact-list">
+                <li>Можно задавать вопросы любого типа, но они должны быть по теме задания.</li>
+                <li>Лучше использовать прямые вопросы: <span class="code">Where did you go?</span>, а не косвенные конструкции.</li>
+                <li>Вопрос не должен дублировать информацию, которая уже дана в письме-стимуле.</li>
+                <li>Если ученик задал 4 вопроса, но 3 из них точно соответствуют теме, аспект обычно можно зачесть; однако лишний вопрос съедает объём.</li>
+              </ul>
+              <table class="table">
+                <thead><tr><th>Тема</th><th>Неудачно</th><th>Лучше</th></tr></thead>
+                <tbody>
+                  <tr><td>Geography contest</td><td>What about your Geography contest?</td><td>How long did the Geography contest last?</td></tr>
+                  <tr><td>Contest</td><td>Did you like Geography?</td><td>How many people participated in it?</td></tr>
+                  <tr><td>Gift</td><td>How much does it cost?</td><td>Why did you choose this present?</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="item">
+            <button>Нормы вежливости и завершение</button>
+            <div class="body">
+              <div class="good">Thanks for your recent email. / Thanks for writing to me. / Great to hear from you.</div>
+              <div class="good">Hope to hear from you soon. / Please write to me soon. / Drop me a line when you have time. / Looking forward to your email.</div>
+              <div class="bad">I was glad to hear you. / Hope to hear you soon.</div>
+              <p>В значении «получить письмо/сообщение» нужен <b>hear from</b>. Завершающая фраза пишется на отдельной строке. Подпись — только имя, без точки.</p>
+              <div class="good">Best wishes,<br>Sasha</div>
+            </div>
+          </div>
+          <div class="item">
+            <button>Культура и факты в письме</button>
+            <div class="body">
+              <div class="bad">Aleksey Sergeevich Pushkin / Nikolay Tolstoy / War and Piece / Shakespeare as a Russian writer</div>
+              <div class="good">Alexander Pushkin / Leo Tolstoy / War and Peace / William Shakespeare is not a Russian writer.</div>
+              <p>Если спрашивают о русском писателе, учёном, книге или достопримечательности, фактическая ошибка может сделать аспект неточным или нераскрытым.</p>
+              <div class="good">It is called Zimniy Dvorets in Russian, which means “Winter Palace” in English.</div>
+              <div class="good">I would recommend borsch, a traditional beetroot soup.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="project_full" class="section">
+        <h2>Задание 38: аспекты, фразы и спорные места</h2>
+        <p class="section-intro">Раздел переносит недостающие детали из прежней памятки: когда аспект считается неполным, как вводить данные, что делать с кавычками, числительными, проблемой, решением, мнением и стилем.</p>
+
+        <div class="acc">
+          <div class="item open">
+            <button>Аспект 1. Введение</button>
+            <div class="body">
+              <div class="good">Doing a project on ..., I have found some survey data on the subject.</div>
+              <div class="good">The aim of my project is to explore ... . As part of my project, I have found a table / pie chart with some results of a relevant survey.</div>
+              <table class="table">
+                <thead><tr><th>Опасно</th><th>Почему</th><th>Как исправить</th></tr></thead>
+                <tbody>
+                  <tr><td>Нет project / project work</td><td>Коммуникативная ситуация не раскрыта.</td><td>Указать, что автор работает над проектом.</td></tr>
+                  <tr><td>I conducted a survey / I made a table</td><td>По заданию данные найдены, а не собраны учеником.</td><td>I have found the results of a survey.</td></tr>
+                  <tr><td>table вместо pie chart</td><td>Фактическая ошибка.</td><td>Сверить формат статистики.</td></tr>
+                  <tr><td>conducted among дублирует аудиторию</td><td>Не ошибка, но съедает слова.</td><td>Если аудитория уже в теме, можно не повторять.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="item">
+            <button>Аспект 2. Данные</button>
+            <div class="body">
+              <div class="bad">Most respondents choose tidying the house.</div>
+              <div class="good">Answering the question about their priorities in preparing for the New Year celebration, 36% of the respondents consider tidying the house the most important thing.</div>
+              <table class="table">
+                <thead><tr><th>Нюанс</th><th>Правило</th></tr></thead>
+                <tbody>
+                  <tr><td>Цифры</td><td>Во 2-м абзаце нужны конкретные числовые показатели. Числительные пишем цифрами.</td></tr>
+                  <tr><td>Слова вместо цифр</td><td>«половина», «треть», «почти четверть» допустимы только как дополнительное описание, если не искажают данные. Цифры всё равно должны присутствовать.</td></tr>
+                  <tr><td>Вопрос респондентам</td><td>Данные нужно связывать с тем, о чём спрашивали респондентов.</td></tr>
+                  <tr><td>the respondents</td><td>Артикль нужен, если речь о конкретных участниках опроса.</td></tr>
+                  <tr><td>percent / per cent</td><td>45 percent / 45 per cent / 45%; не 45 percents.</td></tr>
+                  <tr><td>12% choose...</td><td>Допустимо, если аудитория уже указана выше.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="item">
+            <button>Аспект 3. Сравнение и комментарий</button>
+            <div class="body">
+              <div class="bad">36% choose A. 34% choose B.</div>
+              <div class="good">The figures for A and B are almost the same: 36% and 34% respectively. This may show that both options are seen as practical preparations.</div>
+              <p>Два факта рядом не являются сравнением. Нужны comparative structure + comment.</p>
+              <ul class="compact-list">
+                <li>while / whereas;</li>
+                <li>twice as many ... as ...;</li>
+                <li>... percentage points higher / lower than ...;</li>
+                <li>almost the same / considerably different;</li>
+                <li>This gap may suggest that ...</li>
+              </ul>
+              <div class="warn">Нельзя писать «маленькая разница», если цифры различаются в 2 раза. Нельзя писать «в два раза больше» при 25 и 37.</div>
+            </div>
+          </div>
+          <div class="item">
+            <button>Аспект 4. Проблема и решение</button>
+            <div class="body">
+              <table class="table">
+                <thead><tr><th>Ситуация</th><th>Риск</th><th>Пример</th></tr></thead>
+                <tbody>
+                  <tr><td>Нереальная проблема</td><td>Аспект не выполнен.</td><td>Teenagers may die because they read online.</td></tr>
+                  <tr><td>Реальная проблема + абсурдное решение</td><td>Аспект неточный.</td><td>Eye strain can be solved if students sleep once.</td></tr>
+                  <tr><td>Неконкретное решение</td><td>Аспект неточный.</td><td>The government / parents / school administration should solve it.</td></tr>
+                  <tr><td>“Judging by the statistics...” без такой информации</td><td>Логическая ошибка.</td><td>Не выводить проблему из данных, если данные её не показывают.</td></tr>
+                </tbody>
+              </table>
+              <div class="good">One problem is that students may not know which source to trust. Schools could give a short list of reliable platforms.</div>
+            </div>
+          </div>
+          <div class="item">
+            <button>Аспект 5. Мнение автора</button>
+            <div class="body">
+              <div class="bad">In conclusion, reading is important.</div>
+              <div class="good">In conclusion, I believe that reading is important because it develops imagination and vocabulary.</div>
+              <p>Нужны три компонента: явная формула мнения, само мнение, обоснование. <span class="code">I want to say that...</span> не считается полноценной формулой личного мнения, если больше ничего не указывает на позицию автора.</p>
+            </div>
+          </div>
+          <div class="item">
+            <button>Аспект 6. Стиль</button>
+            <div class="body">
+              <div class="bad">don’t, can’t, folks, kids, stuff, Let’s..., rhetorical questions</div>
+              <div class="good">do not, cannot, people, children/teenagers, things/items, It is important to...</div>
+              <p>В задании 38 нужен нейтральный стиль. Стяжённые формы, разговорная лексика и риторические вопросы не подходят.</p>
+            </div>
+          </div>
+          <div class="item">
+            <button>Кавычки, опции и статистика</button>
+            <div class="body">
+              <table class="table">
+                <thead><tr><th>Можно</th><th>Нельзя / риск</th></tr></thead>
+                <tbody>
+                  <tr><td>The response “To make new friends”</td><td>The response To make new friends</td></tr>
+                  <tr><td>the most popular reason is “to make new friends”</td><td>Опция с заглавной буквы без кавычек.</td></tr>
+                  <tr><td>Statistics show / reveal</td><td>Statistics shows</td></tr>
+                  <tr><td>Data show / data shows</td><td>Оба варианта допустимы.</td></tr>
+                  <tr><td>choose / opt for</td><td>prefer — только если контекст действительно о предпочтении.</td></tr>
+                  <tr><td>According to the table...</td><td>In the table below...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="item">
+            <button>Апостроф и пунктуация</button>
+            <div class="body">
+              <div class="warn">Отсутствие апострофа там, где он нужен, — пунктуационная ошибка: <span class="code">my brother’s book</span>.</div>
+              <div class="warn">Если нет окончания -s в притяжательном падеже, это уже грамматическая ошибка формы: <span class="code">my brother book</span> вместо <span class="code">my brother’s book</span>.</div>
+              <div class="bad">The option “To make new friends is popular.</div>
+              <div class="good">The option “To make new friends” is popular.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="common_errors" class="section">
+        <h2>Частые языковые ошибки</h2>
+        <p class="section-intro">Список для быстрого повторения перед письменной и устной частью. Эти ошибки встречаются в разных заданиях и часто портят даже правильный по содержанию ответ.</p>
+        <table class="table">
+          <thead><tr><th>Ошибка</th><th>Нельзя</th><th>Правильно</th><th>Комментарий</th></tr></thead>
+          <tbody>
+            <tr><td>on the one hand</td><td>on the one side / in the one hand</td><td>on the one hand</td><td>Фиксированная связка.</td></tr>
+            <tr><td>in my opinion</td><td>to my opinion / in my point of view</td><td>in my opinion / from my point of view</td><td>Для мнения в 38 безопаснее I believe / I think.</td></tr>
+            <tr><td>comfortable / convenient</td><td>a convenient armchair</td><td>a comfortable armchair</td><td>Comfortable — физически удобно; convenient — удобно по обстоятельствам.</td></tr>
+            <tr><td>in contrast / on the contrary</td><td>My city, on the contrary, has few tourists.</td><td>My city, in contrast, has few tourists.</td><td>On the contrary опровергает предыдущее утверждение.</td></tr>
+            <tr><td>at first / first</td><td>At first, I would like to...</td><td>First, I would like to...</td><td>At first = сначала, потом ситуация изменилась.</td></tr>
+            <tr><td>finally / at last</td><td>And at last, I’d like to ask...</td><td>Finally, I’d like to ask...</td><td>At last = наконец-то после ожидания.</td></tr>
+            <tr><td>suggest</td><td>I suggest you reading.</td><td>I suggest you read.</td><td>После suggest возможна конструкция that/subject + V.</td></tr>
+            <tr><td>recommend</td><td>I recommend to visit.</td><td>I recommend visiting.</td><td>После recommend часто нужен gerund.</td></tr>
+            <tr><td>look forward to</td><td>I look forward to see you.</td><td>I look forward to seeing you.</td><td>To здесь предлог, после него gerund.</td></tr>
+            <tr><td>historic / historical</td><td>a historical moment</td><td>a historic moment</td><td>Historic = важный для истории; historical = связанный с историей.</td></tr>
+            <tr><td>lose / loose</td><td>I want to loose weight.</td><td>I want to lose weight.</td><td>Если написание меняет значение слова, это уже лексическая ошибка.</td></tr>
+            <tr><td>because</td><td>Because teenagers are busy.</td><td>This problem may arise because teenagers are busy.</td><td>Because-clause не оставляем отдельным фрагментом.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="speaking" class="section">
+        <h2>Устная часть: задания 1–4</h2>
+        <p class="section-intro">Устная часть часто проигрывается не из-за «нечего сказать», а из-за элементарных ошибок в коротких ответах, непрямых вопросов и слабого следования плану.</p>
+
+        <div class="grid">
+          <div class="card">
+            <span class="tag">Задание 1</span>
+            <h3>Чтение вслух</h3>
+            <ul>
+              <li>не торопиться;</li>
+              <li>читать окончания слов;</li>
+              <li>следить за ударением;</li>
+              <li>делать паузы по смыслу;</li>
+              <li>не исправлять одно слово три раза подряд.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag">Задание 2</span>
+            <h3>Вопросы по рекламе</h3>
+            <div class="bad">Could you tell me what is the price?</div>
+            <div class="good">What is the price? / How much does it cost?</div>
+            <p>Нужны прямые вопросы. Сначала определяем, какую информацию надо запросить.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Задание 3</span>
+            <h3>Интервью</h3>
+            <p>Ответ на каждый вопрос должен быть полным, развёрнутым и состоять из 2–3 коммуникативно обусловленных фраз.</p>
+            <div class="bad">I don’t know.</div>
+            <div class="good">I am not sure, but I think I would choose biology because it is useful and connected with medicine.</div>
+          </div>
+          <div class="card">
+            <span class="tag">Задание 4</span>
+            <h3>Проектный монолог</h3>
+            <ul>
+              <li>упомянуть тему проекта;</li>
+              <li>не описывать фото слишком долго;</li>
+              <li>сравнить именно по пункту плана;</li>
+              <li>дать advantages/disadvantages или нужный анализ;</li>
+              <li>выразить мнение и причину.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Задание 3: формула ответа</h3>
+            <div class="good">Direct answer + reason/detail + personal example.</div>
+            <p>Вопрос: What school subject is most useful for your future career?</p>
+            <div class="note">I think English is the most useful subject for my future career. I want to work in tourism, so I will need to speak to people from different countries. Besides, English gives access to more information online.</div>
+          </div>
+          <div class="card">
+            <h3>Задание 4: не превращать в описание картинок</h3>
+            <div class="bad">In the first photo I can see... In the second photo I can see... That is all.</div>
+            <div class="good">I chose these photos for our project because they show two different ways of learning: individual online study and face-to-face classroom work.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="culture" class="section">
+        <h2>Россия, культура, литература: простые темы не простые</h2>
+        <p class="section-intro">В письме и говорении часто спрашивают про Россию, родной город, писателей, учёных, праздники, школу и планы. Ошибка в имени, авторе произведения или реалии может влиять на раскрытие аспекта.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Топ тем</h3>
+            <ul>
+              <li>родной город, достопримечательности;</li>
+              <li>праздники и День города;</li>
+              <li>любимый писатель/поэт/учёный;</li>
+              <li>школьные предметы и клубы;</li>
+              <li>иностранные языки;</li>
+              <li>карьера и выбор профессии.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Имена и произведения</h3>
+            <div class="bad">Nikolay Tolstoy, Pushkin wrote Eugene Onegin by Sergey Esenin.</div>
+            <div class="good">Alexander Pushkin wrote Eugene Onegin. Leo Tolstoy wrote War and Peace.</div>
+            <p>Если имя встречается несколько раз, ошибка может повторяться и учитываться как повторяющаяся.</p>
+          </div>
+          <div class="card">
+            <h3>Русские реалии</h3>
+            <div class="warn">Если слово неизвестно англоязычному другу, лучше дать короткое пояснение.</div>
+            <div class="good">It is called Zimny Dvorets in Russian, which means Winter Palace.</div>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead><tr><th>Нужно знать</th><th>Безопасные примеры</th></tr></thead>
+          <tbody>
+            <tr><td>Писатели</td><td>Alexander Pushkin, Leo Tolstoy, Fyodor Dostoevsky, Anton Chekhov.</td></tr>
+            <tr><td>Произведения</td><td>Eugene Onegin, War and Peace, Crime and Punishment, The Cherry Orchard.</td></tr>
+            <tr><td>Учёные</td><td>Dmitri Mendeleev, Mikhail Lomonosov, Ivan Pavlov.</td></tr>
+            <tr><td>Города</td><td>Moscow, Saint Petersburg, Kazan, Sochi, Vladivostok.</td></tr>
+            <tr><td>Еда</td><td>borsch, blini, pelmeni — можно без пояснения, но краткое пояснение часто помогает.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="forms" class="section">
+        <h2>Бланки, объём, тайминг</h2>
+        <p class="section-intro">Часть ошибок вообще не про английский: ученик знал ответ, но неверно перенёс, добавил лишние символы, вышел за объём или потерял подпись за пределами проверяемого фрагмента.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Краткие ответы</h3>
+            <ul>
+              <li>без пробелов;</li>
+              <li>без запятых;</li>
+              <li>без лишних символов;</li>
+              <li>аккуратные буквы и цифры;</li>
+              <li>потренировать перенос отдельно.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Письмо 37</h3>
+            <div class="good">Безопасный объём: 100–140 слов.</div>
+            <div class="warn">Технический коридор с допуском: 90–154. Лучше не играть на границе.</div>
+          </div>
+          <div class="card">
+            <h3>Задание 38</h3>
+            <div class="good">Безопасный объём: 200–250 слов.</div>
+            <div class="warn">При превышении проверяется не весь текст; важная часть может не попасть в проверку.</div>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>Письменная часть</h3>
+            <p>Планировать время так, чтобы оставить минимум 10 минут на перенос и проверку бланка. Черновик не оценивается.</p>
+          </div>
+          <div class="card">
+            <h3>Устная часть</h3>
+            <p>Следить за временем ответа и не пытаться сказать слишком много. Лучше 2–3 точные фразы без ошибок, чем поток речи с потерей грамматики.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="training" class="section">
+        <h2>Как отрабатывать с детьми</h2>
+        <p class="section-intro">Не просто «решили вариант». Нужно отдельно тренировать микродействия: доказательство ответа, ловлю дистрактора, оформление, перенос в бланк и самопроверку.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Аудирование</h3>
+            <p>После ответа ученик называет ловушку: знакомая фраза, число, отрицание, абсолютное слово, чужое мнение.</p>
+          </div>
+          <div class="card">
+            <h3>Чтение</h3>
+            <p>Ученик формулирует главный смысл абзаца без слов из вариантов ответа.</p>
+          </div>
+          <div class="card">
+            <h3>Грамматика</h3>
+            <p>После вставки слова ученик переводит всё предложение и объясняет форму.</p>
+          </div>
+          <div class="card">
+            <h3>Письмо</h3>
+            <p>На каждый вопрос друга — прямой ответ с тем же смысловым ядром вопроса.</p>
+          </div>
+          <div class="card">
+            <h3>Говорение</h3>
+            <p>Тренировать ответы по схеме: answer + reason + example/detail.</p>
+          </div>
+          <div class="card">
+            <h3>Бланки</h3>
+            <p>Раз в неделю делать перенос ответов в тренировочный бланк на скорость и аккуратность.</p>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead><tr><th>Неделя</th><th>Фокус</th><th>Мини-результат</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Аудирование 1–2 + Not stated</td><td>Ученик объясняет False/NS без догадок.</td></tr>
+            <tr><td>2</td><td>Чтение 10–11</td><td>Ученик выбирает заголовок по главной мысли и вставляет пропуски по связности.</td></tr>
+            <tr><td>3</td><td>Грамматика 19–29</td><td>Ученик объясняет часть речи и форму.</td></tr>
+            <tr><td>4</td><td>Лексика 30–36</td><td>Ученик распознаёт collocations и phrasal verbs.</td></tr>
+            <tr><td>5</td><td>Письмо 37</td><td>Письмо 100–140 слов с 3 точными ответами и 3 вопросами.</td></tr>
+            <tr><td>6</td><td>Задание 38</td><td>5 абзацев без провала аспекта 4.</td></tr>
+            <tr><td>7</td><td>Говорение</td><td>Задания 2–4 без indirect questions и без односложных ответов.</td></tr>
+            <tr><td>8</td><td>Полный вариант</td><td>Проверка не только баллов, но и причин ошибок.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="cards" class="section">
+        <h2>Карточки ловушек</h2>
+        <p class="section-intro">Нажмите на карточку: сначала ловушка, затем правильное действие.</p>
+        <div class="flip-layout">
+          <div>
+            <div class="flip" id="flip">
+              <span class="tag" id="cardTag">Аудирование</span>
+              <h3 id="cardTitle">В аудио прозвучало “some people think it is a waste of time”.</h3>
+              <p id="cardText">Нажмите, чтобы открыть действие.</p>
+            </div>
+            <div class="controls">
+              <button class="btn" id="prev">Назад</button>
+              <button class="btn" id="flipBtn">Открыть</button>
+              <button class="btn" id="next">Дальше</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Как использовать</h3>
+            <p>Показывайте карточку на экране, ученик должен назвать: тип задания, опасность, правильный алгоритм и пример доказательства.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="section">
+        <h2>Мини-тест по ловушкам ЕГЭ</h2>
+        <p class="section-intro">Короткая проверка: ученик выбирает безопасное действие, а не просто «правильный ответ».</p>
+        <div id="quizBox" class="quiz"></div>
+      </section>
+
+      
+<section id="check" class="section">
+  <h2>Конкретные чек-листы по заданиям</h2>
+  <p class="check-note">Проверка перед переносом ответов. Отмеченные пункты сохраняются в этом браузере.</p>
+  <div class="check-progress">
+    <div class="check-progress-top">
+      <span>Прогресс проверки</span>
+      <span id="checkProgressText">0 / 195</span>
+    </div>
+    <div class="check-progress-track"><div class="check-progress-fill" id="checkProgressFill"></div></div>
+  </div>
+  <div class="acc">
+    <div class="item">
+  <button>Аудирование 1</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc1"><label for="cc1">Прочитаны все 7 утверждений до первого прослушивания.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc2"><label for="cc2">В каждом утверждении подчёркнуты ключевые слова, а не целые предложения.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc3"><label for="cc3">Определена главная идея каждого высказывания, а не отдельная яркая деталь.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc4"><label for="cc4">Не выбран вариант только из-за совпадения 2–3 слов с аудио.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc5"><label for="cc5">Проверено, чьё это мнение: говорящего или «some people think».</label></div><div class="check"><input type="checkbox" class="task-check" id="cc6"><label for="cc6">Отмечены повороты смысла: but, however, actually, in fact.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc7"><label for="cc7">Проверено отношение говорящего: положительное, отрицательное, нейтральное.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc8"><label for="cc8">Если подходят два утверждения, выбран вариант, который покрывает большую часть высказывания.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc9"><label for="cc9">Лишний вариант действительно не подходит ни к одному говорящему.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc10"><label for="cc10">Перед переносом проверено, что ответы не повторяются.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Аудирование 2</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc11"><label for="cc11">До прослушивания подчёркнуты абсолютные слова: always, never, only, all, every.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc12"><label for="cc12">True выбран только при прямом подтверждении информации в аудио.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc13"><label for="cc13">False выбран, если факт был в аудио, но в утверждении его смысл искажён.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc14"><label for="cc14">Not stated выбран, если нет ни подтверждения, ни опровержения.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc15"><label for="cc15">Не сделана догадка по жизненной логике, если этого нет в аудио.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc16"><label for="cc16">Проверены отрицания: not, no, never, hardly, without.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc17"><label for="cc17">Проверены слова-ограничители: once, sometimes, often, always.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc18"><label for="cc18">Если в тексте был один случай, не принято утверждение с always / usually.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc19"><label for="cc19">После второго прослушивания перепроверены спорные пункты.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc20"><label for="cc20">В таблицу перенесены цифры 1/2/3 без лишних знаков.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Аудирование 3–9</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc21"><label for="cc21">Сначала прочитан вопрос, потом варианты ответа.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc22"><label for="cc22">Понято, что именно спрашивают: reason, result, opinion, fact, attitude.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc23"><label for="cc23">Проверены числа: возраст, дата, длительность, количество, цена.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc24"><label for="cc24">Не выбран вариант только потому, что в аудио прозвучала похожая фраза.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc25"><label for="cc25">Проверены синонимы и перефразы: world-famous = internationally famous.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc26"><label for="cc26">Проверено, относится ли факт к нужному человеку.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc27"><label for="cc27">Проверено, не меняет ли ответ время события: past / present / future.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc28"><label for="cc28">Проверены отрицания и контрастные связки рядом с ключевой информацией.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc29"><label for="cc29">Если ответ кажется очевидным в начале фрагмента, прослушан конец фрагмента.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc30"><label for="cc30">Перед переносом ученик может объяснить доказательство выбора одним предложением.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Чтение 10</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc31"><label for="cc31">Каждый текст кратко сформулирован одним русским предложением.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc32"><label for="cc32">Заголовок выбран по главной мысли, а не по одной детали.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc33"><label for="cc33">Не выбран заголовок только из-за совпадения слов.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc34"><label for="cc34">Если подходят два заголовка, выбран тот, который покрывает большую часть текста.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc35"><label for="cc35">Проверены похожие заголовки с разной грамматикой: what ... like / what are ... like.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc36"><label for="cc36">Проверено, не является ли выбранный заголовок слишком узким.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc37"><label for="cc37">Проверено, не является ли выбранный заголовок слишком общим.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc38"><label for="cc38">Учтены начало и конец текста: часто они задают основную идею.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc39"><label for="cc39">Один заголовок остался лишним.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc40"><label for="cc40">После выбора все пары текст–заголовок перечитаны как единый набор.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Чтение 11</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc41"><label for="cc41">Сначала прочитан весь текст без вариантов.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc42"><label for="cc42">Определена функция каждого пропуска: причина, пример, контраст, продолжение, вывод.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc43"><label for="cc43">Проверены слова перед пропуском.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc44"><label for="cc44">Проверены слова сразу после пропуска.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc45"><label for="cc45">Проверены местоимения: it, they, this, these, such.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc46"><label for="cc46">Проверено число существительных и согласование.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc47"><label for="cc47">Проверены логические связки: however, therefore, for example, as a result.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc48"><label for="cc48">Если варианты начинаются похоже, решает информация после пропуска.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc49"><label for="cc49">После вставки перечитан весь абзац, а не только предложение.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc50"><label for="cc50">Лишний вариант действительно ломает смысл или грамматику.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Чтение 12–18</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc51"><label for="cc51">Сначала прочитан вопрос и все варианты ответа.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc52"><label for="cc52">Определено, что проверяется: факт, причина, отношение автора, значение фразы, вывод.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc53"><label for="cc53">Ответ не выбран по одной знакомой строке из текста.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc54"><label for="cc54">Жирно выделенная или заметная фраза проверена по вопросу, а не сама по себе.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc55"><label for="cc55">Проверены отрицания и ограничители: not, only, hardly, most, few.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc56"><label for="cc56">Найдена фраза-доказательство в тексте.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc57"><label for="cc57">Проверено, не относится ли доказательство к другому человеку или событию.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc58"><label for="cc58">Проверено, не является ли вариант слишком широким или слишком категоричным.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc59"><label for="cc59">Если два варианта похожи, выбран тот, который точнее отвечает формулировке вопроса.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc60"><label for="cc60">Перед переносом перечитан именно вопрос, а не только выбранный вариант.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Грамматика 19–24</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc61"><label for="cc61">Определена грамматическая функция пропуска.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc62"><label for="cc62">Проверено, нужна ли личная форма глагола или неличная форма.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc63"><label for="cc63">Проверено время по контексту, а не по одному маркеру.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc64"><label for="cc64">Проверен active / passive.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc65"><label for="cc65">Проверено singular / plural.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc66"><label for="cc66">Проверены степени сравнения прилагательных и наречий.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc67"><label for="cc67">Проверены местоимения и притяжательные формы.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc68"><label for="cc68">Проверены артикли, если они входят в преобразуемую форму.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc69"><label for="cc69">После вставки ответ переведён вместе со всем предложением.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc70"><label for="cc70">Ответ записан без лишних слов и символов.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Словообразование 25–29</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc71"><label for="cc71">Определена нужная часть речи: noun, verb, adjective, adverb.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc72"><label for="cc72">Проверено, нужен ли отрицательный префикс.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc73"><label for="cc73">Проверено, не меняет ли слово значение на противоположное без необходимости.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc74"><label for="cc74">Проверен суффикс существительного: -tion, -ment, -ness, -ity, -er/-or.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc75"><label for="cc75">Проверен суффикс прилагательного: -ful, -less, -ous, -ive, -al.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc76"><label for="cc76">Проверен суффикс наречия -ly, если слово отвечает на how.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc77"><label for="cc77">Проверено, нужна ли форма множественного числа.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc78"><label for="cc78">Проверено, не получилась несуществующая форма слова.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc79"><label for="cc79">Проверена орфография после добавления приставки или суффикса.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc80"><label for="cc80">После вставки перечитано всё предложение.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Лексика 30–36</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc81"><label for="cc81">Прочитан фрагмент до и после пропуска.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc82"><label for="cc82">Определена устойчивая сочетаемость, а не просто перевод слова.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc83"><label for="cc83">Проверены near-synonyms: comfortable/convenient, historic/historical, economic/economical.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc84"><label for="cc84">Проверен phrasal verb: важен послелог, а не только глагол.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc85"><label for="cc85">Проверен предлог после прилагательного или глагола.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc86"><label for="cc86">Проверено, не меняет ли выбранное слово смысл предложения.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc87"><label for="cc87">Проверено, подходит ли слово по стилю.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc88"><label for="cc88">Проверено, не требуется ли plural.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc89"><label for="cc89">После выбора фрагмент перечитан целиком.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc90"><label for="cc90">Если ответ выбран интуитивно, найдено объяснение через collocation или контекст.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Письмо 37</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc91"><label for="cc91">Текст 100–140 слов; нет критического недобора или перебора.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc92"><label for="cc92">Если переписана шапка From / To / Subject, она не учитывается в словах.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc93"><label for="cc93">Дата и адрес не написаны.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc94"><label for="cc94">Есть обращение к другу по правильному имени.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc95"><label for="cc95">Есть благодарность за письмо или положительная реакция на него.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc96"><label for="cc96">Даны 3 ответа на вопросы друга.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc97"><label for="cc97">Каждый ответ полностью закрывает вопрос: where / when / what / why.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc98"><label for="cc98">Ответы не уходят в соседний смысл: favourite ≠ prefer.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc99"><label for="cc99">Короткое I don’t know не оставлено без развития.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc100"><label for="cc100">Заданы 3 вопроса по теме, указанной в задании.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc101"><label for="cc101">Вопросы не дублируют информацию, уже данную в письме-стимуле.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc102"><label for="cc102">Вопросы прямые, без опасного косвенного порядка слов.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc103"><label for="cc103">Есть надежда на дальнейший контакт: Hope to hear from you soon.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc104"><label for="cc104">Есть завершающая фраза: Best wishes / All the best / Love.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc105"><label for="cc105">Подпись — только имя, без фамилии и точки.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc106"><label for="cc106">Стиль неофициальный, но без грубой разговорности.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc107"><label for="cc107">Проверены имена, названия книг, городов и культурных реалий.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc108"><label for="cc108">Почерк разборчивый, зачёркивания не мешают чтению.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Задание 38</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc109"><label for="cc109">Указан номер задания: 38.1 или 38.2.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc110"><label for="cc110">Есть 5 абзацев по 5 пунктам плана.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc111"><label for="cc111">Во вступлении есть project work и тема проекта.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc112"><label for="cc112">Упомянуты survey data / results of a survey.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc113"><label for="cc113">Во вступлении не написано I conducted a survey / I made a table.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc114"><label for="cc114">Не перепутаны table и pie chart.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc115"><label for="cc115">Аудитория опроса не меняется в тексте.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc116"><label for="cc116">Если аудитория уже есть в теме проекта, conducted among не дублируется без необходимости.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc117"><label for="cc117">Если аудитории нет в теме проекта, она указана во вступлении.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc118"><label for="cc118">Во 2–3 абзацах использованы конкретные проценты цифрами.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc119"><label for="cc119">Все проценты написаны цифрами, а не словами.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc120"><label for="cc120">Нет формы percents / per cents.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc121"><label for="cc121">Опции оформлены грамотно: кавычки или корректный разворот смысла.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc122"><label for="cc122">Если кавычки открыты, они закрыты.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc123"><label for="cc123">Есть 1–2 сравнения, а не просто два факта рядом.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc124"><label for="cc124">Сравнение не искажает цифры: нет twice as many, если разница не в 2 раза.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc125"><label for="cc125">Комментарий объясняет различие/сходство или делает вывод.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc126"><label for="cc126">Комментарий не сводится только к Interestingly / Surprisingly.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc127"><label for="cc127">Проблема реальная и связана с темой.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc128"><label for="cc128">Решение конкретное и реалистичное.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc129"><label for="cc129">Решение проблемы не сводится к parents / government / school should solve it.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc130"><label for="cc130">Нет фразы «судя по статистике», если в данных такой информации нет.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc131"><label for="cc131">Заключение начинается с перехода.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc132"><label for="cc132">В заключении есть I think / I believe / In my opinion.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc133"><label for="cc133">Мнение в заключении обосновано.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc134"><label for="cc134">В каждом абзаце есть логический переход.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc135"><label for="cc135">Нет And / But / Because в начале абзаца как отдельного фрагмента.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc136"><label for="cc136">Statistics show; data show/shows; the respondents.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc137"><label for="cc137">Текст 200–250 слов; критически мало или слишком много слов нет.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc138"><label for="cc138">Нет случайных заглавных букв в середине предложения.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc139"><label for="cc139">Британский/американский вариант не смешан.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc140"><label for="cc140">Стиль нейтральный: нет риторических вопросов, стяжённых форм и разговорной лексики.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc141"><label for="cc141">Проверены апострофы в притяжательном падеже: student’s / students’.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc142"><label for="cc142">Если есть зачёркивание, последний незачёркнутый вариант написан правильно.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc143"><label for="cc143">Почерк/написание слов разборчивые.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Устная часть 1</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc144"><label for="cc144">Текст просмотрен за время подготовки: отмечены длинные слова и имена.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc145"><label for="cc145">Чтение не слишком быстрое.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc146"><label for="cc146">Окончания слов произносятся.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc147"><label for="cc147">Нет пропуска слов и строк.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc148"><label for="cc148">Соблюдаются паузы по смыслу.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc149"><label for="cc149">Вопросительные и повествовательные предложения читаются с правильной интонацией.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc150"><label for="cc150">Длинные слова произносятся с правильным ударением.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc151"><label for="cc151">Не исправляется одно слово несколько раз подряд.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc152"><label for="cc152">Если ошибка исправлена сразу, чтение продолжается спокойно.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc153"><label for="cc153">Последние слова предложений не проглатываются.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Устная часть 2</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc154"><label for="cc154">Заданы прямые вопросы.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc155"><label for="cc155">Каждый вопрос соответствует конкретному пункту задания.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc156"><label for="cc156">Не используется косвенный порядок слов.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc157"><label for="cc157">Проверен вспомогательный глагол: do / does / did / is / are / can.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc158"><label for="cc158">Вопросы не повторяют друг друга.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc159"><label for="cc159">Вопросы не слишком общие.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc160"><label for="cc160">Вопросы запрашивают именно нужную информацию: price, location, duration, age, opening hours и т.д.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc161"><label for="cc161">Нет вопроса, ответ на который уже дан в рекламном стимуле.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc162"><label for="cc162">Произношение вопроса достаточно чёткое.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc163"><label for="cc163">Все вопросы заданы в отведённое время.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Устная часть 3</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc164"><label for="cc164">На каждый вопрос дан ответ из 2–3 фраз.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc165"><label for="cc165">Ответ закрывает все части вопроса.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc166"><label for="cc166">Есть прямой ответ, а не уход в общую тему.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc167"><label for="cc167">Добавлена причина, пример или деталь.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc168"><label for="cc168">Нет односложного I don’t know.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc169"><label for="cc169">Если ученик не знает точного факта, он даёт допустимое предположение и развивает ответ.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc170"><label for="cc170">Соблюдается базовая грамматика: порядок слов, времена, артикли.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc171"><label for="cc171">Произношение не мешает пониманию.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc172"><label for="cc172">Ответ не заученный вне темы.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc173"><label for="cc173">Ученик не молчит после первой короткой фразы, если можно добавить объяснение.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Устная часть 4</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc174"><label for="cc174">В начале названа тема проекта.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc175"><label for="cc175">Объяснено, почему выбраны фотографии.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc176"><label for="cc176">Обе фотографии связаны с темой проекта.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc177"><label for="cc177">Нет длинного механического описания картинок.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc178"><label for="cc178">Сравнение сделано по пункту плана.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc179"><label for="cc179">Сходства и различия сформулированы явно.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc180"><label for="cc180">Преимущества/недостатки или другой нужный аспект раскрыты по заданию.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc181"><label for="cc181">Есть личное мнение.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc182"><label for="cc182">Мнение обосновано.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc183"><label for="cc183">Речь связная: есть переходы между пунктами.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc184"><label for="cc184">Не перепутаны photo 1 / photo 2.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc185"><label for="cc185">Ответ уложился во время.</label></div>
+    </div>
+  </div>
+</div><div class="item">
+  <button>Бланки и перенос</button>
+  <div class="body">
+    <div class="checklist">
+      <div class="check"><input type="checkbox" class="task-check" id="cc186"><label for="cc186">Все краткие ответы перенесены в нужные клетки.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc187"><label for="cc187">Ответы записаны без пробелов, запятых и лишних символов.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc188"><label for="cc188">Номер задания и ответ не перепутаны.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc189"><label for="cc189">Буквы и цифры написаны разборчиво.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc190"><label for="cc190">Если ответ исправлялся, прежний вариант зачёркнут однозначно.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc191"><label for="cc191">В бланке №2 написан номер задания 37 и/или 38.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc192"><label for="cc192">Письмо 37 и задание 38 перенесены полностью.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc193"><label for="cc193">Черновик не содержит единственную версию ответа.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc194"><label for="cc194">Оставлено время на финальную проверку.</label></div><div class="check"><input type="checkbox" class="task-check" id="cc195"><label for="cc195">Проверено, что ничего не осталось только в черновике.</label></div>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section id="sources" class="section">
+        <h2>Опора памятки</h2>
+        <p class="section-intro">Материал собран по официальным материалам ФИПИ 2026, аналитическому отчёту ФИПИ по результатам ЕГЭ 2025, методическим материалам по письменной и устной части, а также по загруженной интерактивной памятке с деталями по заданиям 37 и 38.</p>
+        <div class="grid two">
+          <div class="card">
+            <h3>Что включено</h3>
+            <ul>
+              <li>официальная структура и уровни сложности ЕГЭ 2026;</li>
+              <li>типичные ошибки ЕГЭ 2025 по разделам;</li>
+              <li>уточнения по заданиям 37 и 38;</li>
+              <li>устная часть: ответы, вопросы, проектный монолог;</li>
+              <li>бланки, объём, стиль и самопроверка.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Что не включено</h3>
+            <p>Не включены сомнительные «волшебные шаблоны» и старые схемы opinion essay как основа задания 38, потому что они могут путать с актуальной коммуникативной ситуацией проектной работы.</p>
+          </div>
+        </div>
+        <p class="print-note">Версия для печати показывает все разделы подряд.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const sections=[...document.querySelectorAll('.section')];
+document.getElementById('nav').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-target]');
+  if(!b) return;
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  sections.forEach(s=>s.classList.toggle('active',s.id===b.dataset.target));
+  document.getElementById('content').scrollTop=0;
+});
+document.querySelectorAll('.item button').forEach(btn=>{
+  btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open'));
+});
+
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  document.querySelectorAll('.card,.item,.step,.metric,.q,.check,.table tr').forEach(el=>{
+    if(!q){el.classList.remove('hidden-by-search');return;}
+    el.classList.toggle('hidden-by-search', !el.textContent.toLowerCase().includes(q));
+  });
+});
+
+const cards=[
+  {tag:'Аудирование',front:'В аудио прозвучало “some people think it is a waste of time”.',back:'Проверяем, чьё это мнение. Если дальше “but I really love it”, это дистрактор, а не позиция говорящего.'},
+  {tag:'Аудирование',front:'В утверждении есть always / never / only.',back:'Ищем подтверждение именно абсолютного слова. Один удачный гид ≠ always lucky.'},
+  {tag:'Чтение 10',front:'Заголовок совпадает с 3 словами из текста.',back:'Не выбираем автоматически. Формулируем главную мысль текста и оцениваем, чему посвящена большая часть.'},
+  {tag:'Чтение 11',front:'Перед пропуском всё подходит, после пропуска связь ломается.',back:'Смотрим на слова после пропуска: pronouns, this/these, examples, repeated nouns, contrast markers.'},
+  {tag:'12–18',front:'В тексте жирная/важная фраза выглядит знакомо.',back:'Сначала перечитать вопрос. Ответ должен соответствовать вопросу задания, а не просто строке в тексте.'},
+  {tag:'19–36',front:'Ученик выбрал collection, хотя в предложении several.',back:'Перевести предложение с вставленным словом. Several collections сразу звучит логично.'},
+  {tag:'37',front:'Вопрос: What device is your favourite? Ответ: I prefer PCs.',back:'Это не точный ответ: favourite ≠ prefer. Безопасно: My favourite device is my laptop...'},
+  {tag:'38',front:'Проблема: The government should solve it.',back:'Это не решение, а уход от конкретики. Нужен реальный шаг: schools could..., students should..., teachers can...'},
+  {tag:'Говорение 2',front:'Could you tell me what is the price?',back:'Для задания 2 безопаснее прямой вопрос: What is the price? / How much does it cost?'},
+  {tag:'Культура',front:'Pushkin wrote War and Peace.',back:'Фактическая ошибка по теме культуры. Нужно заранее выучить минимальный список авторов и произведений.'}
+];
+let ci=0,open=false;
+const cardTag=document.getElementById('cardTag'), cardTitle=document.getElementById('cardTitle'), cardText=document.getElementById('cardText');
+function renderCard(){
+  const c=cards[ci];
+  cardTag.textContent=c.tag;
+  cardTitle.textContent=open?c.back:c.front;
+  cardText.textContent=open?'Нажмите ещё раз, чтобы вернуться к ловушке.':'Нажмите, чтобы открыть действие.';
+}
+document.getElementById('flip').onclick=()=>{open=!open;renderCard();}
+document.getElementById('flipBtn').onclick=()=>{open=!open;renderCard();}
+document.getElementById('next').onclick=()=>{ci=(ci+1)%cards.length;open=false;renderCard();}
+document.getElementById('prev').onclick=()=>{ci=(ci-1+cards.length)%cards.length;open=false;renderCard();}
+renderCard();
+
+const quiz=[
+  {q:'В аудио: “Some people think shopping is a waste of time, but I really love it.” Что делать?',o:['Выбрать “waste of time”, потому что слова совпали','Проверить позицию говорящего после but','Отметить Not stated'],a:1,e:'Some people think — не обязательно мнение говорящего. But разворачивает смысл.'},
+  {q:'Утверждение: Jane is always lucky to have good guides. В тексте хвалят одного гида. Ответ?',o:['True','False','Not stated'],a:2,e:'Always не подтверждено и не опровергнуто.'},
+  {q:'Задание 10: два заголовка подходят частично. Как выбирать?',o:['По первому совпавшему слову','По основной идее и большей части текста','По самому красивому заголовку'],a:1,e:'Заголовок должен отражать главный смысл, а не деталь.'},
+  {q:'Задание 11: что особенно важно проверить?',o:['Только предложение перед пропуском','Предложение после пропуска и связки','Количество слов в варианте'],a:1,e:'Связность часто доказывается словами после пропуска.'},
+  {q:'В письме вопрос: What is your favourite device? Безопасный ответ:',o:['I prefer computers to phones.','My favourite device is my laptop because I use it every day.','Devices are important.'],a:1,e:'Ответ должен прямо закрывать favourite device.'},
+  {q:'В задании 38 фраза “Statistics shows”...',o:['верна','ошибка: нужно Statistics show','можно только Statistic shows'],a:1,e:'Statistics в значении данных требует множественного числа.'},
+  {q:'В задании 2 устной части безопаснее:',o:['Could you tell me where is the gym?','Where is the gym?','I wonder where is the gym?'],a:1,e:'Нужны прямые вопросы без риска порядка слов косвенного вопроса.'},
+  {q:'После вставки ответа в грамматике полезно:',o:['сразу идти дальше','дословно перевести предложение с вставленным словом','выбрать самое длинное слово'],a:1,e:'Так ловятся passive, plural, articles, word formation.'}
+];
+const quizBox=document.getElementById('quizBox');
+quiz.forEach((it,i)=>{
+  const q=document.createElement('div');
+  q.className='q';
+  q.innerHTML=`<h3>${i+1}. ${it.q}</h3><div class="options">${it.o.map((x,j)=>`<button data-i="${j}">${x}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+  q.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      q.querySelectorAll('button').forEach(b=>{
+        b.disabled=true;
+        if(Number(b.dataset.i)===it.a)b.classList.add('correct');
+      });
+      if(Number(btn.dataset.i)!==it.a)btn.classList.add('wrong');
+      q.querySelector('.expl').classList.add('show');
+    });
+  });
+  quizBox.appendChild(q);
+});
+
+
+const checkInputs=[...document.querySelectorAll('#check input[type=checkbox]')];
+const checkProgressText=document.getElementById('checkProgressText');
+const checkProgressFill=document.getElementById('checkProgressFill');
+function updateCheckProgress(){
+  const done=checkInputs.filter(x=>x.checked).length;
+  const total=checkInputs.length || 1;
+  if(checkProgressText) checkProgressText.textContent=`${done} / ${total}`;
+  if(checkProgressFill) checkProgressFill.style.width=Math.round(done/total*100)+'%';
+}
+function saveChecks(){
+  localStorage.setItem('ege-task-checks-v9',JSON.stringify(checkInputs.map(x=>x.checked)));
+  updateCheckProgress();
+}
+const savedChecks=JSON.parse(localStorage.getItem('ege-task-checks-v9')||'[]');
+checkInputs.forEach((x,i)=>{if(savedChecks[i])x.checked=true;x.addEventListener('change',saveChecks);});
+updateCheckProgress();
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  localStorage.removeItem('ege-task-checks-v9');
+  checkInputs.forEach(x=>x.checked=false);
+  updateCheckProgress();
+  quizBox.querySelectorAll('button').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});
+  quizBox.querySelectorAll('.expl').forEach(x=>x.classList.remove('show'));
+});
+</script>
+</body>
+</html>

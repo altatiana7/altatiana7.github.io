@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЕГЭ Английский 19-36: интерактивный тренажер</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --panel: #fffaf1;
+      --ink: #22242a;
+      --muted: #6d7180;
+      --line: #ded6c7;
+      --accent: #2f6f73;
+      --accent-2: #a65c50;
+      --soft: #e8f0ec;
+      --wrong: #b94a48;
+      --right: #2f7d53;
+      --shadow: 0 12px 36px rgba(32, 32, 32, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(47, 111, 115, .12), transparent 28rem),
+        linear-gradient(135deg, #fbf7ed 0%, #f0ede7 54%, #edf4f1 100%);
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 250, 241, .94);
+      backdrop-filter: blur(12px);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(18px, 2vw, 26px);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    button {
+      font: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .tab,
+    .btn {
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: var(--ink);
+      background: #ffffffb8;
+      border: 1px solid var(--line);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+
+    .tab:hover,
+    .btn:hover { transform: translateY(-1px); }
+
+    .tab.active,
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    main {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .intro,
+    .stats,
+    .panel {
+      background: rgba(255, 250, 241, .9);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(32,32,32,.06);
+    }
+
+    .intro { padding: 16px 18px; }
+
+    .intro h2 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 2.6vw, 36px);
+      line-height: 1.08;
+    }
+
+    .intro p {
+      margin: 0;
+      max-width: 920px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      background: var(--line);
+    }
+
+    .stat {
+      padding: 14px;
+      background: rgba(255, 250, 241, .95);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      min-height: 150px;
+      padding: 14px;
+      display: grid;
+      align-content: space-between;
+      gap: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 241, .94);
+      box-shadow: 0 8px 20px rgba(32,32,32,.06);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #244245;
+      background: var(--soft);
+      font-size: 12px;
+    }
+
+    .progress {
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e7dfd0;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      grid-template-rows: auto 1fr auto;
+      background: var(--bg);
+    }
+
+    .modal.show { display: grid; }
+
+    .modal-head,
+    .modal-foot {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 250, 241, .96);
+    }
+
+    .modal-foot {
+      border-top: 1px solid var(--line);
+      border-bottom: 0;
+      flex-wrap: wrap;
+    }
+
+    .modal-title {
+      min-width: 0;
+    }
+
+    .modal-title h2 {
+      margin: 0;
+      font-size: clamp(18px, 2vw, 25px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-title p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .modal-body {
+      padding: 14px;
+      overflow: auto;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 10px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 241, .96);
+    }
+
+    .num {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--accent);
+      font-weight: 700;
+    }
+
+    .task-text {
+      font-size: clamp(16px, 1.55vw, 22px);
+      line-height: 1.45;
+    }
+
+    .blank-reveal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 132px;
+      margin: 0 4px;
+      padding: 2px 10px;
+      border-radius: 7px;
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      background: #eef6f2;
+      font-weight: 700;
+      vertical-align: baseline;
+    }
+
+    .blank-reveal.revealed {
+      border-style: solid;
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .word {
+      display: inline-flex;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: #6e3831;
+      background: #f2ded9;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .choice {
+      min-height: 46px;
+      padding: 10px;
+      text-align: left;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .choice.selected {
+      border-color: var(--accent);
+      background: #e5f0ec;
+      font-weight: 700;
+    }
+
+    .task.correct { border-color: rgba(47, 125, 83, .55); }
+    .task.wrong { border-color: rgba(185, 74, 72, .6); }
+
+    .feedback {
+      display: none;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .task.checked .feedback { display: block; }
+    .task.correct .feedback { color: var(--right); }
+    .task.wrong .feedback { color: var(--wrong); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .score {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .trap-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .trap {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 241, .94);
+    }
+
+    .trap h3 { margin: 0 0 8px; }
+    .trap p { margin: 0 0 10px; color: var(--muted); line-height: 1.38; }
+    .trap code { color: #6e3831; font-weight: 700; }
+
+    @media (max-width: 820px) {
+      header,
+      .hero { grid-template-columns: 1fr; }
+      .tabs { justify-content: flex-start; }
+      .choices { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+      .modal-head { align-items: flex-start; }
+    }
+
+    @media (max-width: 520px) {
+      main { padding: 10px; }
+      .task { grid-template-columns: 1fr; }
+      .choices { grid-template-columns: 1fr; }
+      .modal-title h2 { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <h1>ЕГЭ Английский: грамматика и лексика 19-36</h1>
+      <nav class="tabs" aria-label="Разделы">
+        <button class="tab active" data-tab="grammar">19-24</button>
+        <button class="tab" data-tab="word">25-29</button>
+        <button class="tab" data-tab="choice">30-36</button>
+        <button class="tab" data-tab="traps">Ловушки</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h2 id="sectionHeading">Грамматика 19-24</h2>
+          <p id="sectionText">Тренировка сложных форм: времена, пассив, сравнение, местоимения, множественное число, модальные конструкции. Каждый вариант открывается отдельным экраном.</p>
+        </div>
+        <div class="stats" aria-label="Статистика">
+          <div class="stat"><strong id="setCount">8</strong><span>вариантов</span></div>
+          <div class="stat"><strong id="itemCount">48</strong><span>заданий</span></div>
+          <div class="stat"><strong id="doneCount">0</strong><span>пройдено</span></div>
+          <div class="stat"><strong id="avgScore">0%</strong><span>средний результат</span></div>
+        </div>
+      </section>
+
+      <section class="section-title">
+        <h2 id="cardsTitle">Выбери вариант</h2>
+        <button class="btn" id="resetProgress">Сбросить прогресс</button>
+      </section>
+
+      <section class="grid" id="cards"></section>
+      <section class="trap-wrap" id="trapCards" hidden></section>
+    </main>
+  </div>
+
+  <section class="modal" id="trainer" aria-modal="true" role="dialog">
+    <div class="modal-head">
+      <div class="modal-title">
+        <h2 id="trainerTitle"></h2>
+        <p id="trainerSub"></p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="prevSet">Back</button>
+        <button class="btn" id="nextSet">Next</button>
+        <button class="btn" id="closeTrainer">Назад</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="task-list" id="taskList"></div>
+    </div>
+    <div class="modal-foot">
+      <div class="score" id="scoreLine">Готово к проверке</div>
+      <div class="actions">
+        <button class="btn" id="clearAnswers">Очистить</button>
+        <button class="btn primary" id="checkAnswers">Проверить</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const DATA = {
+      grammar: {
+        label: "Грамматика 19-24",
+        intro: "Тренировка сложных форм: времена, пассив, сравнение, местоимения, множественное число, модальные конструкции. Каждый вариант открывается отдельным экраном.",
+        type: "input",
+        sets: [
+          {
+            title: "Вариант 1. Hidden library",
+            tags: ["perfect tenses", "passive", "plural"],
+            items: [
+              { n: 19, text: "When Emma first entered the old public library, she realised she __________ so many maps in one room before.", word: "NEVER SEE", answers: ["had never seen"] },
+              { n: 20, text: "The central hall __________ at the end of the nineteenth century.", word: "BUILD", answers: ["was built"] },
+              { n: 21, text: "Some of the __________ maps were kept in glass cases.", word: "OLD", answers: ["oldest", "the oldest"] },
+              { n: 22, text: "Students could use the maps only if they prepared __________ for the visit.", word: "THEY", answers: ["themselves"] },
+              { n: 23, text: "Last year the library __________ a digital archive for school projects.", word: "BECOME", answers: ["became"] },
+              { n: 24, text: "Several new __________ were added for the geography collection.", word: "SHELF", answers: ["shelves"] }
+            ]
+          },
+          {
+            title: "Вариант 2. Science camp",
+            tags: ["reported time", "comparison", "modal"],
+            items: [
+              { n: 19, text: "By the time the students arrived at the science camp, the instructors __________ all the equipment.", word: "CHECK", answers: ["had checked"] },
+              { n: 20, text: "The experiment __________ outdoors because the weather was unusually warm.", word: "DO", answers: ["was done"] },
+              { n: 21, text: "The second group worked __________ than the first one and finished before lunch.", word: "FAST", answers: ["faster"] },
+              { n: 22, text: "Everyone was told that they __________ touch the chemical samples without gloves.", word: "MUST NOT", answers: ["must not", "mustn't"] },
+              { n: 23, text: "The instructor said that two __________ would join the project the next day.", word: "CHILD", answers: ["children"] },
+              { n: 24, text: "At the end of the week the students were proud of __________ results.", word: "THEY", answers: ["their"] }
+            ]
+          },
+          {
+            title: "Вариант 3. City foxes",
+            tags: ["present perfect", "passive", "pronouns"],
+            items: [
+              { n: 19, text: "In recent years, foxes __________ in many European cities.", word: "APPEAR", answers: ["have appeared"] },
+              { n: 20, text: "Their behaviour __________ carefully by urban wildlife specialists.", word: "STUDY", answers: ["is studied", "has been studied"] },
+              { n: 21, text: "A fox is often __________ than people expect.", word: "QUIET", answers: ["quieter"] },
+              { n: 22, text: "If a fox sees people, it usually runs away by __________.", word: "IT", answers: ["itself"] },
+              { n: 23, text: "The animals __________ food near cafes and markets at night.", word: "FIND", answers: ["find"] },
+              { n: 24, text: "Some city __________ have learnt to close rubbish bins more carefully.", word: "RESIDENT", answers: ["residents"] }
+            ]
+          },
+          {
+            title: "Вариант 4. A message in a bottle",
+            tags: ["past simple", "passive", "ordinal"],
+            items: [
+              { n: 19, text: "A glass bottle __________ on a beach after a storm.", word: "FIND", answers: ["was found"] },
+              { n: 20, text: "Inside it there __________ a short note written in pencil.", word: "BE", answers: ["was"] },
+              { n: 21, text: "The note __________ across the sea for more than fifty years.", word: "TRAVEL", answers: ["had travelled", "had traveled"] },
+              { n: 22, text: "It was the __________ unusual discovery the local museum had received that month.", word: "THREE", answers: ["third"] },
+              { n: 23, text: "The museum asked visitors to share __________ memories of the coast.", word: "THEY", answers: ["their"] },
+              { n: 24, text: "Several __________ wrote back with family stories.", word: "WOMAN", answers: ["women"] }
+            ]
+          },
+          {
+            title: "Вариант 5. Robot guide",
+            tags: ["passive", "future", "superlative"],
+            items: [
+              { n: 19, text: "The new museum robot __________ to answer visitors' questions in three languages.", word: "PROGRAMME", answers: ["was programmed", "was programed"] },
+              { n: 20, text: "It __________ its first public tour next Monday.", word: "GIVE", answers: ["will give", "is going to give", "is giving"] },
+              { n: 21, text: "For young visitors, it may become the __________ part of the exhibition.", word: "POPULAR", answers: ["most popular"] },
+              { n: 22, text: "The robot moves by __________, but a technician can stop it at any moment.", word: "IT", answers: ["itself"] },
+              { n: 23, text: "A group of school __________ helped test the robot last week.", word: "CHILD", answers: ["children"] },
+              { n: 24, text: "Their comments __________ into the final version of the programme.", word: "PUT", answers: ["were put", "have been put"] }
+            ]
+          },
+          {
+            title: "Вариант 6. Mountain rescue",
+            tags: ["conditionals", "modal past", "plural"],
+            items: [
+              { n: 19, text: "The climbers would have reached the village earlier if the fog __________ so thick.", word: "NOT BE", answers: ["had not been", "hadn't been"] },
+              { n: 20, text: "Luckily, the rescue team __________ the signal before sunset.", word: "RECEIVE", answers: ["received"] },
+              { n: 21, text: "The path became __________ as the temperature fell.", word: "DANGEROUS", answers: ["more dangerous"] },
+              { n: 22, text: "Two __________ led the team through the safest route.", word: "GUIDE", answers: ["guides"] },
+              { n: 23, text: "The injured climber __________ walk without help.", word: "CAN NOT", answers: ["could not", "couldn't"] },
+              { n: 24, text: "By midnight everyone __________ to a warm shelter.", word: "TAKE", answers: ["had been taken", "was taken"] }
+            ]
+          },
+          {
+            title: "Вариант 7. The first photograph",
+            tags: ["past perfect", "passive", "article meaning"],
+            items: [
+              { n: 19, text: "Before digital cameras appeared, people __________ photographs on film.", word: "TAKE", answers: ["took"] },
+              { n: 20, text: "The first permanent photograph __________ in the 1820s.", word: "MAKE", answers: ["was made"] },
+              { n: 21, text: "It was much __________ to produce than a modern picture.", word: "DIFFICULT", answers: ["more difficult"] },
+              { n: 22, text: "The photographer had to wait for several __________.", word: "HOUR", answers: ["hours"] },
+              { n: 23, text: "By the end of the century, photography __________ into a popular hobby.", word: "TURN", answers: ["had turned"] },
+              { n: 24, text: "Today almost everyone carries a camera with __________.", word: "THEY", answers: ["them"] }
+            ]
+          },
+          {
+            title: "Вариант 8. A school garden",
+            tags: ["present perfect passive", "future", "agreement"],
+            items: [
+              { n: 19, text: "A small garden __________ behind the school this spring.", word: "CREATE", answers: ["has been created", "was created"] },
+              { n: 20, text: "Each class __________ responsible for one part of it.", word: "BE", answers: ["is"] },
+              { n: 21, text: "The biology teacher says the garden __________ pupils understand ecology better.", word: "HELP", answers: ["will help", "helps"] },
+              { n: 22, text: "The __________ beds are near the greenhouse.", word: "FLOWER", answers: ["flower"] },
+              { n: 23, text: "Some plants grow __________ in shade than in direct sunlight.", word: "GOOD", answers: ["better"] },
+              { n: 24, text: "The pupils water the plants __________ after lessons.", word: "THEY", answers: ["themselves"] }
+            ]
+          },
+          {
+            title: "PDF 1. The Palace of Westminster",
+            tags: ["PDF", "regional 2026", "passive"],
+            items: [
+              { n: 19, text: "The Palace of Westminster is the meeting place of the UK Parliament, where important laws and rules __________.", word: "MAKE", answers: ["are made"] },
+              { n: 20, text: "The original medieval palace __________ in the great fire of 1834, and the construction of the new building began shortly after.", word: "DESTROY", answers: ["was destroyed"] },
+              { n: 21, text: "Today the palace __________ more than 1,100 rooms, including chambers, offices, and historic halls.", word: "CONTAIN", answers: ["contains"] },
+              { n: 22, text: "The famous library inside has rows of wooden __________ filled with ancient books and parliamentary documents.", word: "SHELF", answers: ["shelves"] },
+              { n: 23, text: "The clock tower of the palace is widely __________ as Big Ben, although this name actually refers to the great bell inside.", word: "KNOW", answers: ["known"] },
+              { n: 24, text: "The four-faced clock chimed for the __________ time in 1859, and has been keeping time for London ever since.", word: "ONE", answers: ["first"] }
+            ]
+          },
+          {
+            title: "PDF 2. The Alhambra",
+            tags: ["PDF", "regional 2026", "perfect"],
+            items: [
+              { n: 19, text: "The Alhambra is a stunning palace and fortress complex located in Granada, Spain. It __________ in the mid-13th century by the Nasrid dynasty.", word: "FOUND", answers: ["was founded"] },
+              { n: 20, text: "Since then, the complex __________ a lot due to renovations and restorations.", word: "CHANGE", answers: ["has changed"] },
+              { n: 21, text: "The construction of the Alhambra __________ the golden age of Islamic art in Spain.", word: "SEE", answers: ["saw"] },
+              { n: 22, text: "The __________ restoration projects use modern technologies to preserve the original decorations.", word: "LATE", answers: ["latest"] },
+              { n: 23, text: "The Nasrid sultans __________ the palace to be a paradise on earth, with gardens and fountains everywhere.", word: "BUILD", answers: ["would build", "built"] },
+              { n: 24, text: "Nowadays, thousands of souvenirs with images of the Alhambra __________ in local shops every day.", word: "SELL", answers: ["are sold"] }
+            ]
+          },
+          {
+            title: "PDF 3. Athens and the Parthenon",
+            tags: ["PDF", "regional 2026", "passive"],
+            items: [
+              { n: 19, text: "Athens is one of the oldest cities in the world. It __________ over 3,000 years ago and has been continuously inhabited ever since.", word: "FOUND", answers: ["was founded"] },
+              { n: 20, text: "The city __________ a lot over the centuries, but it still preserves its ancient charm.", word: "CHANGE", answers: ["has changed"] },
+              { n: 21, text: "The construction of the Parthenon, the famous temple dedicated to Athena, __________ about 15 years, from 447 to 432 BC.", word: "TAKE", answers: ["took"] },
+              { n: 22, text: "The temple __________ to the Acropolis, the highest point of the city, and can be seen from many areas of Athens.", word: "CONNECT", answers: ["is connected"] },
+              { n: 23, text: "Nowadays, many souvenirs and replicas of ancient artifacts __________ in local workshops near the Acropolis Museum.", word: "PRODUCE", answers: ["are produced"] },
+              { n: 24, text: "Thousands of tourists from all over the world come to Athens, __________ forward to exploring the ancient ruins and learning about Greek mythology.", word: "LOOK", answers: ["looking"] }
+            ]
+          },
+          {
+            title: "PDF 4. Giant's Causeway",
+            tags: ["PDF", "regional 2026", "passive"],
+            items: [
+              { n: 19, text: "The Giant's Causeway is a famous natural wonder located on the northern coast of Northern Ireland. It __________ by thousands of tourists every year.", word: "VISIT", answers: ["is visited"] },
+              { n: 20, text: "According to an old legend, this amazing place __________ by the giant Finn McCool.", word: "CREATE", answers: ["was created"] },
+              { n: 21, text: "The story says that Finn __________ huge stones into the sea to build a path to Scotland.", word: "THROW", answers: ["threw"] },
+              { n: 22, text: "His rival, the Scottish giant Benandonner, __________ to Ireland because he was afraid of Finn.", word: "GO", answers: ["did not go", "didn't go"] },
+              { n: 23, text: "The causeway __________ a UNESCO World Heritage Site since 1986.", word: "BE", answers: ["has been"] },
+              { n: 24, text: "The Giant's Causeway, with its unique hexagonal columns, presents __________ as a true wonder of nature.", word: "ONE", answers: ["itself"] }
+            ]
+          },
+          {
+            title: "PDF 5. Rome - The Eternal City",
+            tags: ["PDF", "regional 2026", "modal"],
+            items: [
+              { n: 19, text: "Rome __________ has a history spanning over 2,800 years.", word: "ONESELF", answers: ["itself"] },
+              { n: 20, text: "The Colosseum, the largest amphitheatre ever built, __________ in AD 70-80 under the Flavian emperors.", word: "BUILD", answers: ["was built"] },
+              { n: 21, text: "Rome __________ the capital of the Roman Empire, which at its height controlled much of Europe, North Africa, and the Middle East.", word: "BECOME", answers: ["became"] },
+              { n: 22, text: "Citizens __________ walk through the Forum and exchange news in ancient times.", word: "CAN", answers: ["could"] },
+              { n: 23, text: "Today, Rome offers some of the __________ Italian cuisine in the world, from traditional pasta dishes to authentic gelato.", word: "GOOD", answers: ["best"] },
+              { n: 24, text: "The Vatican Museums __________ a major tourist attraction for decades, housing priceless works of art.", word: "BE", answers: ["have been"] }
+            ]
+          },
+          {
+            title: "PDF 6. The Eiffel Tower",
+            tags: ["PDF", "regional 2026", "5 tasks"],
+            items: [
+              { n: 19, text: "The Eiffel Tower is one of the most famous landmarks in Europe. It __________ in 1889 for the World's Fair in Paris.", word: "FOUND", answers: ["was founded"] },
+              { n: 20, text: "Since its construction, the tower __________ a symbol of France and romance worldwide.", word: "BE", answers: ["has been"] },
+              { n: 21, text: "At 330 metres tall, it was the __________ man-made structure in the world until 1930.", word: "BIG", answers: ["biggest"] },
+              { n: 22, text: "The tower __________ into three levels, each offering spectacular views of the city.", word: "DIVIDE", answers: ["is divided"] },
+              { n: 23, text: "Thousands of tourists visit the Eiffel Tower every day, __________ forward to taking unforgettable photos from its observation decks.", word: "LOOK", answers: ["looking"] }
+            ]
+          }
+        ]
+      },
+      word: {
+        label: "Словообразование 25-29",
+        intro: "Сложные суффиксы, отрицательные приставки, части речи, варианты с -ing/-ed, -tion/-sion/-ment/-ity, person nouns и adverbs.",
+        type: "input",
+        sets: [
+          {
+            title: "Вариант 1. Online learning",
+            tags: ["-ity", "-ment", "adverbs"],
+            items: [
+              { n: 25, text: "The teacher explained the rule so __________ that even the weakest students understood it.", word: "CLEAR", answers: ["clearly"] },
+              { n: 26, text: "Online lessons require a lot of __________ from both teachers and students.", word: "ORGANISE", answers: ["organisation", "organization"] },
+              { n: 27, text: "A short video can be a useful __________ before a difficult topic.", word: "INTRODUCE", answers: ["introduction"] },
+              { n: 28, text: "The platform stores each learner's __________ in a personal profile.", word: "ACTIVE", answers: ["activity"] },
+              { n: 29, text: "A good task should be challenging but not completely __________.", word: "POSSIBLE", answers: ["impossible"] }
+            ]
+          },
+          {
+            title: "Вариант 2. National parks",
+            tags: ["environment", "person noun", "adjective"],
+            items: [
+              { n: 25, text: "The park is famous for its __________ of rare birds.", word: "PROTECT", answers: ["protection"] },
+              { n: 26, text: "Visitors are asked to behave __________ and keep to the marked paths.", word: "RESPONSIBLE", answers: ["responsibly"] },
+              { n: 27, text: "A team of __________ studies the animals every summer.", word: "RESEARCH", answers: ["researchers"] },
+              { n: 28, text: "The guide gave us a very __________ explanation of the forest ecosystem.", word: "SCIENCE", answers: ["scientific"] },
+              { n: 29, text: "Some species are still in __________ because of climate change.", word: "DANGEROUS", answers: ["danger"] }
+            ]
+          },
+          {
+            title: "Вариант 3. City transport",
+            tags: ["-able", "-ence", "negative prefix"],
+            items: [
+              { n: 25, text: "The new bus route made the museum more __________ for tourists.", word: "ACCESS", answers: ["accessible"] },
+              { n: 26, text: "Many passengers complained about the __________ of reliable information.", word: "ABSENT", answers: ["absence"] },
+              { n: 27, text: "The timetable is now checked __________ to avoid mistakes.", word: "REGULAR", answers: ["regularly"] },
+              { n: 28, text: "Travelling without a ticket is __________ and may lead to a fine.", word: "LEGAL", answers: ["illegal"] },
+              { n: 29, text: "The city wants to reduce traffic __________ in the centre.", word: "POLLUTE", answers: ["pollution"] }
+            ]
+          },
+          {
+            title: "Вариант 4. A young inventor",
+            tags: ["person noun", "-ful", "-ment"],
+            items: [
+              { n: 25, text: "The young __________ created a device that helps people save water.", word: "INVENT", answers: ["inventor"] },
+              { n: 26, text: "Her first model was not very __________, but it attracted attention.", word: "SUCCESS", answers: ["successful"] },
+              { n: 27, text: "After several months of __________, the device became much smaller.", word: "DEVELOP", answers: ["development"] },
+              { n: 28, text: "The judges were impressed by the __________ of the idea.", word: "ORIGINAL", answers: ["originality"] },
+              { n: 29, text: "The invention could be __________ useful in dry regions.", word: "EXTREME", answers: ["extremely"] }
+            ]
+          },
+          {
+            title: "Вариант 5. Reading habits",
+            tags: ["abstract nouns", "-ive", "-ly"],
+            items: [
+              { n: 25, text: "Regular reading improves __________ and helps students write better.", word: "IMAGINE", answers: ["imagination"] },
+              { n: 26, text: "A good detective story keeps the reader in __________ until the last page.", word: "SUSPEND", answers: ["suspense"] },
+              { n: 27, text: "The ending was so __________ that nobody expected it.", word: "SURPRISE", answers: ["surprising"] },
+              { n: 28, text: "Teachers often choose books that are both entertaining and __________.", word: "INFORM", answers: ["informative"] },
+              { n: 29, text: "The library assistant spoke __________ to the children.", word: "KIND", answers: ["kindly"] }
+            ]
+          },
+          {
+            title: "Вариант 6. Health and sport",
+            tags: ["-ness", "-ance", "negative adjective"],
+            items: [
+              { n: 25, text: "Daily exercise can improve both strength and __________.", word: "FIT", answers: ["fitness"] },
+              { n: 26, text: "The coach explained the __________ of warming up before training.", word: "IMPORTANT", answers: ["importance"] },
+              { n: 27, text: "Skipping sleep before a competition is __________.", word: "WISE", answers: ["unwise"] },
+              { n: 28, text: "A balanced diet is __________ connected with good performance.", word: "DIRECT", answers: ["directly"] },
+              { n: 29, text: "The team's __________ changed after a series of victories.", word: "CONFIDENT", answers: ["confidence"] }
+            ]
+          },
+          {
+            title: "Вариант 7. Space research",
+            tags: ["-tion", "adjective", "person noun"],
+            items: [
+              { n: 25, text: "Space __________ has changed our understanding of the universe.", word: "EXPLORE", answers: ["exploration"] },
+              { n: 26, text: "The mission was carefully planned by experienced __________.", word: "SCIENCE", answers: ["scientists"] },
+              { n: 27, text: "The first images from the telescope were absolutely __________.", word: "IMPRESS", answers: ["impressive"] },
+              { n: 28, text: "The equipment must work __________ in extremely low temperatures.", word: "RELIABLE", answers: ["reliably"] },
+              { n: 29, text: "A small technical __________ can delay the whole launch.", word: "FAIL", answers: ["failure"] }
+            ]
+          },
+          {
+            title: "Вариант 8. Volunteering",
+            tags: ["-ment", "-ive", "adverb"],
+            items: [
+              { n: 25, text: "Volunteering gives teenagers a sense of __________.", word: "ACHIEVE", answers: ["achievement"] },
+              { n: 26, text: "Many charities depend on the __________ of local people.", word: "GENEROUS", answers: ["generosity"] },
+              { n: 27, text: "The project was __________ because it helped both animals and people.", word: "VALUE", answers: ["valuable"] },
+              { n: 28, text: "The organisers spoke __________ about the new shelter.", word: "ENTHUSIASTIC", answers: ["enthusiastically"] },
+              { n: 29, text: "For some students, the experience was truly __________.", word: "FORGET", answers: ["unforgettable"] }
+            ]
+          }
+        ]
+      },
+      choice: {
+        label: "Лексика и грамматика 30-36",
+        intro: "Выбор из четырёх: collocations, phrasal verbs, linkers, prepositions, confusables, verbs with close meanings. Варианты перемешиваются.",
+        type: "choice",
+        sets: [
+          {
+            title: "Вариант 1. A new habit",
+            tags: ["keep/make/take", "linkers", "prepositions"],
+            items: [
+              { n: 30, text: "Mia decided to __________ a diary of everything she read during the month.", options: ["keep", "make", "hold", "do"], answer: "keep" },
+              { n: 31, text: "At first, she could __________ remember the titles after a few days.", options: ["hardly", "nearly", "closely", "deeply"], answer: "hardly" },
+              { n: 32, text: "Her teacher advised her to pay attention __________ the writer's choice of words.", options: ["to", "for", "on", "at"], answer: "to" },
+              { n: 33, text: "Mia did not enjoy long descriptions. __________, she liked the plot.", options: ["However", "Although", "Therefore", "Moreover"], answer: "However" },
+              { n: 34, text: "By the end of the project, she had __________ progress in analysing texts.", options: ["made", "done", "taken", "held"], answer: "made" },
+              { n: 35, text: "She also learnt to __________ between facts and opinions.", options: ["distinguish", "divide", "separate", "differ"], answer: "distinguish" },
+              { n: 36, text: "The habit turned __________ to be more useful than she had expected.", options: ["out", "off", "up", "over"], answer: "out" }
+            ]
+          },
+          {
+            title: "Вариант 2. A lost passport",
+            tags: ["say/tell/speak", "formal verbs", "phrasal verbs"],
+            items: [
+              { n: 30, text: "When Ben arrived at the airport, he __________ that his passport was missing.", options: ["realised", "recognised", "reminded", "regarded"], answer: "realised" },
+              { n: 31, text: "He tried to __________ calm, although the flight was leaving soon.", options: ["stay", "hold", "save", "support"], answer: "stay" },
+              { n: 32, text: "The assistant asked him to __________ exactly where he had last seen it.", options: ["say", "tell", "speak", "talk"], answer: "say" },
+              { n: 33, text: "Ben __________ his backpack three times before he found the passport.", options: ["went through", "looked after", "came across", "turned down"], answer: "went through" },
+              { n: 34, text: "It had slipped __________ a guidebook and a folder of tickets.", options: ["between", "among", "through", "across"], answer: "between" },
+              { n: 35, text: "The assistant was polite and did not __________ him for panicking.", options: ["blame", "accuse", "charge", "criticise"], answer: "blame" },
+              { n: 36, text: "Ben promised himself never to leave important documents __________ again.", options: ["behind", "away", "out", "apart"], answer: "behind" }
+            ]
+          },
+          {
+            title: "Вариант 3. The school debate",
+            tags: ["argue/discuss", "linkers", "adjectives"],
+            items: [
+              { n: 30, text: "The class was asked to __________ whether school uniforms should be compulsory.", options: ["discuss", "argue", "quarrel", "claim"], answer: "discuss" },
+              { n: 31, text: "Some students were __________ that uniforms saved time in the morning.", options: ["convinced", "confused", "concerned", "complained"], answer: "convinced" },
+              { n: 32, text: "Others objected __________ the idea because they wanted more freedom.", options: ["to", "for", "against", "on"], answer: "to" },
+              { n: 33, text: "The strongest speaker did not read from notes; he __________ his point clearly.", options: ["made", "did", "held", "took"], answer: "made" },
+              { n: 34, text: "His opponent, __________, used statistics from a student survey.", options: ["however", "therefore", "otherwise", "although"], answer: "however" },
+              { n: 35, text: "The teacher asked everyone to __________ their final opinion in one sentence.", options: ["state", "tell", "announce", "speak"], answer: "state" },
+              { n: 36, text: "The debate helped students see the issue from a different __________.", options: ["angle", "corner", "side", "edge"], answer: "angle" }
+            ]
+          },
+          {
+            title: "Вариант 4. Weather warning",
+            tags: ["linkers", "adverbs", "set phrases"],
+            items: [
+              { n: 30, text: "The weather service __________ a warning before the storm reached the coast.", options: ["issued", "published", "printed", "delivered"], answer: "issued" },
+              { n: 31, text: "People were advised to stay indoors __________ it was absolutely necessary to travel.", options: ["unless", "although", "however", "despite"], answer: "unless" },
+              { n: 32, text: "The wind was so strong that it __________ damaged several roofs.", options: ["badly", "hardly", "closely", "deeply"], answer: "badly" },
+              { n: 33, text: "Emergency services had to __________ with dozens of calls at once.", options: ["deal", "manage", "control", "handle"], answer: "deal" },
+              { n: 34, text: "Several roads were closed __________ flooding.", options: ["due to", "because", "since", "as"], answer: "due to" },
+              { n: 35, text: "By evening, the situation was __________ control.", options: ["under", "below", "beneath", "inside"], answer: "under" },
+              { n: 36, text: "Residents were grateful to the volunteers who __________ help so quickly.", options: ["offered", "suggested", "proposed", "invited"], answer: "offered" }
+            ]
+          },
+          {
+            title: "Вариант 5. A music festival",
+            tags: ["attend/take part", "phrasal verbs", "collocations"],
+            items: [
+              { n: 30, text: "Thousands of people __________ the open-air music festival every summer.", options: ["attend", "visit", "arrive", "assist"], answer: "attend" },
+              { n: 31, text: "The organisers __________ great care to make the event safe.", options: ["take", "make", "do", "hold"], answer: "take" },
+              { n: 32, text: "Local bands are given a chance to __________ in front of a large audience.", options: ["perform", "act", "play", "present"], answer: "perform" },
+              { n: 33, text: "This year the main concert was put __________ because of heavy rain.", options: ["off", "out", "up", "down"], answer: "off" },
+              { n: 34, text: "The announcement was made __________ enough for everyone to hear.", options: ["loudly", "aloud", "loud", "allowed"], answer: "loudly" },
+              { n: 35, text: "Some fans were disappointed, __________ they understood the decision.", options: ["but", "therefore", "moreover", "otherwise"], answer: "but" },
+              { n: 36, text: "The festival finally took __________ the following weekend.", options: ["place", "part", "time", "turn"], answer: "place" }
+            ]
+          },
+          {
+            title: "Вариант 6. A job interview",
+            tags: ["confusables", "formal style", "prepositions"],
+            items: [
+              { n: 30, text: "Nora applied __________ a summer job at a travel agency.", options: ["for", "to", "on", "at"], answer: "for" },
+              { n: 31, text: "She was asked to __________ her previous work experience.", options: ["describe", "explain", "say", "tell"], answer: "describe" },
+              { n: 32, text: "The interviewer wanted to know whether she could __________ pressure.", options: ["handle", "carry", "support", "hold"], answer: "handle" },
+              { n: 33, text: "Nora gave a clear __________ of why she wanted the job.", options: ["explanation", "excuse", "reason", "cause"], answer: "explanation" },
+              { n: 34, text: "She was careful not to __________ her abilities.", options: ["exaggerate", "increase", "expand", "extend"], answer: "exaggerate" },
+              { n: 35, text: "Two days later the company __________ her the position.", options: ["offered", "suggested", "proposed", "advised"], answer: "offered" },
+              { n: 36, text: "Nora accepted it __________ hesitation.", options: ["without", "besides", "against", "except"], answer: "without" }
+            ]
+          },
+          {
+            title: "Вариант 7. An old house",
+            tags: ["look/seem/appear", "phrasal verbs", "prepositions"],
+            items: [
+              { n: 30, text: "The house looked __________ from the outside, but it was warm inside.", options: ["shabby", "shy", "shallow", "sharp"], answer: "shabby" },
+              { n: 31, text: "The new owners decided to do it __________ before moving in.", options: ["up", "out", "over", "away"], answer: "up" },
+              { n: 32, text: "They wanted to __________ the old fireplace because it gave the room character.", options: ["keep", "hold", "save", "remain"], answer: "keep" },
+              { n: 33, text: "The kitchen was too __________ for a family of five.", options: ["cramped", "crowded", "narrowed", "limited"], answer: "cramped" },
+              { n: 34, text: "The builder suggested knocking __________ one of the walls.", options: ["down", "off", "away", "through"], answer: "down" },
+              { n: 35, text: "The family agreed __________ the plan after checking the cost.", options: ["to", "with", "on", "for"], answer: "to" },
+              { n: 36, text: "The renovation turned __________ to be more expensive than expected.", options: ["out", "over", "up", "in"], answer: "out" }
+            ]
+          },
+          {
+            title: "Вариант 8. A difficult choice",
+            tags: ["decision verbs", "linkers", "idioms"],
+            items: [
+              { n: 30, text: "Leo had to __________ between two universities.", options: ["choose", "select", "pick up", "elect"], answer: "choose" },
+              { n: 31, text: "The first one had a better reputation; the second was __________ to home.", options: ["closer", "nearer", "next", "nearest"], answer: "closer" },
+              { n: 32, text: "His parents did not try to __________ his decision.", options: ["influence", "affect", "impress", "impact"], answer: "influence" },
+              { n: 33, text: "They only asked him to take all the costs __________ account.", options: ["into", "in", "to", "on"], answer: "into" },
+              { n: 34, text: "Leo was in two __________ until he visited both campuses.", options: ["minds", "heads", "thoughts", "ideas"], answer: "minds" },
+              { n: 35, text: "The second university offered excellent facilities. __________, the first had stronger research links.", options: ["Nevertheless", "Although", "Otherwise", "Therefore"], answer: "Nevertheless" },
+              { n: 36, text: "In the end, Leo made __________ his mind.", options: ["up", "out", "off", "over"], answer: "up" }
+            ]
+          },
+          {
+            title: "Вариант 9. The local museum",
+            tags: ["verbs", "adjectives", "dependent prepositions"],
+            items: [
+              { n: 30, text: "The museum hopes to __________ more teenagers with its new exhibition.", options: ["attract", "appeal", "invite", "interest"], answer: "attract" },
+              { n: 31, text: "The exhibition is devoted __________ inventions that changed everyday life.", options: ["to", "for", "with", "on"], answer: "to" },
+              { n: 32, text: "Visitors can __________ old machines and see how they worked.", options: ["operate", "manage", "control", "drive"], answer: "operate" },
+              { n: 33, text: "Some objects are surprisingly __________ although they were made a century ago.", options: ["advanced", "forward", "former", "early"], answer: "advanced" },
+              { n: 34, text: "The museum staff __________ workshops for school groups every Friday.", options: ["run", "make", "hold on", "carry"], answer: "run" },
+              { n: 35, text: "The guide asked students not to __________ the glass cases.", options: ["touch", "contact", "press", "strike"], answer: "touch" },
+              { n: 36, text: "The tour ended __________ a short quiz.", options: ["with", "by", "from", "on"], answer: "with" }
+            ]
+          },
+          {
+            title: "Вариант 10. Social media",
+            tags: ["confusables", "linkers", "collocations"],
+            items: [
+              { n: 30, text: "Many teenagers use social media to __________ in touch with friends.", options: ["keep", "hold", "save", "take"], answer: "keep" },
+              { n: 31, text: "However, constant notifications can __________ concentration.", options: ["affect", "effect", "infect", "influence on"], answer: "affect" },
+              { n: 32, text: "A sensible user checks information before __________ it online.", options: ["sharing", "dividing", "spreading", "delivering"], answer: "sharing" },
+              { n: 33, text: "Some posts are created only to __________ attention.", options: ["attract", "appeal", "draw on", "invite"], answer: "attract" },
+              { n: 34, text: "If a message sounds too shocking, it may __________ out to be false.", options: ["turn", "make", "come", "set"], answer: "turn" },
+              { n: 35, text: "Schools teach students to be aware __________ online risks.", options: ["of", "about", "with", "to"], answer: "of" },
+              { n: 36, text: "Digital skills are important; __________, they do not replace critical thinking.", options: ["nevertheless", "therefore", "moreover", "otherwise"], answer: "nevertheless" }
+            ]
+          }
+        ]
+      },
+      traps: {
+        label: "Ловушки 19-36",
+        intro: "Отдельная вкладка с тем, на чём чаще всего теряют баллы: похожие слова, предлоги, linkers, phrasal verbs, словообразовательные пары и грамматические сигналы.",
+        type: "choice",
+        sets: [
+          {
+            title: "Ловушка 1. Say, tell, speak, talk",
+            tags: ["confusables"],
+            items: [
+              { n: 1, text: "Could you __________ me the truth?", options: ["tell", "say", "speak", "talk"], answer: "tell" },
+              { n: 2, text: "The article __________ that teenagers need more sleep.", options: ["says", "tells", "speaks", "talks"], answer: "says" },
+              { n: 3, text: "We need to __________ about the plan before Friday.", options: ["talk", "tell", "say", "speak"], answer: "talk" },
+              { n: 4, text: "The guide can __________ three foreign languages.", options: ["speak", "say", "tell", "talk"], answer: "speak" }
+            ]
+          },
+          {
+            title: "Ловушка 2. Linkers",
+            tags: ["however", "although", "therefore"],
+            items: [
+              { n: 1, text: "__________ it was raining, the match was not cancelled.", options: ["Although", "However", "Therefore", "Moreover"], answer: "Although" },
+              { n: 2, text: "It was raining. __________, the match was not cancelled.", options: ["However", "Although", "Therefore", "Otherwise"], answer: "However" },
+              { n: 3, text: "The road was blocked; __________, we had to take another route.", options: ["therefore", "although", "nevertheless", "moreover"], answer: "therefore" },
+              { n: 4, text: "Take a map; __________, you may get lost.", options: ["otherwise", "therefore", "however", "although"], answer: "otherwise" }
+            ]
+          },
+          {
+            title: "Ловушка 3. Dependent prepositions",
+            tags: ["to", "of", "for", "with"],
+            items: [
+              { n: 1, text: "She is responsible __________ the final report.", options: ["for", "of", "to", "with"], answer: "for" },
+              { n: 2, text: "The lecture was devoted __________ climate change.", options: ["to", "for", "on", "about"], answer: "to" },
+              { n: 3, text: "Students should be aware __________ common exam traps.", options: ["of", "about", "with", "from"], answer: "of" },
+              { n: 4, text: "Many people object __________ the new rule.", options: ["to", "against", "on", "for"], answer: "to" }
+            ]
+          },
+          {
+            title: "Ловушка 4. Make, do, take, keep",
+            tags: ["collocations"],
+            items: [
+              { n: 1, text: "The student __________ several mistakes in the test.", options: ["made", "did", "took", "kept"], answer: "made" },
+              { n: 2, text: "Please __________ your best in the speaking task.", options: ["do", "make", "take", "hold"], answer: "do" },
+              { n: 3, text: "The company will __________ measures to improve safety.", options: ["take", "make", "do", "keep"], answer: "take" },
+              { n: 4, text: "Try to __________ calm during the exam.", options: ["keep", "make", "hold", "take"], answer: "keep" }
+            ]
+          },
+          {
+            title: "Ловушка 5. Word formation",
+            tags: ["suffixes"],
+            items: [
+              { n: 1, text: "The most natural noun from DECIDE is __________.", options: ["decision", "decisement", "deciding", "decisive"], answer: "decision" },
+              { n: 2, text: "The adjective from RELY is __________.", options: ["reliable", "relianty", "reliably", "reliance"], answer: "reliable" },
+              { n: 3, text: "The negative adjective from POSSIBLE is __________.", options: ["impossible", "unpossible", "dispossible", "inpossible"], answer: "impossible" },
+              { n: 4, text: "The person noun from INVENT is __________.", options: ["inventor", "invention", "inventive", "inventing"], answer: "inventor" }
+            ]
+          },
+          {
+            title: "Ловушка 6. Phrasal verbs",
+            tags: ["turn", "put", "look"],
+            items: [
+              { n: 1, text: "The concert was put __________ because of the storm.", options: ["off", "up", "out", "away"], answer: "off" },
+              { n: 2, text: "The story turned __________ to be true.", options: ["out", "off", "over", "down"], answer: "out" },
+              { n: 3, text: "I came __________ an old photo while cleaning my desk.", options: ["across", "through", "over", "into"], answer: "across" },
+              { n: 4, text: "Please look __________ the text and find the key phrase.", options: ["through", "after", "up", "for"], answer: "through" }
+            ]
+          }
+        ]
+      }
+    };
+
+    const state = { tab: "grammar", index: 0, shuffled: new Map() };
+    const progressKey = "ege-19-36-progress-v1";
+    const progress = JSON.parse(localStorage.getItem(progressKey) || "{}");
+
+    const tabs = document.querySelectorAll(".tab");
+    const cards = document.getElementById("cards");
+    const trapCards = document.getElementById("trapCards");
+    const heading = document.getElementById("sectionHeading");
+    const sectionText = document.getElementById("sectionText");
+    const setCount = document.getElementById("setCount");
+    const itemCount = document.getElementById("itemCount");
+    const doneCount = document.getElementById("doneCount");
+    const avgScore = document.getElementById("avgScore");
+    const cardsTitle = document.getElementById("cardsTitle");
+    const trainer = document.getElementById("trainer");
+    const trainerTitle = document.getElementById("trainerTitle");
+    const trainerSub = document.getElementById("trainerSub");
+    const taskList = document.getElementById("taskList");
+    const scoreLine = document.getElementById("scoreLine");
+
+    function normalise(value) {
+      return (value || "")
+        .toLowerCase()
+        .replace(/[’`]/g, "'")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderTextWithBlank(text, answer) {
+      const safeAnswer = escapeHtml(answer);
+      return escapeHtml(text).replaceAll(
+        "__________",
+        `<button type="button" class="blank-reveal" data-answer="${safeAnswer}">__________</button>`
+      );
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function saveProgress() {
+      localStorage.setItem(progressKey, JSON.stringify(progress));
+    }
+
+    function keyFor(tab, index) {
+      return `${tab}-${index}`;
+    }
+
+    function renderHome() {
+      const data = DATA[state.tab];
+      heading.textContent = data.label;
+      sectionText.textContent = data.intro;
+      cardsTitle.textContent = state.tab === "traps" ? "Выбери дрилл" : "Выбери вариант";
+
+      const totalItems = data.sets.reduce((sum, set) => sum + set.items.length, 0);
+      const entries = data.sets.map((_, i) => progress[keyFor(state.tab, i)]).filter(Boolean);
+      const avg = entries.length ? Math.round(entries.reduce((sum, item) => sum + item.score, 0) / entries.length) : 0;
+
+      setCount.textContent = data.sets.length;
+      itemCount.textContent = totalItems;
+      doneCount.textContent = entries.length;
+      avgScore.textContent = `${avg}%`;
+
+      trapCards.hidden = true;
+      cards.hidden = false;
+      cards.innerHTML = data.sets.map((set, index) => {
+        const p = progress[keyFor(state.tab, index)];
+        const score = p ? p.score : 0;
+        const tagHtml = set.tags.map(tag => `<span class="pill">${tag}</span>`).join("");
+        return `
+          <article class="card">
+            <div>
+              <h3>${set.title}</h3>
+              <div class="meta">${tagHtml}</div>
+            </div>
+            <div class="progress" aria-label="Результат"><span style="width:${score}%"></span></div>
+            <button class="btn primary" data-open="${index}">${p ? `Повторить: ${score}%` : "Начать"}</button>
+          </article>
+        `;
+      }).join("");
+
+      cards.querySelectorAll("[data-open]").forEach(btn => {
+        btn.addEventListener("click", () => openTrainer(Number(btn.dataset.open)));
+      });
+    }
+
+    function openTrainer(index) {
+      state.index = index;
+      scoreLine.textContent = "Готово к проверке";
+      trainer.classList.add("show");
+      renderTrainer();
+    }
+
+    function closeTrainer() {
+      trainer.classList.remove("show");
+      renderHome();
+    }
+
+    function renderTrainer() {
+      const data = DATA[state.tab];
+      const set = data.sets[state.index];
+      trainerTitle.textContent = set.title;
+      trainerSub.textContent = `${data.label} • ${set.items.length} заданий`;
+      scoreLine.textContent = "Готово к проверке";
+
+      const shuffledKey = keyFor(state.tab, state.index);
+      if (data.type === "choice" && !state.shuffled.has(shuffledKey)) {
+        state.shuffled.set(shuffledKey, set.items.map(item => shuffle(item.options)));
+      }
+      const choices = state.shuffled.get(shuffledKey);
+
+      taskList.innerHTML = set.items.map((item, idx) => {
+        if (data.type === "choice") {
+          const buttons = choices[idx].map(option => `<button class="choice" data-choice="${option}">${option}</button>`).join("");
+          return `
+            <article class="task" data-answer="${item.answer}" data-idx="${idx}">
+              <div class="num">${item.n}</div>
+              <div>
+                <div class="task-text">${renderTextWithBlank(item.text, item.answer)}</div>
+                <div class="choices">${buttons}</div>
+                <div class="feedback"></div>
+              </div>
+            </article>
+          `;
+        }
+        return `
+          <article class="task" data-answers="${item.answers.join("||")}" data-idx="${idx}">
+            <div class="num">${item.n}</div>
+            <div>
+              <div class="task-text">${renderTextWithBlank(item.text, item.answers[0])}<span class="word">${item.word}</span></div>
+              <div class="feedback"></div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      taskList.querySelectorAll(".choice").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const task = btn.closest(".task");
+          task.querySelectorAll(".choice").forEach(choice => choice.classList.remove("selected"));
+          btn.classList.add("selected");
+          task.classList.remove("checked", "correct", "wrong");
+        });
+      });
+
+      taskList.querySelectorAll(".blank-reveal").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.textContent = btn.dataset.answer;
+          btn.classList.add("revealed");
+        });
+      });
+
+    }
+
+    function checkAnswers() {
+      const data = DATA[state.tab];
+      const tasks = [...taskList.querySelectorAll(".task")];
+      let correct = 0;
+
+      tasks.forEach(task => {
+        task.classList.add("checked");
+        task.classList.remove("correct", "wrong");
+        const feedback = task.querySelector(".feedback");
+
+        if (data.type === "choice") {
+          const selected = task.querySelector(".choice.selected");
+          const answer = task.dataset.answer;
+          const isCorrect = selected && selected.dataset.choice === answer;
+          if (isCorrect) correct++;
+          task.classList.add(isCorrect ? "correct" : "wrong");
+          feedback.textContent = isCorrect ? "Верно" : `Правильно: ${answer}`;
+          return;
+        }
+
+        const blank = task.querySelector(".blank-reveal");
+        const isCorrect = blank && blank.classList.contains("revealed");
+        if (isCorrect) correct++;
+        task.classList.add(isCorrect ? "correct" : "wrong");
+        feedback.textContent = isCorrect ? "Ответ открыт" : "Нажми на пропуск, чтобы открыть ответ";
+      });
+
+      const score = Math.round(correct / tasks.length * 100);
+      scoreLine.textContent = `${correct}/${tasks.length} • ${score}%`;
+      progress[keyFor(state.tab, state.index)] = { score, correct, total: tasks.length, at: Date.now() };
+      saveProgress();
+    }
+
+    function clearAnswers() {
+      taskList.querySelectorAll(".choice").forEach(btn => btn.classList.remove("selected"));
+      taskList.querySelectorAll(".blank-reveal").forEach(btn => {
+        btn.textContent = "__________";
+        btn.classList.remove("revealed");
+      });
+      taskList.querySelectorAll(".task").forEach(task => task.classList.remove("checked", "correct", "wrong"));
+      scoreLine.textContent = "Готово к проверке";
+    }
+
+    function stepSet(direction) {
+      const total = DATA[state.tab].sets.length;
+      state.index = (state.index + direction + total) % total;
+      renderTrainer();
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(item => item.classList.toggle("active", item === tab));
+        state.tab = tab.dataset.tab;
+        state.index = 0;
+        renderHome();
+      });
+    });
+
+    document.getElementById("checkAnswers").addEventListener("click", checkAnswers);
+    document.getElementById("clearAnswers").addEventListener("click", clearAnswers);
+    document.getElementById("closeTrainer").addEventListener("click", closeTrainer);
+    document.getElementById("prevSet").addEventListener("click", () => stepSet(-1));
+    document.getElementById("nextSet").addEventListener("click", () => stepSet(1));
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      Object.keys(progress).forEach(key => delete progress[key]);
+      saveProgress();
+      renderHome();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && trainer.classList.contains("show")) closeTrainer();
+    });
+
+    renderHome();
+  </script>
+</body>
+</html>

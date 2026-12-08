@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Student Glossary Flashcards</title>
+<style>
+:root{
+  --bg:#eef7f8;
+  --panel:#ffffff;
+  --ink:#1f2a2e;
+  --muted:#64777d;
+  --line:#d4e6e9;
+  --accent:#00a6a6;
+  --accent2:#0e7c86;
+  --soft:#dff4f4;
+  --warn:#fff3d6;
+  --good:#d8f7e6;
+  --bad:#ffe1df;
+  --shadow:0 16px 40px rgba(24,74,83,.13);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:
+    radial-gradient(circle at top left,#d9fbf6 0,#eef7f8 35%,#f8fbfc 100%);
+  color:var(--ink);
+}
+.app{
+  max-width:1180px;
+  margin:0 auto;
+  padding:22px;
+}
+.hero{
+  background:linear-gradient(135deg,#fff 0%,#e7fbfb 100%);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"📚";
+  position:absolute;
+  right:28px;
+  top:12px;
+  font-size:82px;
+  opacity:.16;
+  transform:rotate(-9deg);
+}
+h1{
+  margin:0 0 6px;
+  font-size:clamp(24px,3vw,38px);
+  letter-spacing:-.04em;
+}
+.subtitle{
+  margin:0;
+  color:var(--muted);
+  max-width:850px;
+  line-height:1.45;
+  font-size:15px;
+}
+.notice{
+  margin-top:12px;
+  background:rgba(255,243,214,.75);
+  border:1px solid #f4d487;
+  border-radius:16px;
+  padding:10px 12px;
+  color:#6a510b;
+  font-size:13px;
+  max-width:880px;
+}
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:18px 0 14px;
+}
+button,.chip,select,input{
+  font-family:inherit;
+}
+button{
+  border:0;
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 14px;
+  cursor:pointer;
+  transition:.18s transform,.18s background,.18s border-color;
+  font-weight:700;
+}
+button:hover{transform:translateY(-1px);border-color:#a4d8dc}
+button.active,.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white;
+}
+button.ghost{
+  background:transparent;
+}
+button.small{
+  font-size:12px;
+  padding:7px 10px;
+  border-radius:11px;
+}
+.layout{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:16px;
+}
+.sidebar{
+  background:rgba(255,255,255,.8);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:14px;
+  box-shadow:0 8px 26px rgba(24,74,83,.08);
+  align-self:start;
+  position:sticky;
+  top:12px;
+}
+.sidebar h3{
+  font-size:14px;
+  margin:0 0 10px;
+}
+.search{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin-bottom:10px;
+  outline:none;
+  background:#fff;
+}
+select{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  outline:none;
+  background:#fff;
+  margin-bottom:12px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.stat{
+  background:var(--soft);
+  border-radius:15px;
+  padding:10px;
+  text-align:center;
+}
+.stat b{
+  display:block;
+  font-size:21px;
+}
+.stat span{
+  color:var(--muted);
+  font-size:12px;
+}
+.main{
+  min-height:600px;
+}
+.panel{
+  background:rgba(255,255,255,.88);
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  padding:18px;
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+.mode-title{
+  font-weight:900;
+  font-size:18px;
+  letter-spacing:-.02em;
+}
+.progress{
+  height:10px;
+  background:#e2eff1;
+  border-radius:999px;
+  overflow:hidden;
+  margin:12px 0 0;
+}
+.bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent),#38d2b7);
+  transition:.3s;
+}
+.flashwrap{
+  display:grid;
+  place-items:center;
+  padding:24px 10px;
+}
+.card{
+  width:min(680px,100%);
+  min-height:330px;
+  perspective:1200px;
+}
+.card-inner{
+  width:100%;
+  min-height:330px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:28px;
+  background:
+    linear-gradient(145deg,#fff 0%,#f8ffff 100%);
+  border:1px solid var(--line);
+  box-shadow:0 22px 45px rgba(24,74,83,.16);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:32px;
+}
+.back{transform:rotateY(180deg)}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--soft);
+  color:var(--accent2);
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+.big{
+  font-size:clamp(30px,4.7vw,56px);
+  font-weight:900;
+  letter-spacing:-.04em;
+  line-height:1.05;
+}
+.en{
+  color:#0c6f77;
+  font-size:clamp(25px,3.6vw,44px);
+}
+.note{
+  margin-top:18px;
+  color:var(--muted);
+  max-width:560px;
+  line-height:1.45;
+  font-size:14px;
+}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-top:18px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
+}
+.choice,.match-card,.glossary-row{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  cursor:pointer;
+  min-height:76px;
+  transition:.18s;
+}
+.choice:hover,.match-card:hover{
+  transform:translateY(-2px);
+  border-color:#90d5d9;
+}
+.choice.correct,.match-card.correct{
+  background:var(--good);
+  border-color:#7bd9a0;
+}
+.sound-mini{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:30px;
+  height:30px;
+  border-radius:10px;
+  margin-left:8px;
+  padding:0;
+  font-size:14px;
+  vertical-align:middle;
+}
+.sound-row{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+.choice.wrong,.match-card.wrong{
+  background:var(--bad);
+  border-color:#ffaaa4;
+}
+.quiz-question{
+  background:linear-gradient(135deg,#fff,#effbfb);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:22px;
+  margin-bottom:14px;
+}
+.quiz-question .ru{
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:-.03em;
+  margin-top:8px;
+}
+.feedback{
+  margin-top:12px;
+  padding:12px 14px;
+  border-radius:15px;
+  background:#f2fbfc;
+  border:1px solid var(--line);
+  color:var(--muted);
+}
+.typebox{
+  display:flex;
+  gap:8px;
+  margin-top:14px;
+}
+.typebox input{
+  flex:1;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  outline:none;
+  font-size:16px;
+}
+.match-area{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.match-col{
+  display:grid;
+  gap:10px;
+}
+.match-card{
+  min-height:64px;
+  display:flex;
+  align-items:center;
+}
+.match-card.selected{
+  background:#cff4f4;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(0,166,166,.13);
+}
+.table{
+  display:grid;
+  gap:8px;
+}
+.glossary-row{
+  cursor:default;
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:12px;
+  align-items:start;
+}
+.glossary-row strong{
+  font-size:16px;
+}
+.glossary-row span{
+  color:#0c6f77;
+  font-weight:800;
+}
+.glossary-row em{
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-style:normal;
+  font-size:12px;
+  line-height:1.35;
+}
+.footer{
+  margin:18px 0 4px;
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+}
+.hidden{display:none!important}
+.badge-row{
+  display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;
+}
+.chip{
+  display:inline-flex;
+  background:#fff;
+  border:1px solid var(--line);
+  padding:7px 9px;
+  border-radius:999px;
+  font-size:12px;
+  cursor:pointer;
+}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.deck-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:12px;
+  margin-top:14px;
+}
+.deck-card{
+  background:linear-gradient(145deg,#fff,#f0fbfb);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:18px;
+  cursor:pointer;
+  min-height:140px;
+  box-shadow:0 10px 24px rgba(24,74,83,.08);
+  transition:.18s;
+}
+.deck-card:hover{
+  transform:translateY(-3px);
+  border-color:#81d2d7;
+  box-shadow:0 16px 30px rgba(24,74,83,.13);
+}
+.deck-card.active-deck{
+  background:linear-gradient(145deg,#d9fbfb,#ffffff);
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(0,166,166,.12),0 16px 30px rgba(24,74,83,.13);
+}
+.deck-emoji{
+  font-size:32px;
+  margin-bottom:8px;
+}
+.deck-title{
+  font-weight:900;
+  font-size:18px;
+  letter-spacing:-.02em;
+  margin-bottom:5px;
+}
+.deck-count{
+  color:var(--accent2);
+  font-weight:800;
+  font-size:13px;
+}
+.deck-note{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.35;
+  margin-top:8px;
+}
+.study-path{
+  display:grid;
+  gap:8px;
+  margin-top:12px;
+}
+.study-step{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:10px 12px;
+  font-size:13px;
+}
+.step-num{
+  background:var(--accent);
+  color:#fff;
+  border-radius:50%;
+  min-width:24px;
+  height:24px;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:12px;
+}
+.current-deck-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#e5fbfb;
+  color:var(--accent2);
+  border:1px solid #bfeaed;
+  border-radius:999px;
+  padding:7px 11px;
+  font-size:12px;
+  font-weight:900;
+}
+
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .match-area{grid-template-columns:1fr}
+  .glossary-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="hero">
+    <h1>Student Glossary Flashcards 📚</h1>
+    <p class="subtitle">Quizlet-style trainer split into small category decks: documents, administration, places, classes, exams, coursework and student life. Learn 10–15 cards at a time, then mix everything.</p>
+    <div class="notice"><b>Teacher’s note:</b> some Russian student-life words are realia, not exact international equivalents. The trainer gives natural English options and context notes, not word-for-word calques.</div>
+  </section>
+
+  <div class="tabs" id="tabs">
+    <button class="active" data-mode="decks">Categories</button>
+    <button data-mode="flash">Flashcards</button>
+    <button data-mode="quiz">Choose</button>
+    <button data-mode="type">Type</button>
+    <button data-mode="match">Match</button>
+    <button data-mode="table">Glossary</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>Filter & progress</h3>
+      <input id="search" class="search" placeholder="Search: зачётка, rector..." />
+      <select id="category"></select>
+      <button class="primary" id="studyDeckBtn" style="width:100%;margin-bottom:10px">Study this category</button>
+      <button id="allDeckBtn" style="width:100%;margin-bottom:10px">Mix all categories</button>
+      <div class="badge-row">
+        <span class="chip on" id="sideRu">RU → EN</span>
+        <span class="chip" id="sideEn">EN → RU</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="total">0</b><span>cards</span></div>
+        <div class="stat"><b id="done">0</b><span>seen</span></div>
+        <div class="stat"><b id="score">0</b><span>score</span></div>
+        <div class="stat"><b id="streak">0</b><span>streak</span></div>
+      </div>
+      <div style="margin-top:12px;display:grid;gap:8px">
+        <button class="primary" id="shuffleBtn">Shuffle deck</button>
+        <button id="resetBtn">Reset progress</button>
+        <button id="exportBtn">Copy Wordwall list</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="panel">
+        <div class="toolbar">
+          <div class="mode-title" id="modeTitle">Flashcards</div>
+          <div>
+            <button class="small" id="speakEnBtn">🔊 Listen EN</button>
+            <button class="small" id="speakRuBtn">🔈 Listen RU</button>
+            <button class="small" id="autoBtn">Auto: off</button>
+            <button class="small" id="starBtn">★ Star</button>
+          </div>
+        </div>
+        <div id="content"></div>
+        <div class="progress"><div class="bar" id="bar"></div></div>
+      </section>
+      <div class="footer">Standalone HTML. No external images, fonts or audio files: speech uses the browser’s built-in voice engine.</div>
+    </main>
+  </div>
+</div>
+
+<script>
+const CARDS = [{"ru": "зачётка", "en": "a student record book / an academic record book", "note": "Russian-specific document. For an official list of grades, use an academic transcript.", "cat": "Documents & admissions", "accepted": ["a student record book", "a student record book / an academic record book", "academic record book", "an academic record book", "record book", "student record book"]}, {"ru": "электронная зачётка", "en": "an electronic student record book", "note": "Also: an electronic gradebook, depending on the university system.", "cat": "Documents & admissions", "accepted": ["an electronic student record book"]}, {"ru": "студенческий билет", "en": "a student ID / a student card", "note": "Student ID is very common. Student card is also natural.", "cat": "Documents & admissions", "accepted": ["a student card", "a student id", "a student id / a student card"]}, {"ru": "читательский билет", "en": "a library card", "note": "", "cat": "Documents & admissions", "accepted": ["a library card"]}, {"ru": "абитуриент", "en": "an applicant / a prospective student", "note": "Applicant = someone applying. Prospective student = someone considering or applying.", "cat": "Documents & admissions", "accepted": ["a prospective student", "an applicant", "an applicant / a prospective student"]}, {"ru": "приёмная комиссия", "en": "the admissions office / admissions committee", "note": "Admissions office is the place/department; admissions committee is the decision-making body.", "cat": "Documents & admissions", "accepted": ["admissions committee", "the admissions office", "the admissions office / admissions committee"]}, {"ru": "заявление на поступление", "en": "an application for admission", "note": "", "cat": "Documents & admissions", "accepted": ["an application for admission"]}, {"ru": "поступить в университет", "en": "to get into university / to be admitted to university", "note": "AmE often: get into college. Formal: be admitted to a university.", "cat": "Documents & admissions", "accepted": ["to be admitted to university", "to get into university", "to get into university / to be admitted to university"]}, {"ru": "платное обучение", "en": "fee-paying studies / tuition-based study", "note": "Often said as: I’m a fee-paying student.", "cat": "Documents & admissions", "accepted": ["fee-paying studies", "fee-paying studies / tuition-based study", "tuition-based study"]}, {"ru": "бюджетное место", "en": "a state-funded place / a government-funded place", "note": "Russian-specific. Avoid literal “budget place” in natural English.", "cat": "Documents & admissions", "accepted": ["a government-funded place", "a state-funded place", "a state-funded place / a government-funded place"]}, {"ru": "договорник", "en": "a fee-paying student", "note": "Informal Russian concept; say the meaning, not a literal translation.", "cat": "Documents & admissions", "accepted": ["a fee-paying student"]}, {"ru": "ректор", "en": "a rector / a university president / a vice-chancellor", "note": "Depends on country and institution. In Russia/Europe, rector is common; in the US, university president; in the UK, vice-chancellor is often the chief executive.", "cat": "People & administration", "accepted": ["a rector", "a rector / a university president / a vice-chancellor", "a university president", "a vice-chancellor", "rector", "university president", "vice chancellor", "vice-chancellor"]}, {"ru": "проректор", "en": "a vice-rector / a pro-rector", "note": "Context-dependent. In some systems: vice-president or deputy vice-chancellor.", "cat": "People & administration", "accepted": ["a pro-rector", "a vice-rector", "a vice-rector / a pro-rector"]}, {"ru": "декан", "en": "a dean", "note": "", "cat": "People & administration", "accepted": ["a dean", "dean"]}, {"ru": "замдекана", "en": "an associate dean / a deputy dean", "note": "Associate dean is common in the US; deputy dean is common in many international contexts.", "cat": "People & administration", "accepted": ["a deputy dean", "an associate dean", "an associate dean / a deputy dean"]}, {"ru": "деканат", "en": "the dean’s office", "note": "", "cat": "People & administration", "accepted": ["dean's office", "the dean's office", "the dean’s office"]}, {"ru": "кафедра", "en": "a department / an academic department", "note": "Department is usually the safest natural option.", "cat": "People & administration", "accepted": ["a department", "a department / an academic department", "an academic department"]}, {"ru": "завкафедры", "en": "the head of department", "note": "BrE: head of department. AmE also: department chair.", "cat": "People & administration", "accepted": ["department chair", "head of department", "the head of department"]}, {"ru": "куратор группы", "en": "an academic adviser / a group tutor", "note": "No perfect 1:1 equivalent; use the function in context.", "cat": "People & administration", "accepted": ["a group tutor", "an academic adviser", "an academic adviser / a group tutor"]}, {"ru": "староста", "en": "a class representative / a student representative", "note": "Group monitor is possible in some contexts, but class representative sounds more natural.", "cat": "People & administration", "accepted": ["a class representative", "a class representative / a student representative", "a student representative"]}, {"ru": "вахтёр", "en": "a security guard / a front desk attendant", "note": "Depends on what the person actually does.", "cat": "People & administration", "accepted": ["a front desk attendant", "a security guard", "a security guard / a front desk attendant"]}, {"ru": "преподаватель", "en": "a lecturer / an instructor / a teacher", "note": "Lecturer is common at university; instructor is common in AmE.", "cat": "People & administration", "accepted": ["a lecturer", "a lecturer / an instructor / a teacher", "a teacher", "an instructor"]}, {"ru": "аудитория", "en": "a classroom / a lecture room / a lecture hall", "note": "Lecture hall is usually a large room.", "cat": "Places", "accepted": ["a classroom", "a classroom / a lecture room / a lecture hall", "a lecture hall", "a lecture room"]}, {"ru": "лекционная аудитория", "en": "a lecture hall", "note": "", "cat": "Places", "accepted": ["a lecture hall"]}, {"ru": "главный корпус", "en": "the main building", "note": "", "cat": "Places", "accepted": ["the main building"]}, {"ru": "общежитие / общага", "en": "a dorm / a dormitory / a hall of residence", "note": "Dorm is common in AmE. Hall of residence is common in BrE.", "cat": "Places", "accepted": ["a dorm", "a dorm / a dormitory / a hall of residence", "a dormitory", "a hall of residence"]}, {"ru": "коменда / комендант общежития", "en": "a dorm supervisor / a residence manager", "note": "Residence manager sounds more formal.", "cat": "Places", "accepted": ["a dorm supervisor", "a dorm supervisor / a residence manager", "a residence manager"]}, {"ru": "столовая", "en": "a cafeteria / a canteen", "note": "Canteen is very natural in BrE; cafeteria is common internationally/AmE.", "cat": "Places", "accepted": ["a cafeteria", "a cafeteria / a canteen", "a canteen"]}, {"ru": "библиотека", "en": "a library", "note": "", "cat": "Places", "accepted": ["a library"]}, {"ru": "читальный зал", "en": "a reading room", "note": "", "cat": "Places", "accepted": ["a reading room"]}, {"ru": "пара", "en": "a class / a lecture / a seminar", "note": "Russian “пара” literally means a double period, but in natural English choose the type of class.", "cat": "Study routine", "accepted": ["a class", "a class / a lecture / a seminar", "a lecture", "a seminar"]}, {"ru": "ходить на пары", "en": "to attend classes", "note": "", "cat": "Study routine", "accepted": ["to attend classes"]}, {"ru": "окно между парами", "en": "a gap between classes / a long break", "note": "", "cat": "Study routine", "accepted": ["a gap between classes", "a gap between classes / a long break", "a long break"]}, {"ru": "расписание", "en": "a timetable / a schedule", "note": "BrE: timetable. AmE: schedule.", "cat": "Study routine", "accepted": ["a schedule", "a timetable", "a timetable / a schedule"]}, {"ru": "прогулять пару", "en": "to skip / cut / miss a class", "note": "Cut class is informal, especially AmE.", "cat": "Study routine", "accepted": ["cut", "miss a class", "to skip", "to skip / cut / miss a class"]}, {"ru": "писать конспект", "en": "to take notes", "note": "Not “write a conspect”.", "cat": "Study routine", "accepted": ["to take notes"]}, {"ru": "конспект", "en": "notes / lecture notes", "note": "", "cat": "Study routine", "accepted": ["lecture notes", "notes", "notes / lecture notes"]}, {"ru": "распечатки", "en": "handouts / printouts", "note": "Handouts = materials given by the teacher; printouts = printed pages.", "cat": "Study routine", "accepted": ["handouts", "handouts / printouts", "printouts"]}, {"ru": "семинар", "en": "a seminar", "note": "", "cat": "Study routine", "accepted": ["a seminar"]}, {"ru": "практическое занятие", "en": "a practical class / a practice session", "note": "", "cat": "Study routine", "accepted": ["a practical class", "a practical class / a practice session", "a practice session"]}, {"ru": "лабораторная работа", "en": "a lab / a lab assignment", "note": "", "cat": "Study routine", "accepted": ["a lab", "a lab / a lab assignment", "a lab assignment"]}, {"ru": "дедлайн", "en": "a deadline", "note": "", "cat": "Study routine", "accepted": ["a deadline"]}, {"ru": "сессия", "en": "an exam period / finals", "note": "Finals is especially common in AmE for final exams.", "cat": "Exams & assessment", "accepted": ["an exam period", "an exam period / finals", "finals"]}, {"ru": "зачёт", "en": "a pass/fail test / a pass", "note": "Russian “зачёт” may be a pass/fail assessment, not always an exam.", "cat": "Exams & assessment", "accepted": ["a pass", "a pass/fail test", "a pass/fail test / a pass"]}, {"ru": "незачёт", "en": "a fail / a failed pass/fail test", "note": "", "cat": "Exams & assessment", "accepted": ["a fail", "a fail / a failed pass/fail test", "a failed pass/fail test"]}, {"ru": "зачёт / незачёт", "en": "pass / fail", "note": "", "cat": "Exams & assessment", "accepted": ["fail", "pass", "pass / fail"]}, {"ru": "зачёт автоматом", "en": "an automatic pass / to get a pass automatically", "note": "Meaning: the teacher awards a pass based on coursework/attendance, without a separate final test.", "cat": "Exams & assessment", "accepted": ["an automatic pass", "an automatic pass / to get a pass automatically", "automatic pass", "get an automatic pass", "to get a pass automatically", "to get an automatic pass"]}, {"ru": "получить автомат", "en": "to get an automatic pass / to be exempt from the final test", "note": "Use “be exempt from the exam” when the student does not have to take it.", "cat": "Exams & assessment", "accepted": ["to be exempt from the final test", "to get an automatic pass", "to get an automatic pass / to be exempt from the final test"]}, {"ru": "экзамен", "en": "an exam / an examination", "note": "Exam is the everyday word; examination is more formal.", "cat": "Exams & assessment", "accepted": ["an exam", "an exam / an examination", "an examination"]}, {"ru": "пересдать экзамен", "en": "to retake an exam / to resit an exam", "note": "Retake is common in AmE; resit is common in BrE.", "cat": "Exams & assessment", "accepted": ["resit an exam", "retake an exam", "to resit an exam", "to retake an exam", "to retake an exam / to resit an exam"]}, {"ru": "пересдача", "en": "a retake / a resit", "note": "Resit is BrE.", "cat": "Exams & assessment", "accepted": ["a resit", "a retake", "a retake / a resit"]}, {"ru": "сдать экзамен", "en": "to pass an exam", "note": "Be careful: “to take an exam” = sit for it; “to pass” = succeed.", "cat": "Exams & assessment", "accepted": ["to pass an exam"]}, {"ru": "сдать на отлично", "en": "to pass with flying colours / to get an excellent mark", "note": "Flying colours is idiomatic.", "cat": "Exams & assessment", "accepted": ["to get an excellent mark", "to pass with flying colours", "to pass with flying colours / to get an excellent mark"]}, {"ru": "провалить экзамен", "en": "to fail / to flunk an exam", "note": "Flunk is informal.", "cat": "Exams & assessment", "accepted": ["to fail", "to fail / to flunk an exam", "to flunk an exam"]}, {"ru": "зубрить", "en": "to cram", "note": "", "cat": "Exams & assessment", "accepted": ["to cram"]}, {"ru": "шпаргалка", "en": "a cheat sheet / crib notes", "note": "Cheat sheet can be neutral in some contexts, but in exams it suggests cheating.", "cat": "Exams & assessment", "accepted": ["a cheat sheet", "a cheat sheet / crib notes", "crib notes"]}, {"ru": "тянуть билет", "en": "to pick a question / to draw an exam question", "note": "Russian oral exam format; “draw a ticket” may sound too literal unless explained.", "cat": "Exams & assessment", "accepted": ["to draw an exam question", "to pick a question", "to pick a question / to draw an exam question"]}, {"ru": "билет на экзамене", "en": "an exam question card / a set of exam questions", "note": "Use explanation rather than literal “ticket”.", "cat": "Exams & assessment", "accepted": ["a set of exam questions", "an exam question card", "an exam question card / a set of exam questions"]}, {"ru": "Он валит на экзамене.", "en": "He grills students with really tough questions.", "note": "Also: He goes really hard on everyone in exams. Avoid literal “he fails students”.", "cat": "Exams & assessment", "accepted": ["he grills students with really tough questions."]}, {"ru": "академическая задолженность", "en": "academic debt / failed coursework or exams to clear", "note": "Russian-specific. Explain it if speaking to foreigners.", "cat": "Exams & assessment", "accepted": ["academic debt", "academic debt / failed coursework or exams to clear", "failed coursework or exams to clear"]}, {"ru": "курсовая работа", "en": "a course paper / a term paper", "note": "Term paper is common in AmE. Course paper is understandable internationally.", "cat": "Papers & research", "accepted": ["a course paper", "a course paper / a term paper", "a term paper", "course paper", "term paper"]}, {"ru": "писать курсовую", "en": "to write a course paper / to write a term paper", "note": "", "cat": "Papers & research", "accepted": ["to write a course paper", "to write a course paper / to write a term paper", "to write a term paper"]}, {"ru": "предкурсовая работа / предкурсовое задание", "en": "a pre-course assignment / preparatory coursework", "note": "Not a fixed universal university term; translate by function/context.", "cat": "Papers & research", "accepted": ["a pre-course assignment", "a pre-course assignment / preparatory coursework", "pre-course assignment", "preparatory coursework"]}, {"ru": "прикрепить файл с курсовой", "en": "to attach the course paper file", "note": "", "cat": "Papers & research", "accepted": ["to attach the course paper file"]}, {"ru": "защитить курсовую", "en": "to defend a course paper", "note": "Natural when there is an oral defence.", "cat": "Papers & research", "accepted": ["to defend a course paper"]}, {"ru": "научный руководитель", "en": "a supervisor / an academic supervisor", "note": "For thesis/dissertation work, supervisor is natural.", "cat": "Papers & research", "accepted": ["a supervisor", "a supervisor / an academic supervisor", "an academic supervisor"]}, {"ru": "тема курсовой", "en": "a course paper topic / a term paper topic", "note": "", "cat": "Papers & research", "accepted": ["a course paper topic", "a course paper topic / a term paper topic", "a term paper topic"]}, {"ru": "список литературы", "en": "a reference list / bibliography", "note": "Reference list = works cited; bibliography can be broader.", "cat": "Papers & research", "accepted": ["a reference list", "a reference list / bibliography", "bibliography"]}, {"ru": "сноска", "en": "a footnote", "note": "", "cat": "Papers & research", "accepted": ["a footnote"]}, {"ru": "плагиат", "en": "plagiarism", "note": "", "cat": "Papers & research", "accepted": ["plagiarism"]}, {"ru": "проверка на плагиат", "en": "a plagiarism check", "note": "", "cat": "Papers & research", "accepted": ["a plagiarism check"]}, {"ru": "дипломная работа", "en": "a thesis / a dissertation / a final-year project", "note": "Usage varies by country and degree level.", "cat": "Papers & research", "accepted": ["a dissertation", "a final-year project", "a thesis", "a thesis / a dissertation / a final-year project"]}, {"ru": "диссертация", "en": "a dissertation / a thesis", "note": "In the US, dissertation is often doctoral; in the UK, thesis is often doctoral, but usage varies.", "cat": "Papers & research", "accepted": ["a dissertation", "a dissertation / a thesis", "a thesis"]}, {"ru": "Он учится в аспирантуре.", "en": "He is a PhD student / a doctoral student.", "note": "BrE also: postgraduate research student.", "cat": "Papers & research", "accepted": ["a doctoral student.", "he is a phd student", "he is a phd student / a doctoral student."]}, {"ru": "аспирантура", "en": "a PhD programme / doctoral studies", "note": "", "cat": "Papers & research", "accepted": ["a phd programme", "a phd programme / doctoral studies", "doctoral studies"]}, {"ru": "стипендия", "en": "a student allowance / a stipend / a scholarship", "note": "Scholarship can mean merit/need-based funding; stipend/allowance can mean regular payments.", "cat": "Student life", "accepted": ["a scholarship", "a stipend", "a student allowance", "a student allowance / a stipend / a scholarship"]}, {"ru": "Я получаю стипендию каждый месяц.", "en": "I get a small student allowance every month.", "note": "Also: I receive a monthly stipend.", "cat": "Student life", "accepted": ["i get a small student allowance every month."]}, {"ru": "проездной", "en": "a monthly pass / a travel pass", "note": "", "cat": "Student life", "accepted": ["a monthly pass", "a monthly pass / a travel pass", "a travel pass"]}, {"ru": "лапша быстрого приготовления", "en": "instant noodles", "note": "", "cat": "Student life", "accepted": ["instant noodles"]}, {"ru": "сосед по комнате", "en": "a roommate / a flatmate", "note": "Roommate = same room or shared accommodation; flatmate = same flat/apartment.", "cat": "Student life", "accepted": ["a flatmate", "a roommate", "a roommate / a flatmate"]}, {"ru": "уйти в академ", "en": "to take a leave of absence", "note": "Formal and natural.", "cat": "Student life", "accepted": ["take a leave of absence", "to take a leave of absence"]}, {"ru": "вернуться из академа", "en": "to return from a leave of absence", "note": "", "cat": "Student life", "accepted": ["to return from a leave of absence"]}, {"ru": "отчислить студента", "en": "to expel a student / to dismiss a student", "note": "Expel is clear and common.", "cat": "Student life", "accepted": ["to dismiss a student", "to expel a student", "to expel a student / to dismiss a student"]}, {"ru": "восстановиться в университете", "en": "to be reinstated at university / to return to university", "note": "Reinstated is formal.", "cat": "Student life", "accepted": ["to be reinstated at university", "to be reinstated at university / to return to university", "to return to university"]}, {"ru": "Положи лист в файлик.", "en": "Put the paper in a plastic sleeve.", "note": "", "cat": "Student life", "accepted": ["put the paper in a plastic sleeve."]}, {"ru": "флешка", "en": "a USB stick / a flash drive", "note": "USB stick is common in BrE; flash drive is common in AmE.", "cat": "Student life", "accepted": ["a flash drive", "a usb stick", "a usb stick / a flash drive"]}, {"ru": "одногруппник", "en": "a groupmate / a classmate", "note": "Groupmate is understandable in Russian university context; classmate is more universal.", "cat": "Student life", "accepted": ["a classmate", "a groupmate", "a groupmate / a classmate"]}, {"ru": "однокурсник", "en": "a coursemate / someone in my year", "note": "Coursemate is common in BrE; “in my year” is natural.", "cat": "Student life", "accepted": ["a coursemate", "a coursemate / someone in my year", "someone in my year"]}, {"ru": "он учится на моём потоке", "en": "He’s in the same year as me.", "note": "Also: He’s in my cohort.", "cat": "Student life", "accepted": ["he’s in the same year as me."]}, {"ru": "моя специализация — лингвистика", "en": "My major is linguistics.", "note": "AmE: major. BrE often: degree subject/specialism.", "cat": "Student life", "accepted": ["my major is linguistics."]}];
+let mode = 'decks';
+let deck = [...CARDS];
+let filtered = [...deck];
+let i = 0, seen = new Set(), score = 0, streak = 0;
+let direction = 'ru-en';
+let selectedDeck = 'All categories';
+let starred = new Set();
+let currentQuiz = null;
+let autoSpeak = false;
+let matchState = {left:null,right:null, solved:new Set()};
+
+const $ = (id)=>document.getElementById(id);
+const content = $('content');
+
+function norm(s){
+  return (s||'').toLowerCase()
+    .replace(/[’‘]/g,"'")
+    .replace(/^(a|an|the|to)\s+/,'')
+    .replace(/[.,!?;:()]/g,'')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function cats(){
+  return ['All categories', ...Array.from(new Set(CARDS.map(c=>c.cat)))];
+}
+function setup(){
+  $('category').innerHTML = cats().map(c=>`<option>${c}</option>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>{
+    b.onclick=()=>{activateTab(b.dataset.mode); mode=b.dataset.mode; i=0; render();}
+  });
+  $('search').oninput=applyFilters;
+  $('category').onchange=applyFilters;
+  $('shuffleBtn').onclick=()=>{shuffle(filtered); i=0; render();}
+  $('studyDeckBtn').onclick=()=>{selectedDeck=$('category').value; if(selectedDeck==='All categories') selectedDeck='All categories'; applyDeck(); mode='flash'; activateTab('flash');}
+  $('allDeckBtn').onclick=()=>{selectedDeck='All categories'; $('category').value='All categories'; applyDeck(); mode='decks'; activateTab('decks');}
+  $('resetBtn').onclick=()=>{seen.clear();score=0;streak=0;i=0;render();}
+  $('speakEnBtn').onclick=()=>speakText((current()?.en || '').split('/')[0].trim(), 'en-GB');
+  $('speakRuBtn').onclick=()=>speakText(current()?.ru || '', 'ru-RU');
+  $('autoBtn').onclick=()=>{autoSpeak=!autoSpeak; $('autoBtn').textContent = autoSpeak ? 'Auto: on' : 'Auto: off'; render();};
+  $('starBtn').onclick=()=>toggleStar();
+  $('exportBtn').onclick=copyWordwall;
+  $('sideRu').onclick=()=>{direction='ru-en';$('sideRu').classList.add('on');$('sideEn').classList.remove('on');render();}
+  $('sideEn').onclick=()=>{direction='en-ru';$('sideEn').classList.add('on');$('sideRu').classList.remove('on');render();}
+  render();
+}
+function activateTab(nextMode){
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active', x.dataset.mode===nextMode));
+}
+function applyDeck(){
+  const q=$('search').value.toLowerCase().trim();
+  filtered = deck.filter(c=>{
+    const hit = !q || (c.ru+' '+c.en+' '+c.note+' '+c.cat).toLowerCase().includes(q);
+    const okcat = selectedDeck==='All categories' || c.cat===selectedDeck;
+    return hit && okcat;
+  });
+  i=0; seen.clear(); streak=0; render();
+}
+function applyFilters(){
+  const q=$('search').value.toLowerCase().trim();
+  const cat=$('category').value;
+  selectedDeck = cat || 'All categories';
+  filtered = deck.filter(c=>{
+    const hit = !q || (c.ru+' '+c.en+' '+c.note+' '+c.cat).toLowerCase().includes(q);
+    const okcat = selectedDeck==='All categories' || c.cat===selectedDeck;
+    return hit && okcat;
+  });
+  i=0; render();
+}
+function shuffle(a){
+  for(let j=a.length-1;j>0;j--){
+    const k=Math.floor(Math.random()*(j+1));
+    [a[j],a[k]]=[a[k],a[j]];
+  }
+}
+function updateStats(){
+  $('total').textContent=filtered.length;
+  $('done').textContent=seen.size;
+  $('score').textContent=score;
+  $('streak').textContent=streak;
+  $('bar').style.width = filtered.length ? Math.min(100,Math.round((seen.size/filtered.length)*100))+'%' : '0%';
+}
+function current(){ return filtered[i] || null; }
+function esc(s){ return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function render(){
+  updateStats();
+  $('modeTitle').textContent = {decks:'Choose a category deck',flash:'Flashcards',quiz:'Choose the translation',type:'Type the answer',match:'Match pairs',table:'Full glossary'}[mode];
+  $('speakEnBtn').style.display = (mode==='table' || mode==='decks') ? 'none':'inline-block';
+  $('speakRuBtn').style.display = (mode==='table' || mode==='decks') ? 'none':'inline-block';
+  $('autoBtn').style.display = (mode==='table' || mode==='decks') ? 'none':'inline-block';
+  $('starBtn').style.display = mode==='flash' ? 'inline-block':'none';
+  if(mode==='decks') { renderDecks(); return; }
+  if(!filtered.length){content.innerHTML='<div class="feedback">No cards found. Try another search.</div>'; return;}
+  if(mode==='flash') renderFlash();
+  if(mode==='quiz') renderQuiz();
+  if(mode==='type') renderType();
+  if(mode==='match') renderMatch();
+  if(mode==='table') renderTable();
+}
+function cardFront(c){
+  return direction==='ru-en' ? c.ru : c.en;
+}
+function cardBack(c){
+  return direction==='ru-en' ? c.en : c.ru;
+}
+
+const deckMeta = {
+  'Documents & admissions': ['🪪','зачётка, student ID, applicant, admissions office, budget-funded place'],
+  'People & administration': ['🏛️','dean, rector, dean’s office, head of department, староста'],
+  'Places': ['🏫','lecture hall, main building, dorm, canteen, reading room'],
+  'Study routine': ['📝','пары, окно, skip class, notes, handouts, deadlines'],
+  'Exams & assessment': ['🎓','сессия, зачёт, автомат, пересдача, cram, cheat sheets'],
+  'Papers & research': ['📄','курсовая, thesis, supervisor, reference list, plagiarism'],
+  'Student life': ['☕','стипендия, общага, академ, проездной, instant noodles']
+};
+function renderDecks(){
+  const q=$('search').value.toLowerCase().trim();
+  const categories = Array.from(new Set(deck.map(c=>c.cat)));
+  const blocks = categories.map(cat=>{
+    const arr = deck.filter(c=>{
+      const hit = !q || (c.ru+' '+c.en+' '+c.note+' '+c.cat).toLowerCase().includes(q);
+      return c.cat===cat && hit;
+    });
+    if(!arr.length) return '';
+    const meta = deckMeta[cat] || ['📚',''];
+    return `<div class="deck-card ${selectedDeck===cat?'active-deck':''}" data-cat="${esc(cat)}">
+      <div class="deck-emoji">${meta[0]}</div>
+      <div class="deck-title">${esc(cat)}</div>
+      <div class="deck-count">${arr.length} cards</div>
+      <div class="deck-note">${esc(meta[1])}</div>
+    </div>`;
+  }).join('');
+  const allCount = deck.filter(c=>!q || (c.ru+' '+c.en+' '+c.note+' '+c.cat).toLowerCase().includes(q)).length;
+  content.innerHTML = `
+    <div class="feedback">
+      <span class="current-deck-pill">Current deck: ${esc(selectedDeck)}</span>
+      <div class="study-path">
+        <div class="study-step"><span class="step-num">1</span><div><b>Start with one category.</b> Learn 10–15 cards, not the whole mountain at once.</div></div>
+        <div class="study-step"><span class="step-num">2</span><div><b>Use Flashcards first.</b> Flip + listen. Then move to Choose and Type.</div></div>
+        <div class="study-step"><span class="step-num">3</span><div><b>Finish with Mix all.</b> Only after separate categories feel easy.</div></div>
+      </div>
+    </div>
+    <div class="deck-grid">
+      ${blocks}
+      <div class="deck-card ${selectedDeck==='All categories'?'active-deck':''}" data-cat="All categories">
+        <div class="deck-emoji">🌍</div>
+        <div class="deck-title">Mix all categories</div>
+        <div class="deck-count">${allCount} cards</div>
+        <div class="deck-note">Use this only for final revision, not for first learning.</div>
+      </div>
+    </div>`;
+  document.querySelectorAll('.deck-card').forEach(el=>{
+    el.onclick=()=>{
+      selectedDeck=el.dataset.cat;
+      $('category').value=selectedDeck;
+      applyDeck();
+      mode='flash';
+      activateTab('flash');
+    };
+  });
+}
+
+function renderFlash(){
+  const c=current(); seen.add(c.ru); updateStats();
+  const starredMark = starred.has(c.ru) ? '★ Starred' : '☆ Star';
+  $('starBtn').textContent = starredMark;
+  content.innerHTML = `
+    <div class="feedback"><span class="current-deck-pill">Deck: ${esc(selectedDeck)}</span> ${filtered.length <= 15 ? 'Small deck — perfect for one lesson.' : 'Large deck — better use categories first.'}</div>
+    <div class="flashwrap">
+      <div class="card" id="flipCard">
+        <div class="card-inner">
+          <div class="face front">
+            <div class="tag">${esc(c.cat)} · click to flip</div>
+            <div class="big">${esc(cardFront(c))}</div>
+            <div class="sound-row">
+              <button class="small card-sound" data-say="${esc(c.ru)}" data-lang="ru-RU">🔈 RU</button>
+              <button class="small card-sound" data-say="${esc(c.en.split('/')[0].trim())}" data-lang="en-GB">🔊 EN</button>
+            </div>
+            <div class="note">Think of the translation first. Then click the card.</div>
+          </div>
+          <div class="face back">
+            <div class="tag">Answer</div>
+            <div class="big en">${esc(cardBack(c))}</div>
+            <div class="sound-row">
+              <button class="small card-sound" data-say="${esc(c.ru)}" data-lang="ru-RU">🔈 RU</button>
+              <button class="small card-sound" data-say="${esc(c.en.split('/')[0].trim())}" data-lang="en-GB">🔊 EN</button>
+            </div>
+            ${c.note ? `<div class="note">${esc(c.note)}</div>`:''}
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="prev">← Previous</button>
+        <button class="primary" id="flip">Flip card</button>
+        <button id="next">Next →</button>
+      </div>
+    </div>`;
+  document.querySelectorAll('.card-sound').forEach(btn=>{
+    btn.onclick=(e)=>{e.stopPropagation(); speakText(btn.dataset.say, btn.dataset.lang);};
+  });
+  $('flipCard').onclick=()=>$('flipCard').classList.toggle('flipped');
+  $('flip').onclick=(e)=>{e.stopPropagation();$('flipCard').classList.toggle('flipped');}
+  $('prev').onclick=()=>{i=(i-1+filtered.length)%filtered.length;renderFlash();}
+  $('next').onclick=()=>{i=(i+1)%filtered.length;renderFlash();}
+  if(autoSpeak){ setTimeout(()=>speakText(c.en.split('/')[0].trim(), 'en-GB'), 250); }
+}
+function makeOptions(correct){
+  let opts=[correct];
+  const pool=filtered.filter(c=>c!==correct);
+  shuffle(pool);
+  opts=opts.concat(pool.slice(0,3));
+  shuffle(opts);
+  return opts;
+}
+function renderQuiz(){
+  const c=current();
+  currentQuiz = c;
+  const opts = makeOptions(c);
+  content.innerHTML = `
+    <div class="quiz-question">
+      <div class="tag">${esc(c.cat)}</div>
+      <div class="ru">${esc(cardFront(c))}</div>
+    </div>
+    <div class="grid">
+      ${opts.map(o=>`<div class="choice" data-ru="${esc(o.ru)}">${esc(cardBack(o))}<button class="sound-mini" data-say="${esc(direction==='ru-en' ? o.en.split('/')[0].trim() : o.ru)}" data-lang="${direction==='ru-en' ? 'en-GB':'ru-RU'}">🔊</button></div>`).join('')}
+    </div>
+    <div class="feedback" id="fb">Choose the best natural equivalent.</div>
+    <div class="controls"><button id="nextQuiz">Next question →</button></div>`;
+  document.querySelectorAll('.sound-mini').forEach(btn=>{
+    btn.onclick=(e)=>{e.stopPropagation(); speakText(btn.dataset.speak, btn.dataset.lang);};
+  });
+  document.querySelectorAll('.sound-mini').forEach(btn=>{
+    btn.onclick=(e)=>{e.stopPropagation(); speakText(btn.dataset.say, btn.dataset.lang);};
+  });
+  document.querySelectorAll('.choice').forEach(el=>{
+    el.onclick=()=>{
+      const ok = el.dataset.ru===c.ru;
+      el.classList.add(ok?'correct':'wrong');
+      if(ok){ score++; streak++; seen.add(c.ru); $('fb').innerHTML = `✅ Correct. ${c.note ? esc(c.note):''}`; }
+      else{ streak=0; $('fb').innerHTML = `Not quite. Correct: <b>${esc(cardBack(c))}</b>. ${c.note ? esc(c.note):''}`; 
+        document.querySelectorAll('.choice').forEach(x=>{if(x.dataset.ru===c.ru)x.classList.add('correct')});
+      }
+      updateStats();
+    };
+  });
+  $('nextQuiz').onclick=()=>{i=(i+1)%filtered.length; renderQuiz();}
+}
+function renderType(){
+  const c=current();
+  content.innerHTML = `
+    <div class="quiz-question">
+      <div class="tag">${esc(c.cat)}</div>
+      <div class="ru">${esc(cardFront(c))}</div>
+      <div class="typebox">
+        <input id="answer" placeholder="Type the English/Russian answer..." autocomplete="off"/>
+        <button class="primary" id="check">Check</button>
+      </div>
+    </div>
+    <div class="feedback" id="fb">Small spelling differences are OK if the main expression is correct.</div>
+    <div class="controls"><button id="show">Show answer</button><button id="nextType">Next →</button></div>`;
+  $('check').onclick=checkType;
+  $('answer').onkeydown=(e)=>{if(e.key==='Enter')checkType();}
+  $('show').onclick=()=>$('fb').innerHTML=`Answer: <b>${esc(cardBack(c))}</b>${c.note?'<br>'+esc(c.note):''}`;
+  $('nextType').onclick=()=>{i=(i+1)%filtered.length;renderType();}
+}
+function checkType(){
+  const c=current();
+  const val = norm($('answer').value);
+  let accepted = direction==='ru-en' ? c.accepted.map(norm) : [norm(c.ru)];
+  const ok = accepted.some(a=> val===a || (a.length>6 && val.includes(a)) || (val.length>6 && a.includes(val)));
+  if(ok){score++; streak++; seen.add(c.ru); $('fb').innerHTML='✅ Correct!';}
+  else{streak=0; $('fb').innerHTML=`Try again, or compare with: <b>${esc(cardBack(c))}</b>${c.note?'<br>'+esc(c.note):''}`;}
+  updateStats();
+}
+function renderMatch(){
+  let sample = filtered.slice();
+  shuffle(sample);
+  sample = sample.slice(0, Math.min(8, sample.length));
+  const left = sample.map((c,idx)=>({id:c.ru,text:direction==='ru-en'?c.ru:c.en,side:'left'}));
+  const right = sample.map((c,idx)=>({id:c.ru,text:direction==='ru-en'?c.en:c.ru,side:'right'}));
+  shuffle(right);
+  matchState={left:null,right:null,solved:new Set()};
+  content.innerHTML=`
+    <div class="feedback">Match each card with its equivalent. New random set appears when you open this mode or press “New set”.</div>
+    <div class="match-area">
+      <div class="match-col">${left.map(x=>matchCard(x)).join('')}</div>
+      <div class="match-col">${right.map(x=>matchCard(x)).join('')}</div>
+    </div>
+    <div class="controls"><button id="newMatch">New set</button></div>`;
+  document.querySelectorAll('.match-card').forEach(el=>el.onclick=()=>selectMatch(el));
+  $('newMatch').onclick=renderMatch;
+}
+function matchCard(x){
+  return `<div class="match-card" data-id="${esc(x.id)}" data-side="${x.side}">${esc(x.text)}</div>`;
+}
+function selectMatch(el){
+  if(el.classList.contains('correct')) return;
+  const side=el.dataset.side;
+  document.querySelectorAll(`.match-card[data-side="${side}"]`).forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  matchState[side]=el;
+  if(matchState.left && matchState.right){
+    const ok=matchState.left.dataset.id===matchState.right.dataset.id;
+    if(ok){
+      matchState.left.classList.add('correct');
+      matchState.right.classList.add('correct');
+      score++; streak++; seen.add(matchState.left.dataset.id);
+    }else{
+      matchState.left.classList.add('wrong');
+      matchState.right.classList.add('wrong');
+      setTimeout(()=>{matchState.left?.classList.remove('wrong','selected'); matchState.right?.classList.remove('wrong','selected');},550);
+      streak=0;
+    }
+    matchState.left=null; matchState.right=null; updateStats();
+  }
+}
+function renderTable(){
+  const byCat = {};
+  filtered.forEach(c=>{(byCat[c.cat] ||= []).push(c)});
+  content.innerHTML = Object.entries(byCat).map(([cat,arr])=>`
+    <div style="margin:10px 0 18px">
+      <div class="tag">${esc(cat)} · ${arr.length}</div>
+      <div class="table">
+        ${arr.map(c=>`<div class="glossary-row">
+          <strong>${esc(c.ru)}</strong>
+          <div><span>${esc(c.en)}</span>${c.note?`<em>${esc(c.note)}</em>`:''}</div>
+        </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function speakText(text, lang='en-GB'){
+  text = String(text || '').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+  if(!text.trim()) return;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang;
+  utter.rate = lang.startsWith('en') ? .82 : .9;
+  utter.pitch = 1;
+  const voices = speechSynthesis.getVoices();
+  const preferred =
+    voices.find(v=> lang==='en-GB' && /en-GB|British|United Kingdom|Daniel|Serena|Kate|Oliver/i.test(v.lang+' '+v.name)) ||
+    voices.find(v=> lang.startsWith('en') && /^en/i.test(v.lang)) ||
+    voices.find(v=> lang.startsWith('ru') && /^ru/i.test(v.lang));
+  if(preferred) utter.voice=preferred;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utter);
+}
+function speakCurrent(){
+  const c=current(); if(!c) return;
+  speakText(direction==='ru-en' ? c.en.split('/')[0].trim() : c.ru, direction==='ru-en' ? 'en-GB':'ru-RU');
+}
+function toggleStar(){
+  const c=current(); if(!c) return;
+  starred.has(c.ru) ? starred.delete(c.ru) : starred.add(c.ru);
+  renderFlash();
+}
+async function copyWordwall(){
+  const rows = filtered.map(c=>`${c.ru}\t${c.en}`).join('\n');
+  try{
+    await navigator.clipboard.writeText(rows);
+    alert('Copied! Paste into Wordwall/Quizlet as tab-separated terms.');
+  }catch(e){
+    prompt('Copy this Wordwall/Quizlet list:', rows);
+  }
+}
+window.speechSynthesis && speechSynthesis.onvoiceschanged;
+setup();
+</script>
+</body>
+</html>

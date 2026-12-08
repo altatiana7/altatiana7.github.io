@@ -17,3 +17,6 @@ Thumbs.db
 .env.*
 *.log
 Unselected files/
+
+# локальный предпросмотр хабов (не публикуется)
+_hub-preview/
