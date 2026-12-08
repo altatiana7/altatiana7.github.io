@@ -5,96 +5,401 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Тренажёры ЕГЭ и ОГЭ · Tatyana English Hub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:#f1f3f0;color:#1f2b28;
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-a{color:inherit}
-header{background:transparent;border-bottom:1px solid #dce3df}
-.wrap{width:min(100% - 1.5rem,62rem);margin-inline:auto}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;
-  min-height:3rem;padding:.5rem 0}
-.crumb{font-size:.78rem;font-weight:650;color:#1856a4;text-decoration:none}
-.crumb:hover{text-decoration:underline}
-main{padding:clamp(1.4rem,4vw,3rem) 0 4rem}
-h1{font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:730;letter-spacing:-.04em;
-  color:#17233b;margin:0 0 .3rem}
-.lead{color:#54635d;font-size:.95rem;max-width:46rem;margin:0 0 1.6rem}
-h2{font-size:.78rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;
-  color:#1856a4;margin:1.9rem 0 .7rem}
-ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
-li a.tile{display:flex;flex-direction:column;gap:.3rem;padding:.75rem .8rem;
-  background:#fdfefc;border:1px solid #d8e0db;border-top:3px solid #1856a4;
-  border-radius:.6rem;text-decoration:none;transition:background-color .15s,border-color .15s}
-li a.tile:hover{background:#e9eeea;border-color:#1856a4}
-li a.tile strong{font-weight:680;font-size:.98rem;line-height:1.25}
-li a.tile small{color:#5d6b64;font-size:.8rem;line-height:1.35}
-li a.tile .tag{color:#1856a4;font-size:.68rem;font-weight:750;
-  letter-spacing:.06em;text-transform:uppercase}
-a:focus-visible{outline:3px solid #1856a4;outline-offset:2px}
-.note{margin-top:2rem;padding:.85rem 1rem;background:#fbf7ec;border:1px solid #e6dcc0;
-  border-radius:.6rem;font-size:.85rem;color:#5c5340}
-.badge{display:inline-block;padding:.1rem .45rem;border-radius:.3rem;
-  background:#1856a4;color:#fff;font-size:.68rem;font-weight:700}
-.empty{padding:1.1rem 1.2rem;background:#fdfefc;border:1px dashed #c9d3cd;
-  border-radius:.6rem;color:#5d6b64;font-size:.9rem}
-@media(max-width:420px){ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
-  li a.tile{padding:.6rem}li a.tile strong{font-size:.9rem}}
+  :root {
+    --bg:   #f0eee8;
+    --ink:  #1c1b18;
+    --muted:#5a5850;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Inter', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#111010; --ink:#f0ede3; --muted:#9e9b8e; color-scheme:dark; }
+  }
+  :root[data-theme="dark"] { --bg:#111010; --ink:#f0ede3; --muted:#9e9b8e; color-scheme:dark; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    padding-left:  max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+    padding-block: 0 12px;
+  }
+
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .top-pill {
+    display: inline-block;
+    padding: 3px 12px 4px;
+    border-radius: 0 0 10px 10px;
+    background: #35478c;
+    color: #fff;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+  }
+  a.top-pill:hover { background: #283875; }
+  .page-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .group { margin-bottom: 10px; }
+  .group-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.5;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    position: relative;
+    min-height: 78px;
+  }
+  .card:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+  }
+  .card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .card::after {
+    content: '';
+    position: absolute;
+    right: -16px; top: -16px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.10);
+    pointer-events: none;
+  }
+  .card-body {
+    padding: 10px 13px 11px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+    color: #fff;
+  }
+  .card-sub {
+    font-size: 0.67rem;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.38;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: auto;
+    padding: 2px 7px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.18);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.92);
+    width: fit-content;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="crumb" href="https://altatiana7.github.io/">← Основной сайт</a><span style="font-size:.78rem;color:#8a948e">
-Tatyana English Hub</span></div></header>
-<main class="wrap">
-<h1>Тренажёры ЕГЭ и ОГЭ</h1>
-<p class="lead">Все экзаменационные тренажёры в одном месте: устная часть, чтение, грамматика, письмо, памятки и ОГЭ.</p>
-<h2>Устная часть ЕГЭ</h2><ul>
-<li><a class="tile" href="ege-speaking-task1/"><span class="tag">Устная часть ЕГЭ</span><strong>Задание 1</strong><small>Чтение вслух</small></a></li>
-<li><a class="tile" href="ege-speaking-task1-v2/"><span class="tag">Устная часть ЕГЭ</span><strong>Задание 1 · версия 2</strong><small>Чтение вслух, другой набор</small></a></li>
-<li><a class="tile" href="ege-speaking-task3/"><span class="tag">Устная часть ЕГЭ</span><strong>Задание 3</strong><small>Интервью</small></a></li>
-<li><a class="tile" href="ege-speaking-task3-memo/"><span class="tag">Устная часть ЕГЭ</span><strong>Задание 3 · памятка</strong><small>Опорные схемы ответа</small></a></li>
-<li><a class="tile" href="ege-speaking-task4/"><span class="tag">Устная часть ЕГЭ</span><strong>Задание 4</strong><small>Сравнение фотографий</small></a></li>
-<li><a class="tile" href="ege-speaking-task4-memo/"><span class="tag">Устная часть ЕГЭ</span><strong>Задание 4 · памятка</strong><small>Интерактивная памятка</small></a></li>
-<li><a class="tile" href="ege-speaking-russia/"><span class="tag">Устная часть ЕГЭ</span><strong>Russia · Speaking</strong><small>Компактный тренажёр</small></a></li>
-<li><a class="tile" href="russia-realia-audio/"><span class="tag">Устная часть ЕГЭ</span><strong>Russia · Реалии</strong><small>Аудиокарточки</small></a></li>
-</ul>
-<h2>Чтение</h2><ul>
-<li><a class="tile" href="ege-reading-11/"><span class="tag">Чтение</span><strong>Задание 11</strong><small>Подбор заголовков</small></a></li>
-<li><a class="tile" href="ege-reading-12-18/"><span class="tag">Чтение</span><strong>Задания 12–18</strong><small>Полный блок чтения</small></a></li>
-</ul>
-<h2>Грамматика и лексика</h2><ul>
-<li><a class="tile" href="ege-grammar-19-25/"><span class="tag">Грамматика и лексика</span><strong>Грамматика 19–25</strong><small>Интерактивный тренажёр</small></a></li>
-<li><a class="tile" href="ege-19-36/"><span class="tag">Грамматика и лексика</span><strong>Задания 19–36</strong><small>Сводный тренажёр</small></a></li>
-<li><a class="tile" href="ege-30-36-blocks/"><span class="tag">Грамматика и лексика</span><strong>Задания 30–36</strong><small>Выбор ответа по блокам</small></a></li>
-<li><a class="tile" href="numbers-practice/"><span class="tag">Грамматика и лексика</span><strong>Числительные</strong><small>Number Practice</small></a></li>
-</ul>
-<h2>Письмо</h2><ul>
-<li><a class="tile" href="ege-37-letters/"><span class="tag">Письмо</span><strong>Задание 37</strong><small>Письма ФИПИ</small></a></li>
-<li><a class="tile" href="ege-38-essay/"><span class="tag">Письмо</span><strong>Задание 38</strong><small>Essay Trainer · 58 вариантов</small></a></li>
-<li><a class="tile" href="ege-38-essay-early/"><span class="tag">Письмо</span><strong>Задание 38 · ранняя версия</strong><small>Essay Trainer, укороченный</small></a></li>
-</ul>
-<h2>Памятки и сводные</h2><ul>
-<li><a class="tile" href="ege-memo-2026/"><span class="tag">Памятки и сводные</span><strong>Карта ошибок 2026</strong><small>Ошибки и приёмы</small></a></li>
-<li><a class="tile" href="ege-for-students/"><span class="tag">Памятки и сводные</span><strong>Ученический тренажёр</strong><small>Сводный, версия 11.02.26</small></a></li>
-</ul>
-<h2>ОГЭ</h2><ul>
-<li><a class="tile" href="oge-letter-2026/"><span class="tag">ОГЭ</span><strong>ОГЭ · Письмо 2026</strong><small>Компактный тренажёр</small></a></li>
-<li><a class="tile" href="oge-speaking-task3/"><span class="tag">ОГЭ</span><strong>ОГЭ · Speaking Task 3</strong><small>Устная часть</small></a></li>
-</ul>
-<h2>Сайты учеников ЕГЭ</h2><ul>
-<li><a class="tile" href="https://altatiana7.github.io/Tatyana-English-Hub/katya-ege-teacher-8m3q/" target="_blank" rel="noopener"><span class="tag">сайт в ядре</span><strong>Катя · Teacher</strong><small>Word formation, Speaking 1 и 4, аудирование</small></a></li>
-<li><a class="tile" href="https://altatiana7.github.io/Tatyana-English-Hub/ege-2027-b2-katya/" target="_blank" rel="noopener"><span class="tag">сайт в ядре</span><strong>Катя · ЕГЭ 2027</strong><small>Сайт Кати, уровень B2</small></a></li>
-<li><a class="tile" href="https://altatiana7.github.io/Tatyana-English-Hub/katerina-ege-2027/" target="_blank" rel="noopener"><span class="tag" style="color:#a2703a">в ядре · нет карточки в my-hub</span><strong>Катя · ЕГЭ 2027 · вторая страница</strong><small>Папка в ядре без карточки на индексе</small></a></li>
-<li><a class="tile" href="https://altatiana7.github.io/Tatyana-English-Hub/ege-2027-b2-rita/" target="_blank" rel="noopener"><span class="tag">сайт в ядре</span><strong>Рита · ЕГЭ 2027</strong><small>Сайт Риты, уровень B2</small></a></li>
-<li><a class="tile" href="https://altatiana7.github.io/EGE-train-for-teacher/" target="_blank" rel="noopener"><span class="tag">отдельный репозиторий</span><strong>Арина · Teacher</strong><small>Отдельный репозиторий, 267 МБ — остаётся на своём адресе</small></a></li>
-<li><a class="tile" href="https://altatiana7.github.io/Arina-Teacher--Hub/" target="_blank" rel="noopener"><span class="tag">отдельный репозиторий</span><strong>Арина · сайт ученицы</strong><small>Отдельный репозиторий, 19 МБ — остаётся на своём адресе</small></a></li>
-</ul>
-<div class="note">Перенесено файлов: <b>21</b> — контент скопирован из репозиториев свободной зоны целиком. Плюс <b>6</b> ссылок на сайты учеников ЕГЭ: они остаются на прежних адресах (ядро и отдельные репозитории Арины заморожены, перенос сломал бы автодомашку и поменял бы URL). Ни один файл ядра не изменён.</div>
-<h2>Другие хабы</h2>
-<ul><li><a class="tile" href="https://altatiana7.github.io/esl-courses/" style="border-top-color:#8a4b12" target="_blank" rel="noopener"><span class="tag" style="color:#8a4b12">независимый хаб</span><strong>Курсы английского · ESL</strong><small>Мая, Никита, Габи, Кейт, Даша, школьные учебники</small></a></li><li><a class="tile" href="https://altatiana7.github.io/lesson-games/" style="border-top-color:#7636a4" target="_blank" rel="noopener"><span class="tag" style="color:#7636a4">независимый хаб</span><strong>Игры для урока</strong><small>Game Studio и Cool Games</small></a></li><li><a class="tile" href="https://altatiana7.github.io/speaking-topics/" style="border-top-color:#14704f" target="_blank" rel="noopener"><span class="tag" style="color:#14704f">независимый хаб</span><strong>Speaking Topics</strong><small>Жильё, технологии, общество, профессии</small></a></li><li><a class="tile" href="https://altatiana7.github.io/teacher-market/" style="border-top-color:#a22456" target="_blank" rel="noopener"><span class="tag" style="color:#a22456">независимый хаб</span><strong>Разработки на продажу</strong><small>Витрина материалов на продажу</small></a></li></ul>
-<div class="note">Хабы независимы: у каждого свой репозиторий, свой адрес и своя история. Связь между ними — только эти ссылки. Правка одного хаба не затрагивает остальные и не затрагивает ядро <code>Tatyana-English-Hub</code>.</div>
-</main>
+<div class="page-header">
+  <a class="top-pill" href="https://altatiana7.github.io/hubs.html">← Все хабы</a>
+  <h1>Тренажёры ЕГЭ и ОГЭ</h1>
+</div>
+<div class="group">
+  <div class="group-label">Устная часть ЕГЭ</div>
+  <div class="grid">
+    <a class="card" href="ege-speaking-task1/" style="background:linear-gradient(135deg,#1f4e79,#2767ad)">
+      <div class="card-body">
+        <div class="card-title">Задание 1</div>
+        <div class="card-sub">Чтение текста вслух</div>
+        <span class="card-tag">ЕГЭ · устная 1</span>
+      </div>
+    </a>
+    <a class="card" href="ege-speaking-task1-v2/" style="background:linear-gradient(135deg,#245585,#3273bd)">
+      <div class="card-body">
+        <div class="card-title">Задание 1 · версия 2</div>
+        <div class="card-sub">Чтение вслух, второй набор</div>
+        <span class="card-tag">ЕГЭ · устная 1</span>
+      </div>
+    </a>
+    <a class="card" href="ege-speaking-task3/" style="background:linear-gradient(135deg,#1a5276,#2980b9)">
+      <div class="card-body">
+        <div class="card-title">Задание 3</div>
+        <div class="card-sub">Интервью со звуком</div>
+        <span class="card-tag">ЕГЭ · устная 3</span>
+      </div>
+    </a>
+    <a class="card" href="ege-speaking-task3-memo/" style="background:linear-gradient(135deg,#2c4a70,#41699c)">
+      <div class="card-body">
+        <div class="card-title">Задание 3 · памятка</div>
+        <div class="card-sub">Опорные схемы ответа</div>
+        <span class="card-tag">памятка · 3</span>
+      </div>
+    </a>
+    <a class="card" href="ege-speaking-task4/" style="background:linear-gradient(135deg,#1b4f72,#2874a6)">
+      <div class="card-body">
+        <div class="card-title">Задание 4</div>
+        <div class="card-sub">Говорение по фотографиям</div>
+        <span class="card-tag">ЕГЭ · устная 4</span>
+      </div>
+    </a>
+    <a class="card" href="ege-speaking-task4-memo/" style="background:linear-gradient(135deg,#284566,#3d6490)">
+      <div class="card-body">
+        <div class="card-title">Задание 4 · памятка</div>
+        <div class="card-sub">Интерактивная памятка и клише</div>
+        <span class="card-tag">памятка · 4</span>
+      </div>
+    </a>
+    <a class="card" href="ege-speaking-russia/" style="background:linear-gradient(135deg,#8b1a1a,#c0392b)">
+      <div class="card-body">
+        <div class="card-title">Russia · Speaking</div>
+        <div class="card-sub">Компактный тренажёр о России</div>
+        <span class="card-tag">ЕГЭ · Россия</span>
+      </div>
+    </a>
+    <a class="card" href="russia-realia-audio/" style="background:linear-gradient(135deg,#6b4b16,#a0742c)">
+      <div class="card-body">
+        <div class="card-title">Russia · Реалии</div>
+        <div class="card-sub">Аудиокарточки по реалиям России</div>
+        <span class="card-tag">ЕГЭ · аудио</span>
+      </div>
+    </a>
+  </div>
+</div>
+<div class="group">
+  <div class="group-label">Чтение</div>
+  <div class="grid">
+    <a class="card" href="ege-reading-11/" style="background:linear-gradient(135deg,#087579,#32a8a0)">
+      <div class="card-body">
+        <div class="card-title">Задание 11</div>
+        <div class="card-sub">Структурно-смысловые связи в тексте</div>
+        <span class="card-tag">ЕГЭ · чтение 11</span>
+      </div>
+    </a>
+    <a class="card" href="ege-reading-12-18/" style="background:linear-gradient(135deg,#0e666a,#25968f)">
+      <div class="card-body">
+        <div class="card-title">Задания 12–18</div>
+        <div class="card-sub">Полный блок чтения повышенной сложности</div>
+        <span class="card-tag">ЕГЭ · 12–18</span>
+      </div>
+    </a>
+  </div>
+</div>
+<div class="group">
+  <div class="group-label">Грамматика и лексика</div>
+  <div class="grid">
+    <a class="card" href="ege-grammar-19-25/" style="background:linear-gradient(135deg,#1f6e45,#16a19a)">
+      <div class="card-body">
+        <div class="card-title">Грамматика 19–25</div>
+        <div class="card-sub">Интерактивный тренажёр по формам</div>
+        <span class="card-tag">ЕГЭ · 19–25</span>
+      </div>
+    </a>
+    <a class="card" href="ege-19-36/" style="background:linear-gradient(135deg,#13806f,#c93d6e)">
+      <div class="card-body">
+        <div class="card-title">Задания 19–36</div>
+        <div class="card-sub">Сводный тренажёр грамматики и лексики</div>
+        <span class="card-tag">ЕГЭ · 19–36</span>
+      </div>
+    </a>
+    <a class="card" href="ege-30-36-blocks/" style="background:linear-gradient(135deg,#196340,#219177)">
+      <div class="card-body">
+        <div class="card-title">Задания 30–36</div>
+        <div class="card-sub">Выбор ответа по смысловым блокам</div>
+        <span class="card-tag">ЕГЭ · 30–36</span>
+      </div>
+    </a>
+    <a class="card" href="numbers-practice/" style="background:linear-gradient(135deg,#2f3e46,#4e6572)">
+      <div class="card-body">
+        <div class="card-title">Числительные</div>
+        <div class="card-sub">Number Practice — даты, дроби, года</div>
+        <span class="card-tag">грамматика</span>
+      </div>
+    </a>
+  </div>
+</div>
+<div class="group">
+  <div class="group-label">Письмо и памятки</div>
+  <div class="grid">
+    <a class="card" href="ege-37-letters/" style="background:linear-gradient(135deg,#1d5a54,#2c7f78)">
+      <div class="card-body">
+        <div class="card-title">Письмо 37</div>
+        <div class="card-sub">Письма ФИПИ: тренировка и опоры</div>
+        <span class="card-tag">ЕГЭ · 37</span>
+      </div>
+    </a>
+    <a class="card" href="ege-38-essay/" style="background:linear-gradient(135deg,#7e3d22,#b0683a)">
+      <div class="card-body">
+        <div class="card-title">Задание 38</div>
+        <div class="card-sub">Essay Trainer · 58 вариантов</div>
+        <span class="card-tag">ЕГЭ · 38</span>
+      </div>
+    </a>
+    <a class="card" href="ege-38-essay-early/" style="background:linear-gradient(135deg,#6e3620,#9c5a34)">
+      <div class="card-body">
+        <div class="card-title">Задание 38 · кратко</div>
+        <div class="card-sub">Компактная версия Essay Trainer</div>
+        <span class="card-tag">ЕГЭ · 38</span>
+      </div>
+    </a>
+    <a class="card" href="ege-memo-2026/" style="background:linear-gradient(135deg,#7a3f1f,#b0683a)">
+      <div class="card-body">
+        <div class="card-title">Карта ошибок 2026</div>
+        <div class="card-sub">Частые ошибки и приёмы проверки</div>
+        <span class="card-tag">ЕГЭ · памятки</span>
+      </div>
+    </a>
+    <a class="card" href="ege-for-students/" style="background:linear-gradient(135deg,#1c1b18,#4a4740)">
+      <div class="card-body">
+        <div class="card-title">Ученический тренажёр</div>
+        <div class="card-sub">Сводный комплект для учеников</div>
+        <span class="card-tag">сводный</span>
+      </div>
+    </a>
+  </div>
+</div>
+<div class="group">
+  <div class="group-label">ОГЭ</div>
+  <div class="grid">
+    <a class="card" href="oge-letter-2026/" style="background:linear-gradient(135deg,#1e3050,#2e5080)">
+      <div class="card-body">
+        <div class="card-title">ОГЭ · Письмо 2026</div>
+        <div class="card-sub">Компактный тренажёр электронного письма</div>
+        <span class="card-tag">ОГЭ · письмо</span>
+      </div>
+    </a>
+    <a class="card" href="oge-speaking-task3/" style="background:linear-gradient(135deg,#284068,#3a5898)">
+      <div class="card-body">
+        <div class="card-title">ОГЭ · Speaking Task 3</div>
+        <div class="card-sub">Монолог устной части ОГЭ</div>
+        <span class="card-tag">ОГЭ · устная</span>
+      </div>
+    </a>
+  </div>
+</div>
+<div class="group">
+  <div class="group-label">Сайты учеников ЕГЭ</div>
+  <div class="grid">
+    <a class="card" href="https://altatiana7.github.io/Tatyana-English-Hub/katya-ege-teacher-8m3q/" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#3a2a4a,#6b4a85)">
+      <div class="card-body">
+        <div class="card-title">Katya EGE - Teacher</div>
+        <div class="card-sub">Word formation, Speaking 1 и 4, аудирование</div>
+        <span class="card-tag">мой хаб</span>
+      </div>
+    </a>
+    <a class="card" href="https://altatiana7.github.io/Tatyana-English-Hub/ege-2027-b2-katya/" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#4a2f5e,#7a4f96)">
+      <div class="card-body">
+        <div class="card-title">Katya EGE-Homework</div>
+        <div class="card-sub">Отдельный сайт Кати, уровень B2</div>
+        <span class="card-tag">сайт ученицы</span>
+      </div>
+    </a>
+    <a class="card" href="https://altatiana7.github.io/Tatyana-English-Hub/katerina-ege-2027/" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#5a4230,#8c6648)">
+      <div class="card-body">
+        <div class="card-title">Katya · вторая страница</div>
+        <div class="card-sub">Папка в ядре без карточки в my-hub</div>
+        <span class="card-tag">проверить</span>
+      </div>
+    </a>
+    <a class="card" href="https://altatiana7.github.io/Tatyana-English-Hub/ege-2027-b2-rita/" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#5e3a2a,#9a5f3d)">
+      <div class="card-body">
+        <div class="card-title">Rita EGE-Homework</div>
+        <div class="card-sub">Отдельный сайт Риты, уровень B2</div>
+        <span class="card-tag">сайт ученицы</span>
+      </div>
+    </a>
+    <a class="card" href="https://altatiana7.github.io/EGE-train-for-teacher/" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#5a3070,#7a44a0)">
+      <div class="card-body">
+        <div class="card-title">Arina EGE - Teacher</div>
+        <div class="card-sub">План подготовки и Error Log</div>
+        <span class="card-tag">мой хаб</span>
+      </div>
+    </a>
+    <a class="card" href="https://altatiana7.github.io/Arina-Teacher--Hub/" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#6b2d80,#9040b8)">
+      <div class="card-body">
+        <div class="card-title">Arina EGE-Homework</div>
+        <div class="card-sub">Сдача домашних заданий</div>
+        <span class="card-tag">сайт Арины</span>
+      </div>
+    </a>
+  </div>
+</div>
+<div class="group">
+  <div class="group-label">Другие хабы</div>
+  <div class="grid">
+    <a class="card" href="https://altatiana7.github.io/esl-courses/" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#7a4010,#b85e18)">
+      <div class="card-body">
+        <div class="card-title">Курсы английского · ESL</div>
+        <div class="card-sub">Мая, Никита, Габи, Кейт, Даша, школьные учебники</div>
+        <span class="card-tag">15 сайтов</span>
+      </div>
+    </a>
+    <a class="card" href="https://altatiana7.github.io/speaking-topics/" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#1f6e45,#16a19a)">
+      <div class="card-body">
+        <div class="card-title">Speaking Topics</div>
+        <div class="card-sub">Жильё, технологии, общество, профессии, лексика</div>
+        <span class="card-tag">10 тем</span>
+      </div>
+    </a>
+    <a class="card" href="https://altatiana7.github.io/lesson-games/" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#5a3070,#7a44a0)">
+      <div class="card-body">
+        <div class="card-title">Игры для урока</div>
+        <div class="card-sub">Game Studio и Cool Games для живого занятия</div>
+        <span class="card-tag">игры</span>
+      </div>
+    </a>
+    <a class="card" href="https://altatiana7.github.io/teacher-market/" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#6b1a3a,#a02858)">
+      <div class="card-body">
+        <div class="card-title">Разработки на продажу</div>
+        <div class="card-sub">Независимая витрина материалов на продажу</div>
+        <span class="card-tag">витрина</span>
+      </div>
+    </a>
+  </div>
+</div>
 </body>
 </html>
