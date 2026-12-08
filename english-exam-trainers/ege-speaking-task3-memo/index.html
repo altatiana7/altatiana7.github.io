@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ЕГЭ. Устная часть. Задание 3</title>
+<style>
+  :root{
+    --bg:#f4f7fb;
+    --panel:#ffffff;
+    --ink:#172033;
+    --muted:#667085;
+    --line:#d9e2ef;
+    --brand:#2557a7;
+    --brand2:#5b7cfa;
+    --soft:#eaf0ff;
+    --good:#0f766e;
+    --goodbg:#e6fffb;
+    --bad:#b42318;
+    --badbg:#fff1f0;
+    --warn:#8a4b00;
+    --warnbg:#fff7e6;
+    --shadow:0 18px 45px rgba(35,54,92,.12);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:
+      radial-gradient(circle at 8% 5%, rgba(91,124,250,.18), transparent 25%),
+      radial-gradient(circle at 95% 10%, rgba(15,118,110,.14), transparent 24%),
+      linear-gradient(180deg,#fbfdff 0%, var(--bg) 100%);
+    color:var(--ink);
+  }
+  button, input, textarea, select{font:inherit}
+  .app{min-height:100vh;}
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    backdrop-filter:blur(14px);
+    background:rgba(244,247,251,.86);
+    border-bottom:1px solid rgba(217,226,239,.85);
+  }
+  .topbar-inner{
+    max-width:1220px; margin:0 auto; padding:10px 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px; min-width:230px;
+    font-weight:800; letter-spacing:.2px;
+  }
+  .brand-mark{
+    width:36px; height:36px; border-radius:12px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    color:#fff; display:grid; place-items:center; font-weight:900;
+    box-shadow:0 8px 20px rgba(37,87,167,.25);
+  }
+  .brand small{display:block; color:var(--muted); font-weight:600; font-size:12px; margin-top:2px}
+  .nav{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+  .nav button{
+    border:1px solid var(--line); background:#fff; color:#263449;
+    border-radius:999px; padding:8px 12px; cursor:pointer; transition:.2s;
+    font-weight:700; font-size:13px;
+  }
+  .nav button:hover,.nav button.active{background:var(--brand); color:#fff; border-color:var(--brand); transform:translateY(-1px)}
+  main{max-width:1220px; margin:0 auto; padding:22px 16px 56px;}
+  .hero{
+    min-height:380px; display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:stretch;
+    margin-bottom:22px;
+  }
+  .hero-card{
+    background:rgba(255,255,255,.88); border:1px solid var(--line); border-radius:30px;
+    box-shadow:var(--shadow); padding:34px; position:relative; overflow:hidden;
+  }
+  .hero-card:before{
+    content:""; position:absolute; inset:auto -80px -130px auto; width:340px; height:340px; border-radius:50%;
+    background:linear-gradient(135deg,rgba(91,124,250,.16),rgba(15,118,110,.13));
+  }
+  h1{font-size:42px; line-height:1.02; margin:0 0 18px; letter-spacing:-1px; max-width:740px}
+  .lead{font-size:18px; color:#334155; max-width:700px; line-height:1.55; margin:0 0 24px}
+  .hero-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px}
+  .metric{background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:0 8px 24px rgba(20,33,61,.06)}
+  .metric b{display:block; font-size:28px; color:var(--brand); margin-bottom:4px}
+  .metric span{color:var(--muted); font-size:13px; font-weight:700}
+  .quick-card{background:linear-gradient(135deg,#173a76,#2557a7); color:#fff; border:0; border-radius:30px; padding:28px; box-shadow:var(--shadow); display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; position:relative}
+  .quick-card:before{content:""; position:absolute; right:-80px; top:-70px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.12)}
+  .quick-card h2{font-size:26px; margin:0 0 14px}
+  .quick-list{display:grid; gap:10px; position:relative}
+  .quick-item{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); border-radius:16px; padding:12px 14px; line-height:1.35}
+  .cta-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; position:relative}
+  .btn{
+    border:0; background:var(--brand); color:#fff; padding:12px 16px; border-radius:14px; cursor:pointer; font-weight:800;
+    box-shadow:0 10px 26px rgba(37,87,167,.22); transition:.2s; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn:hover{transform:translateY(-1px); filter:brightness(1.02)}
+  .btn.secondary{background:#fff; color:var(--brand); border:1px solid var(--line); box-shadow:none}
+  .btn.ghost{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); box-shadow:none; color:#fff}
+  .btn.good{background:var(--good)}
+  .btn.bad{background:var(--bad)}
+  .btn.small{padding:9px 12px; border-radius:12px; font-size:13px}
+  section.screen{display:none; animation:fade .24s ease}
+  section.screen.active{display:block}
+  @keyframes fade{from{opacity:.5; transform:translateY(8px)} to{opacity:1; transform:none}}
+  .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin:10px 0 16px}
+  h2{font-size:30px; margin:0; letter-spacing:-.4px}
+  .section-note{color:var(--muted); line-height:1.45; max-width:720px; margin:8px 0 0}
+  .grid{display:grid; gap:16px}
+  .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{
+    background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:0 12px 30px rgba(20,33,61,.07)
+  }
+  .card h3{margin:0 0 12px; font-size:19px}
+  .card p{margin:0 0 10px; line-height:1.5}
+  .muted{color:var(--muted)}
+  .pill{display:inline-flex; align-items:center; border-radius:999px; padding:6px 10px; font-size:12px; font-weight:800; border:1px solid var(--line); background:#fff; color:#44546a; margin:0 6px 6px 0}
+  .pill.blue{background:var(--soft); color:var(--brand); border-color:#cfdbff}
+  .pill.good{background:var(--goodbg); color:var(--good); border-color:#baf3e9}
+  .pill.bad{background:var(--badbg); color:var(--bad); border-color:#ffd0cc}
+  .pill.warn{background:var(--warnbg); color:var(--warn); border-color:#ffe1a7}
+  .flip-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+  .flip-card{height:178px; perspective:1000px; cursor:pointer}
+  .flip-inner{height:100%; transition:transform .55s; transform-style:preserve-3d; position:relative}
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+  .flip-face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:22px; border:1px solid var(--line); background:#fff; padding:18px; box-shadow:0 12px 26px rgba(20,33,61,.08); overflow:hidden;
+  }
+  .flip-front{display:flex; flex-direction:column; justify-content:space-between}
+  .flip-back{transform:rotateY(180deg); background:linear-gradient(135deg,#fff,#f3f7ff)}
+  .num{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:12px; background:var(--soft); color:var(--brand); font-weight:900; margin-bottom:10px}
+  .bigword{font-size:22px; font-weight:900; letter-spacing:-.2px}
+  .ruleline{border-left:5px solid var(--brand); background:#f8fbff; padding:14px 16px; border-radius:16px; margin:12px 0; line-height:1.55}
+  .dangerline{border-left:5px solid var(--bad); background:var(--badbg); padding:14px 16px; border-radius:16px; margin:12px 0; line-height:1.55}
+  .successline{border-left:5px solid var(--good); background:var(--goodbg); padding:14px 16px; border-radius:16px; margin:12px 0; line-height:1.55}
+  .list-clean{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+  .list-clean li{padding:10px 12px; background:#fff; border:1px solid var(--line); border-radius:14px; line-height:1.35}
+  .checklist{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .checkitem{display:flex; gap:10px; align-items:flex-start; background:#fff; border:1px solid var(--line); padding:12px; border-radius:16px; cursor:pointer; line-height:1.4}
+  .checkitem input{width:20px; height:20px; margin-top:1px; accent-color:var(--brand)}
+  .progress-wrap{height:14px; background:#e6edf7; border-radius:999px; overflow:hidden; border:1px solid #d7e1ef}
+  .progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--brand),var(--brand2)); border-radius:999px; transition:.25s}
+  .scenario{display:grid; gap:12px}
+  .qa{background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px; line-height:1.55}
+  .qa .q{font-weight:900; color:#0f2748; margin-bottom:8px}
+  .qa .a{color:#263449}
+  .choice-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .feedback{display:none; margin-top:14px; border-radius:16px; padding:14px 16px; line-height:1.5}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--goodbg); color:#075e56; border:1px solid #baf3e9}
+  .feedback.bad{background:var(--badbg); color:#8a1f17; border:1px solid #ffd0cc}
+  .tag-bank{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .tag-btn{border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 10px; cursor:pointer; font-weight:700; color:#334155}
+  .tag-btn.selected{background:var(--brand); color:#fff; border-color:var(--brand)}
+  .mini-board{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .dropzone{min-height:240px; background:#fff; border:1px dashed #b7c4d6; border-radius:20px; padding:14px}
+  .dropzone h3{margin:0 0 10px}
+  .sort-card{background:#f8fbff; border:1px solid var(--line); border-radius:16px; padding:12px; margin:10px 0; cursor:pointer; line-height:1.4}
+  .sort-card.selected{outline:3px solid rgba(37,87,167,.28)}
+  .sort-card.correct{background:var(--goodbg); border-color:#93e5d7}
+  .sort-card.wrong{background:var(--badbg); border-color:#ffb9b2}
+  .workspace{display:grid; grid-template-columns:.75fr 1.25fr; gap:16px}
+  .question-list{display:grid; gap:10px; max-height:560px; overflow:auto; padding-right:4px}
+  .question-chip{text-align:left; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px; cursor:pointer; line-height:1.35; font-weight:700; color:#233044}
+  .question-chip:hover,.question-chip.active{background:var(--soft); border-color:#bfcfff; color:var(--brand)}
+  textarea{width:100%; min-height:190px; resize:vertical; border:1px solid var(--line); border-radius:18px; padding:14px 16px; background:#fff; color:var(--ink); line-height:1.5; outline:none}
+  textarea:focus,input:focus{border-color:var(--brand); box-shadow:0 0 0 4px rgba(37,87,167,.12)}
+  .timer-circle{width:150px; height:150px; border-radius:50%; display:grid; place-items:center; margin:auto; background:conic-gradient(var(--brand) 100%, #e6edf7 0); box-shadow:inset 0 0 0 14px #fff, 0 14px 32px rgba(20,33,61,.12)}
+  .timer-circle span{font-size:42px; font-weight:900; color:var(--brand)}
+  .timer-panel{display:grid; grid-template-columns:190px 1fr; gap:18px; align-items:center}
+  .sample{display:none; margin-top:14px; padding:14px 16px; border-radius:16px; background:#f8fbff; border:1px solid #cfdbff; line-height:1.55}
+  .sample.show{display:block}
+  .quiz-card{display:grid; gap:14px}
+  .quiz-options{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .quiz-options button{text-align:left; border:1px solid var(--line); background:#fff; border-radius:16px; padding:13px; cursor:pointer; line-height:1.35}
+  .quiz-options button.correct{background:var(--goodbg); border-color:#92dfd3; color:#075e56}
+  .quiz-options button.wrong{background:var(--badbg); border-color:#ffc1bc; color:#8a1f17}
+  .quiz-footer{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px}
+  .kbd{font-family:Consolas, monospace; padding:3px 7px; border-radius:8px; background:#eef2f8; border:1px solid #d7e1ef; color:#344054}
+  .table-wrap{overflow:auto; border:1px solid var(--line); border-radius:18px; background:#fff}
+  table{width:100%; border-collapse:collapse; min-width:720px}
+  th,td{padding:13px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.4}
+  th{background:#f8fbff; color:#1c355d; font-size:13px; text-transform:uppercase; letter-spacing:.4px}
+  tr:last-child td{border-bottom:0}
+  .grammar-cloud{display:flex; gap:8px; flex-wrap:wrap}
+  .grammar-cloud button{border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 11px; cursor:pointer; color:#334155; font-weight:700}
+  .grammar-cloud button:hover{background:var(--soft); color:var(--brand)}
+  .modal-backdrop{position:fixed; inset:0; background:rgba(15,23,42,.42); display:none; align-items:center; justify-content:center; padding:18px; z-index:40}
+  .modal-backdrop.show{display:flex}
+  .modal{max-width:780px; width:100%; background:#fff; border-radius:26px; padding:22px; box-shadow:0 28px 80px rgba(15,23,42,.28); border:1px solid var(--line)}
+  .modal h3{margin:0 0 12px; font-size:24px}
+  .modal p{line-height:1.55}
+  .modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:14px}
+  .answer-build{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .build-box{background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px}
+  .build-box h3{font-size:16px; margin-bottom:8px; color:#1c355d}
+  .sentence-stem{border:1px solid var(--line); background:#f8fbff; border-radius:13px; padding:10px; margin:8px 0; cursor:pointer; line-height:1.35}
+  .sentence-stem:hover{background:var(--soft)}
+  .constructed{min-height:120px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; line-height:1.5}
+  .constructed span{display:inline-block; background:var(--soft); border:1px solid #cfdbff; border-radius:999px; padding:6px 9px; margin:4px; color:var(--brand); font-weight:700}
+  .print-only{display:none}
+  @media (max-width:980px){
+    .hero,.workspace,.timer-panel{grid-template-columns:1fr}
+    .grid.cols-3,.grid.cols-4,.flip-grid,.answer-build{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .topbar-inner{align-items:flex-start; flex-direction:column}.nav{justify-content:flex-start}
+  }
+  @media (max-width:640px){
+    h1{font-size:32px}.hero-card{padding:24px}.hero-grid,.grid.cols-2,.grid.cols-3,.grid.cols-4,.flip-grid,.checklist,.mini-board,.quiz-options,.answer-build{grid-template-columns:1fr}
+    .brand{min-width:0}.topbar-inner{padding:8px 12px}.nav button{font-size:12px; padding:7px 9px}
+  }
+  @media print{
+    .topbar,.cta-row,.nav,.btn,.choice-row,.tag-bank,.timer-panel,.quiz-options,.modal-backdrop{display:none!important}
+    body{background:white}.screen{display:block!important}.hero-card,.card,.quick-card{box-shadow:none; break-inside:avoid}.print-only{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">3</div>
+        <div>ЕГЭ. Устная часть<small>Задание 3: диалог-интервью</small></div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="hero-card">
+          <span class="pill blue">Памятка-тренажёр</span>
+          <span class="pill good">2026</span>
+          <h1>Задание 3: как ответить на 1 балл</h1>
+          <p class="lead">Условный диалог-интервью: 5 вопросов, на каждый нужен полный и точный ответ. Главная формула: минимум две осмысленные фразы, точное попадание в вопрос, без элементарных ошибок.</p>
+          <div class="hero-grid">
+            <div class="metric"><b>5</b><span>вопросов интервьюера</span></div>
+            <div class="metric"><b>40</b><span>секунд на ответ</span></div>
+            <div class="metric"><b>1</b><span>балл за каждый ответ</span></div>
+          </div>
+          <div class="cta-row">
+            <button class="btn" data-go="rules">Открыть памятку</button>
+            <button class="btn secondary" data-go="simulator">Тренироваться 40 секунд</button>
+            <button class="btn secondary" onclick="window.print()">Печать памятки</button>
+          </div>
+        </div>
+        <div class="quick-card">
+          <div>
+            <h2>Формула ответа</h2>
+            <div class="quick-list">
+              <div class="quick-item"><b>1. Answer.</b> Дай прямой ответ на вопрос.</div>
+              <div class="quick-item"><b>2. Detail.</b> Добавь конкретную деталь, пример или пояснение.</div>
+              <div class="quick-item"><b>3. Reason.</b> Если есть why, обязательно объясни причину.</div>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button class="btn ghost" data-go="constructor">Собрать ответ</button>
+            <button class="btn ghost" data-go="evaluator">Оценить примеры</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Что проверяют</h3>
+          <p>Полнота ответа, отношение к теме, точность языкового оформления.</p>
+        </div>
+        <div class="card">
+          <h3>Что нельзя</h3>
+          <p>Одно слово, неполная фраза, фрагмент топика, неверное время, элементарные ошибки.</p>
+        </div>
+        <div class="card">
+          <h3>Что не считается</h3>
+          <p><i>I think...</i>, <i>That's an interesting question</i>, <i>Thank you for your question</i> не добавляют объём.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Памятка: что нужно сделать в ответе</h2>
+          <p class="section-note">Нажми на карточки: на обратной стороне — короткое правило и пример.</p>
+        </div>
+      </div>
+      <div class="flip-grid" id="ruleCards"></div>
+      <div class="grid cols-2" style="margin-top:18px">
+        <div class="card">
+          <h3>Полный и точный ответ</h3>
+          <div class="successline">Развёрнутый ответ на запрос информации: две-три обоснованные фразы, минимум две содержательные части.</div>
+          <p><b>Можно:</b> два простых предложения, одно сложносочинённое или одно сложноподчинённое предложение, если в нём есть две содержательные коммуникативные части.</p>
+        </div>
+        <div class="card">
+          <h3>Вопрос из двух частей</h3>
+          <div class="dangerline">Если спрашивают <b>where and what</b>, <b>where and when</b>, <b>do you like... and why</b>, нужно ответить на обе части.</div>
+          <p>Пропуск одной части вопроса делает ответ неполным.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Чек-лист перед ответом</h2>
+          <p class="section-note">Отмечай пункты после ответа. Прогресс сохраняется в этом браузере.</p>
+        </div>
+        <button class="btn secondary" id="resetChecklist">Сбросить</button>
+      </div>
+      <div class="card">
+        <div class="progress-wrap"><div class="progress-bar" id="checkProgress"></div></div>
+        <p class="muted" id="checkText" style="margin-top:10px">0 из 10</p>
+      </div>
+      <div class="checklist" id="checklistBox" style="margin-top:16px"></div>
+    </section>
+
+    <section id="dont" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Нельзя, можно, не влияет</h2>
+          <p class="section-note">Кликни на карточку, затем выбери колонку. После проверки карточки подсветятся.</p>
+        </div>
+        <button class="btn secondary" id="resetSort">Сбросить</button>
+      </div>
+      <div class="card">
+        <h3>Карточки для сортировки</h3>
+        <div id="sortPool"></div>
+      </div>
+      <div class="mini-board" style="margin-top:16px">
+        <div class="dropzone" data-zone="zero"><h3>Ведёт к 0 баллов</h3></div>
+        <div class="dropzone" data-zone="ok"><h3>Не влияет, если полный ответ уже есть</h3></div>
+      </div>
+      <div class="choice-row">
+        <button class="btn" id="checkSort">Проверить сортировку</button>
+      </div>
+    </section>
+
+    <section id="evaluator" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Оцени ответ: 0 или 1</h2>
+          <p class="section-note">Прочитай вопрос и ответ ученика. Выбери балл, затем открой комментарий эксперта.</p>
+        </div>
+      </div>
+      <div class="grid cols-2" id="evalGrid"></div>
+    </section>
+
+    <section id="fix" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Найди ошибку и исправь</h2>
+          <p class="section-note">Выбери тип ошибки. Затем посмотри возможный исправленный вариант.</p>
+        </div>
+      </div>
+      <div class="grid cols-2" id="fixGrid"></div>
+    </section>
+
+    <section id="constructor" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Конструктор ответа</h2>
+          <p class="section-note">Выбери вопрос, собери 2–3 фразы из блоков и произнеси ответ вслух.</p>
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="card">
+          <h3>Банк вопросов</h3>
+          <div class="question-list" id="questionList"></div>
+        </div>
+        <div class="card">
+          <div class="qa">
+            <div class="q" id="currentQuestion">Выбери вопрос слева.</div>
+          </div>
+          <div class="answer-build" style="margin-top:14px">
+            <div class="build-box"><h3>Answer</h3><div id="stemsAnswer"></div></div>
+            <div class="build-box"><h3>Detail</h3><div id="stemsDetail"></div></div>
+            <div class="build-box"><h3>Reason / Opinion</h3><div id="stemsReason"></div></div>
+          </div>
+          <div style="margin-top:14px">
+            <h3>Мой ответ</h3>
+            <div class="constructed" id="constructed"></div>
+            <div class="choice-row">
+              <button class="btn secondary" id="clearConstructed">Очистить</button>
+              <button class="btn" id="speakConstructed">Озвучить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Тренировка: 40 секунд</h2>
+          <p class="section-note">Выбери вопрос, нажми старт и проговори ответ. Можно записать ключевые слова, затем сравнить с моделью.</p>
+        </div>
+      </div>
+      <div class="card timer-panel">
+        <div>
+          <div class="timer-circle" id="timerCircle"><span id="timerNum">40</span></div>
+          <div class="choice-row" style="justify-content:center">
+            <button class="btn small" id="startTimer">Старт</button>
+            <button class="btn small secondary" id="stopTimer">Стоп</button>
+          </div>
+        </div>
+        <div>
+          <div class="qa">
+            <div class="q" id="timerQuestion"></div>
+          </div>
+          <div class="choice-row">
+            <button class="btn secondary" id="nextTimerQuestion">Новый вопрос</button>
+            <button class="btn secondary" id="listenTimerQuestion">Прослушать вопрос</button>
+            <button class="btn" id="showSample">Показать пример</button>
+          </div>
+          <textarea id="timerNotes" placeholder="Запиши 2 ключевые фразы или произнеси ответ вслух."></textarea>
+          <div class="sample" id="sampleAnswer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="grammar" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Языковые зоны риска</h2>
+          <p class="section-note">Ошибки в этих элементах могут привести к 0 за конкретный ответ, если они элементарные и нарушают коммуникацию.</p>
+        </div>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Список элементов содержания</h3>
+          <div class="grammar-cloud" id="grammarCloud"></div>
+        </div>
+        <div class="card">
+          <h3 id="grammarTitle">Выбери тему</h3>
+          <p id="grammarText" class="muted">Нажми на элемент слева, чтобы увидеть типичную опасность и безопасную формулу.</p>
+          <div id="grammarExamples"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Артикли</h3>
+        <div class="ruleline">В отношении артиклей существенными считаются случаи, когда неверный выбор меняет смысл высказывания.</div>
+      </div>
+    </section>
+
+    <section id="quiz" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Мини-тест по памятке</h2>
+          <p class="section-note">12 быстрых вопросов. После выбора ответ подсветится, а комментарий появится ниже.</p>
+        </div>
+      </div>
+      <div class="card quiz-card">
+        <div>
+          <span class="pill blue" id="quizStep">Вопрос 1 из 12</span>
+          <span class="pill good" id="quizScore">0 баллов</span>
+        </div>
+        <h3 id="quizQuestion"></h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="feedback" id="quizFeedback"></div>
+        <div class="quiz-footer">
+          <button class="btn secondary" id="prevQuiz">Назад</button>
+          <button class="btn" id="nextQuiz">Дальше</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="printmemo" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Краткая печатная памятка</h2>
+          <p class="section-note">Один экран для повторения перед экзаменом.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Как получить 1 балл за ответ</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Нужно</th><th>Опасно</th><th>Безопасная формула</th></tr></thead>
+            <tbody>
+              <tr><td>Ответить на весь вопрос</td><td>Пропустить вторую часть вопроса</td><td>Direct answer + detail + reason</td></tr>
+              <tr><td>Дать минимум две содержательные фразы</td><td>Not many. Sure. I like it.</td><td>Yes, I do. I usually ..., because ...</td></tr>
+              <tr><td>Соблюдать время вопроса</td><td>Будущее в вопросе, настоящее в ответе</td><td>In ten years, I will ...</td></tr>
+              <tr><td>Не делать элементарных ошибок</td><td>make photos, another my friend, in social media</td><td>take photos, another friend of mine, on social media</td></tr>
+              <tr><td>Если why — объяснить причину</td><td>Только Yes / No</td><td>I think so because ...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="modal-actions"><button class="btn" id="closeModal">Закрыть</button></div>
+  </div>
+</div>
+
+<script>
+const sections = [
+  ['home','Старт'], ['rules','Памятка'], ['checklist','Чек-лист'], ['dont','Можно / нельзя'],
+  ['evaluator','0 или 1'], ['fix','Исправь'], ['constructor','Конструктор'], ['simulator','40 секунд'], ['grammar','Грамматика'], ['quiz','Мини-тест'], ['printmemo','Печать']
+];
+const nav = document.getElementById('nav');
+sections.forEach(([id,label])=>{
+  const b=document.createElement('button'); b.textContent=label; b.dataset.go=id; nav.appendChild(b);
+});
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.body.addEventListener('click',e=>{ const go=e.target.closest('[data-go]'); if(go) showScreen(go.dataset.go); });
+
+const ruleData = [
+  {n:'01', front:'2–3 фразы', back:'Ответ должен быть развёрнутым: минимум две содержательные фразы. Вводные фразы типа I think не считаются отдельным содержательным элементом.', ex:'I usually use buses because my school is far from home. It is cheaper than taking a taxi every day.'},
+  {n:'02', front:'Точно в вопрос', back:'Нужно отвечать именно на запрос интервьюера, а не говорить заученный топик.', ex:'Where do they go and what do they do? → They usually go to the sports centre, and they play volleyball there.'},
+  {n:'03', front:'Обе части вопроса', back:'Если вопрос состоит из двух частей, отвечай на обе. Иначе ответ неполный.', ex:'Where and when? → I go to the library after school on Fridays.'},
+  {n:'04', front:'Why = reason', back:'Если есть why, нужна причина или объяснение отношения.', ex:'Teenagers take selfies because they want to share moments with friends and express themselves.'},
+  {n:'05', front:'Время вопроса', back:'Прошлое, настоящее и будущее нужно сохранять в ответе.', ex:'How will you spend your free time? → I will probably travel more and learn another language.'},
+  {n:'06', front:'Без elementary errors', back:'Элементарные лексико-грамматические ошибки могут обнулить ответ.', ex:'take photos, on social media, another friend of mine, introduce themselves'}
+];
+const ruleCards = document.getElementById('ruleCards');
+ruleData.forEach(r=>{
+  const el=document.createElement('div'); el.className='flip-card';
+  el.innerHTML=`<div class="flip-inner"><div class="flip-face flip-front"><div><span class="num">${r.n}</span><div class="bigword">${r.front}</div></div><span class="muted">Нажми, чтобы открыть правило</span></div><div class="flip-face flip-back"><p><b>Правило.</b> ${r.back}</p><p><b>Пример.</b> ${r.ex}</p></div></div>`;
+  el.addEventListener('click',()=>el.classList.toggle('flipped'));
+  ruleCards.appendChild(el);
+});
+
+const checklist = [
+  'Я дал прямой ответ на вопрос интервьюера.',
+  'В ответе есть минимум две содержательные фразы.',
+  'Если вопрос из двух частей, я ответил на обе.',
+  'Если был вопрос why, я дал причину.',
+  'Я не использовал заученный топик вместо ответа.',
+  'Время глагола совпадает с вопросом: past / present / future.',
+  'В ответе нет элементарных ошибок: take photos, on social media, another friend of mine.',
+  'Я не начал с пустой фразы, которая не добавляет смысла.',
+  'Я не повторил одну и ту же мысль два раза.',
+  'Я уложился в 40 секунд без длинных пауз.'
+];
+const checklistBox = document.getElementById('checklistBox');
+checklist.forEach((txt,i)=>{
+  const label=document.createElement('label'); label.className='checkitem';
+  label.innerHTML=`<input type="checkbox" data-check="${i}"><span>${txt}</span>`;
+  checklistBox.appendChild(label);
+});
+function loadChecklist(){
+  const saved=JSON.parse(localStorage.getItem('ege3check')||'[]');
+  document.querySelectorAll('[data-check]').forEach(ch=>ch.checked=saved.includes(Number(ch.dataset.check)));
+  updateChecklist();
+}
+function updateChecklist(){
+  const checked=[...document.querySelectorAll('[data-check]')].filter(c=>c.checked).map(c=>Number(c.dataset.check));
+  localStorage.setItem('ege3check',JSON.stringify(checked));
+  const pct=Math.round(checked.length/checklist.length*100);
+  document.getElementById('checkProgress').style.width=pct+'%';
+  document.getElementById('checkText').textContent=`${checked.length} из ${checklist.length}`;
+}
+checklistBox.addEventListener('change',updateChecklist);
+document.getElementById('resetChecklist').addEventListener('click',()=>{localStorage.removeItem('ege3check'); loadChecklist();});
+loadChecklist();
+
+const sortItems = [
+  {t:'Ответ одним словом: Sure.', zone:'zero'},
+  {t:'Ответ из 2–3 фраз, но третья фраза не закончена.', zone:'ok'},
+  {t:'В вопросе будущее время, в ответе ученик говорит в настоящем.', zone:'zero'},
+  {t:'Ученик назвал один вид спорта, хотя в вопросе было множественное число.', zone:'ok'},
+  {t:'Фраза I think стоит в начале, но дальше есть полный ответ.', zone:'ok'},
+  {t:'Неверная лексическая сочетаемость: make photos.', zone:'zero'},
+  {t:'Ученик отвечает фрагментом топика из 7–8 предложений вместо конкретного ответа.', zone:'zero'},
+  {t:'Ученик описал два жанра фильмов, но объяснил только один.', zone:'ok'}
+];
+const sortPool = document.getElementById('sortPool');
+function renderSort(){
+  document.querySelectorAll('.dropzone .sort-card').forEach(x=>x.remove()); sortPool.innerHTML='';
+  sortItems.forEach((it,i)=>{
+    const d=document.createElement('div'); d.className='sort-card'; d.draggable=true; d.dataset.index=i; d.textContent=it.t;
+    sortPool.appendChild(d);
+  });
+}
+renderSort();
+let selectedSort=null;
+document.addEventListener('click',e=>{
+  const card=e.target.closest('.sort-card');
+  if(card){ document.querySelectorAll('.sort-card').forEach(c=>c.classList.remove('selected')); card.classList.add('selected'); selectedSort=card; return; }
+  const zone=e.target.closest('.dropzone');
+  if(zone && selectedSort){ zone.appendChild(selectedSort); selectedSort.classList.remove('selected'); selectedSort=null; }
+});
+document.addEventListener('dragstart',e=>{ if(e.target.classList.contains('sort-card')) e.dataTransfer.setData('text/plain',e.target.dataset.index); });
+document.querySelectorAll('.dropzone').forEach(z=>{
+  z.addEventListener('dragover',e=>e.preventDefault());
+  z.addEventListener('drop',e=>{e.preventDefault(); const idx=e.dataTransfer.getData('text/plain'); const card=document.querySelector(`.sort-card[data-index="${idx}"]`); if(card) z.appendChild(card);});
+});
+document.getElementById('checkSort').addEventListener('click',()=>{
+  document.querySelectorAll('.dropzone .sort-card').forEach(card=>{
+    const zone=card.closest('.dropzone').dataset.zone;
+    const item=sortItems[Number(card.dataset.index)];
+    card.classList.toggle('correct',zone===item.zone);
+    card.classList.toggle('wrong',zone!==item.zone);
+  });
+});
+document.getElementById('resetSort').addEventListener('click',renderSort);
+
+const evals = [
+  {q:'Why do you think teenagers often experiment with their clothes?', a:'I think teenagers often experiment with their clothes because they want to introduce themselves.', score:0, fb:'0 баллов: лексическая ошибка нарушает коммуникацию. Правильно: express themselves / show their personality.'},
+  {q:'Do you use public transport on a regular basis?', a:'Yes, I use public transport like buses because I live far from school. My mum is often busy, so I usually take a bus on weekdays.', score:1, fb:'1 балл: ответ полный, понятный, есть причина. Ошибки элементарного уровня отсутствуют.'},
+  {q:'Do you like shopping? Is shopping a popular activity in Russia?', a:'Yes, I like shopping and in Russia it is a very popular activity. Many teenagers and young people go to malls every month.', score:1, fb:'1 балл: ученик ответил на обе части вопроса, объём достаточный.'},
+  {q:'Why do you think so many people enjoy taking selfies?', a:'I think they enjoy it because selfies are very easy to take. Also, when people get dressed up or do make-ups, they love themselves and they like doing photos of themselves in social media.', score:0, fb:'0 баллов: есть элементарные ошибки и неверная сочетаемость: put on makeup / take photos / on social media.'},
+  {q:'How do your friends spend their free time? Where do they go and what do they do?', a:'My best friend plays the guitar and the piano, and it helps her relax. Another friend of mine plays football and is also interested in cooking.', score:0, fb:'0 баллов: нет ответа на часть where do they go? Нужно назвать место.'},
+  {q:'How do you think you will spend your free time in ten years’ time?', a:'I will spend my free time in a great way, I think. I will probably study Spanish and German, and I would also like to learn French.', score:1, fb:'1 балл: ответ в будущем времени, объём достаточный, смысл понятен.'}
+];
+const evalGrid=document.getElementById('evalGrid');
+evals.forEach((x,i)=>{
+  const card=document.createElement('div'); card.className='card scenario';
+  card.innerHTML=`<div class="qa"><div class="q">Interviewer: ${x.q}</div><div class="a"><b>Student:</b> ${x.a}</div></div><div class="choice-row"><button class="btn small good" data-eval="${i}" data-score="1">1 балл</button><button class="btn small bad" data-eval="${i}" data-score="0">0 баллов</button></div><div class="feedback ${x.score===1?'good':'bad'}" id="evalFb${i}">${x.fb}</div>`;
+  evalGrid.appendChild(card);
+});
+evalGrid.addEventListener('click',e=>{
+  const b=e.target.closest('[data-eval]'); if(!b) return;
+  const i=Number(b.dataset.eval), chosen=Number(b.dataset.score), item=evals[i];
+  const fb=document.getElementById('evalFb'+i); fb.classList.add('show');
+  b.classList.toggle('correct',chosen===item.score);
+  b.classList.toggle('wrong',chosen!==item.score);
+});
+
+const fixes = [
+  {q:'People like doing photos of themselves in social media.', types:['Лексическая сочетаемость','Предлог','Порядок слов'], answer:'People like taking photos of themselves and posting them on social media.', correct:['Лексическая сочетаемость','Предлог']},
+  {q:'Another my best friend plays football.', types:['Порядок слов','Possessive case','Артикль'], answer:'Another friend of mine plays football. / My other best friend plays football.', correct:['Порядок слов']},
+  {q:'In ten years I spend my free time with friends.', types:['Время глагола','Артикль','Модальный глагол'], answer:'In ten years I will spend my free time with friends.', correct:['Время глагола']},
+  {q:'I would prefer tea yesterday.', types:['would prefer vs prefer','Время глагола','Plural nouns'], answer:'Yesterday I preferred tea. / I would prefer tea now.', correct:['would prefer vs prefer','Время глагола']},
+  {q:'There is many people in the mall.', types:['There + to be','many / much','Passive voice'], answer:'There are many people in the mall.', correct:['There + to be','many / much']},
+  {q:'She is more tall than me.', types:['Comparative degree','Pronoun','Present Perfect'], answer:'She is taller than me. / She is taller than I am.', correct:['Comparative degree']}
+];
+const fixGrid=document.getElementById('fixGrid');
+fixes.forEach((f,i)=>{
+  const tags=f.types.map(t=>`<button class="tag-btn" data-fix="${i}" data-tag="${t}">${t}</button>`).join('');
+  const card=document.createElement('div'); card.className='card';
+  card.innerHTML=`<div class="qa"><div class="q">Ошибка:</div><div class="a">${f.q}</div></div><div class="tag-bank">${tags}</div><div class="choice-row"><button class="btn small" data-showfix="${i}">Проверить</button></div><div class="feedback good" id="fixFb${i}"><b>Возможный вариант:</b> ${f.answer}</div>`;
+  fixGrid.appendChild(card);
+});
+fixGrid.addEventListener('click',e=>{
+  const tag=e.target.closest('[data-tag]');
+  if(tag){ tag.classList.toggle('selected'); return; }
+  const show=e.target.closest('[data-showfix]');
+  if(show){
+    const i=Number(show.dataset.showfix); const f=fixes[i];
+    document.querySelectorAll(`[data-fix="${i}"]`).forEach(btn=>{
+      const good=f.correct.includes(btn.dataset.tag);
+      if(btn.classList.contains('selected')) btn.style.borderColor=good?'#0f766e':'#b42318';
+      if(good) btn.classList.add('selected');
+    });
+    document.getElementById('fixFb'+i).classList.add('show');
+  }
+});
+
+const questions = [
+  {q:'Why do you think teenagers often experiment with their clothes?', sample:'Teenagers often experiment with their clothes because they want to express themselves. Clothes help them show their personality and feel more confident among their friends.'},
+  {q:'Do you use public transport on a regular basis?', sample:'Yes, I do. I usually take a bus to school because it is cheaper and more convenient than asking my parents to drive me.'},
+  {q:'Do you like shopping? Is shopping popular among teenagers?', sample:'Yes, I like shopping, especially when I need new clothes or presents. I think shopping is quite popular among teenagers because malls are places where they can meet friends too.'},
+  {q:'Why do so many people enjoy taking selfies?', sample:'Many people enjoy taking selfies because it is a quick way to capture a moment. They also like sharing photos online and getting reactions from friends.'},
+  {q:'How do your friends spend their free time? Where do they go and what do they do?', sample:'My friends usually go to the sports centre after school and play volleyball there. At weekends, they sometimes meet in a café and talk about music or films.'},
+  {q:'How do you think you will spend your free time in ten years’ time?', sample:'In ten years, I will probably spend my free time travelling and learning new skills. I would also like to do more sport because I want to stay healthy.'},
+  {q:'Would you prefer to live in a big city or in the countryside?', sample:'I would prefer to live in a big city because there are more opportunities for work and education. However, I would try to spend weekends in the countryside to relax.'},
+  {q:'What books did you enjoy reading when you were a child?', sample:'When I was a child, I enjoyed adventure books because they were exciting and easy to imagine. My favourite stories were about children who solved mysteries.'},
+  {q:'What school subject will be useful for your future career?', sample:'English will definitely be useful for my future career because many jobs require communication with people from other countries. It can also help me study online courses.'},
+  {q:'Do you think students should wear a school uniform? Why?', sample:'I think students should wear a school uniform because it makes school life more organised. It can also save time in the morning, as students do not have to choose what to wear.'}
+];
+const stems = {
+  answer:['Yes, I do.', 'No, I do not think so.', 'I would prefer...', 'In my opinion, ...', 'I usually...', 'In the future, I will probably...'],
+  detail:['For example, ...', 'It is especially important when...', 'Most teenagers in my area...', 'My friends and I often...', 'This helps people...', 'It gives students a chance to...'],
+  reason:['because...', 'That is why...', 'The main reason is that...', 'I think it is useful because...', 'However, ...', 'As a result, ...']
+};
+const qList=document.getElementById('questionList');
+const currQ=document.getElementById('currentQuestion');
+questions.forEach((q,i)=>{
+  const b=document.createElement('button'); b.className='question-chip'; b.textContent=q.q; b.dataset.q=i; qList.appendChild(b);
+});
+function renderStems(){
+  [['stemsAnswer','answer'],['stemsDetail','detail'],['stemsReason','reason']].forEach(([id,key])=>{
+    const box=document.getElementById(id); box.innerHTML='';
+    stems[key].forEach(s=>{const d=document.createElement('div'); d.className='sentence-stem'; d.textContent=s; d.addEventListener('click',()=>addConstructed(s)); box.appendChild(d);});
+  });
+}
+function addConstructed(s){ const out=document.getElementById('constructed'); const span=document.createElement('span'); span.textContent=s; out.appendChild(span); }
+qList.addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]'); if(!b) return;
+  document.querySelectorAll('.question-chip').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  currQ.textContent=questions[Number(b.dataset.q)].q;
+});
+document.getElementById('clearConstructed').addEventListener('click',()=>document.getElementById('constructed').innerHTML='');
+document.getElementById('speakConstructed').addEventListener('click',()=>speak([...document.querySelectorAll('#constructed span')].map(x=>x.textContent).join(' ')));
+renderStems();
+
+function speak(text){
+  if(!text || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang='en-GB'; u.rate=.92; speechSynthesis.speak(u);
+}
+let timerIndex=0, timerLeft=40, timerInt=null;
+const timerNum=document.getElementById('timerNum'), timerCircle=document.getElementById('timerCircle');
+function setTimerQuestion(i){
+  timerIndex=i; document.getElementById('timerQuestion').textContent=questions[i].q; document.getElementById('sampleAnswer').textContent=questions[i].sample; document.getElementById('sampleAnswer').classList.remove('show'); document.getElementById('timerNotes').value='';
+}
+function renderTimer(){
+  timerNum.textContent=timerLeft; const pct=timerLeft/40*100; timerCircle.style.background=`conic-gradient(var(--brand) ${pct}%, #e6edf7 0)`;
+}
+document.getElementById('startTimer').addEventListener('click',()=>{
+  clearInterval(timerInt); timerLeft=40; renderTimer();
+  timerInt=setInterval(()=>{timerLeft--; renderTimer(); if(timerLeft<=0){clearInterval(timerInt); timerInt=null;}},1000);
+});
+document.getElementById('stopTimer').addEventListener('click',()=>{clearInterval(timerInt); timerInt=null;});
+document.getElementById('nextTimerQuestion').addEventListener('click',()=>{clearInterval(timerInt); timerLeft=40; renderTimer(); setTimerQuestion((timerIndex+1)%questions.length);});
+document.getElementById('listenTimerQuestion').addEventListener('click',()=>speak(questions[timerIndex].q));
+document.getElementById('showSample').addEventListener('click',()=>document.getElementById('sampleAnswer').classList.toggle('show'));
+setTimerQuestion(0); renderTimer();
+
+const grammar = [
+  {t:'Comparatives / superlatives', text:'Не смешивай формы: taller, the tallest, more interesting, the most interesting.', ex:['She is taller than me.', 'This is the most useful subject for my future.']},
+  {t:'Adjectives and adverbs', text:'Adjective описывает существительное, adverb описывает действие.', ex:['It is a good idea.', 'She speaks English well.']},
+  {t:'Articles', text:'Артикль важен, когда меняет смысл высказывания.', ex:['I go to school.', 'I saw a school near my house.']},
+  {t:'Future actions', text:'Для будущего используй will, be going to, Present Continuous по смыслу.', ex:['I will probably travel more.', 'I am going to take extra English classes.']},
+  {t:'Imperatives', text:'Не добавляй лишний subject в повелительное наклонение.', ex:['Look at the picture.', 'Do not use your phone during the exam.']},
+  {t:'Linking verbs', text:'После be, look, feel, seem часто нужен adjective.', ex:['She seems tired.', 'This idea looks interesting.']},
+  {t:'I prefer / I’d prefer', text:'I prefer — обычное предпочтение. I’d prefer — выбор в конкретной ситуации.', ex:['I prefer tea to coffee.', 'I’d prefer to stay at home today.']},
+  {t:'Modals: can / could', text:'can — возможность сейчас, could — возможность в прошлом или вежливая форма.', ex:['I can use public transport.', 'When I was younger, I could swim very fast.']},
+  {t:'Have to / should / must', text:'have to — необходимость, should — совет, must — сильная обязанность.', ex:['I have to take a bus.', 'Students should plan their answers.']},
+  {t:'Countable / uncountable nouns', text:'many с исчисляемыми, much с неисчисляемыми; следи за plural forms.', ex:['many people', 'much time', 'a lot of information']},
+  {t:'Passive voice', text:'В Present/Past Simple: is/are + V3, was/were + V3.', ex:['The museum is visited by many tourists.', 'The book was written in 1999.']},
+  {t:'Present and Past Simple', text:'Present Simple для привычек, Past Simple для завершённых действий в прошлом.', ex:['I go there every week.', 'I went there last Sunday.']},
+  {t:'Present and Past Continuous', text:'Continuous показывает процесс в момент речи или в момент прошлого.', ex:['I am preparing for exams now.', 'I was reading at 7 p.m.']},
+  {t:'Possessive case', text:'Используй my friend’s hobby, not the hobby of my friend в простых ответах.', ex:['My friend’s hobby is football.', 'My parents’ car is old.']},
+  {t:'Prepositions', text:'Место, время, направление: at school, in the morning, to the city centre.', ex:['on social media', 'at weekends', 'go to school']},
+  {t:'Present Perfect', text:'Используй для опыта или результата, если нет конкретного времени в прошлом.', ex:['I have never tried it.', 'I have visited this place twice.']},
+  {t:'Pronouns', text:'Не путай subject/object/possessive forms.', ex:['She helps me.', 'This is her book.']},
+  {t:'There + to be / It + to be', text:'There is/are — существование; It is — оценка, погода, время.', ex:['There are many clubs at school.', 'It is useful for my future.']},
+  {t:'Verb + ing / to infinitive', text:'enjoy/like/hate/love doing; want/would like to do.', ex:['I enjoy taking photos.', 'I want to learn French.']},
+  {t:'Word order', text:'В вопросах и утверждениях порядок слов должен быть стандартным.', ex:['Where do they go?', 'I usually spend time with my friends.']}
+];
+const cloud=document.getElementById('grammarCloud');
+grammar.forEach((g,i)=>{const b=document.createElement('button'); b.textContent=g.t; b.dataset.g=i; cloud.appendChild(b);});
+cloud.addEventListener('click',e=>{
+  const b=e.target.closest('[data-g]'); if(!b) return; const g=grammar[Number(b.dataset.g)];
+  document.getElementById('grammarTitle').textContent=g.t;
+  document.getElementById('grammarText').textContent=g.text;
+  document.getElementById('grammarExamples').innerHTML=g.ex.map(x=>`<div class="ruleline">${x}</div>`).join('');
+});
+
+const quiz = [
+  {q:'Сколько содержательных фраз минимум нужно для полного ответа?', opts:['Одна','Две','Пять','Неважно'], a:1, fb:'Минимум две содержательные фразы.'},
+  {q:'Фраза I think сама по себе входит в объём ответа?', opts:['Да','Нет','Только в первом вопросе','Только с because'], a:1, fb:'I think не считается отдельным содержательным элементом.'},
+  {q:'Вопрос: Where do they go and what do they do? Что обязательно?', opts:['Ответить только where','Ответить только what','Ответить на обе части','Можно сказать I do not know'], a:2, fb:'Нужно закрыть обе части вопроса.'},
+  {q:'Вопрос с why требует...', opts:['примера или причины','только yes/no','ответа в Past Simple','минимум 5 предложений'], a:0, fb:'Why требует аргументации.'},
+  {q:'Как правильно?', opts:['make photos','do photos','take photos','create photos always'], a:2, fb:'Правильная сочетаемость: take photos.'},
+  {q:'Как правильно?', opts:['in social media','on social media','at social media','to social media'], a:1, fb:'Нужный предлог: on social media.'},
+  {q:'Вопрос о будущем. Безопасное начало ответа:', opts:['I usually spend...','I spent...','I will probably spend...','I am spend...'], a:2, fb:'Сохраняем будущее время.'},
+  {q:'Ответ Not many. без продолжения...', opts:['засчитывается','не засчитывается','даёт 2 балла','заменяет полный ответ'], a:1, fb:'Одно слово или неполная фраза не дают полного ответа.'},
+  {q:'Если ученик говорит об одном виде спорта вместо нескольких, это...', opts:['всегда 0','не влияет, если ответ полный','ошибка фонетики','ошибка артикля'], a:1, fb:'Множественное число в вопросе не требует обязательно перечислять несколько объектов, если ответ полный.'},
+  {q:'Элементарная грамматическая ошибка в одном предложении...', opts:['может привести к 0','всегда игнорируется','даёт дополнительное время','важна только в письме'], a:0, fb:'Для конкретного ответа это может стать причиной 0.'},
+  {q:'Что лучше для ответа would you prefer...?', opts:['I prefer... always','I would prefer...','I preferred... yesterday','I am prefer...'], a:1, fb:'На would you prefer безопасно отвечать I would prefer.'},
+  {q:'Фрагмент заученного топика из 7–8 предложений вместо ответа...', opts:['полезен','опасен','всегда даёт 1 балл','не проверяется'], a:1, fb:'Нужно отвечать конкретно на вопрос интервьюера.'}
+];
+let qi=0; const qChosen = new Array(quiz.length).fill(null);
+function renderQuiz(){
+  const item=quiz[qi];
+  document.getElementById('quizStep').textContent=`Вопрос ${qi+1} из ${quiz.length}`;
+  document.getElementById('quizQuestion').textContent=item.q;
+  document.getElementById('quizScore').textContent=`${qChosen.filter((v,i)=>v===quiz[i].a).length} баллов`;
+  const box=document.getElementById('quizOptions'); box.innerHTML='';
+  item.opts.forEach((o,i)=>{const b=document.createElement('button'); b.textContent=o; b.dataset.opt=i; if(qChosen[qi]!==null){b.classList.toggle('correct',i===item.a); b.classList.toggle('wrong',qChosen[qi]===i && i!==item.a);} box.appendChild(b);});
+  const fb=document.getElementById('quizFeedback'); fb.className='feedback'; fb.textContent=''; if(qChosen[qi]!==null){fb.textContent=item.fb; fb.classList.add('show',qChosen[qi]===item.a?'good':'bad');}
+}
+document.getElementById('quizOptions').addEventListener('click',e=>{const b=e.target.closest('[data-opt]'); if(!b) return; qChosen[qi]=Number(b.dataset.opt); renderQuiz();});
+document.getElementById('nextQuiz').addEventListener('click',()=>{qi=(qi+1)%quiz.length; renderQuiz();});
+document.getElementById('prevQuiz').addEventListener('click',()=>{qi=(qi-1+quiz.length)%quiz.length; renderQuiz();});
+renderQuiz();
+
+const modal=document.getElementById('modalBackdrop');
+document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal) modal.classList.remove('show')});
+</script>
+</body>
+</html>

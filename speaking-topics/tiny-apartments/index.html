@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tiny Homes, Big Choices</title>
+<style>
+:root{
+  --ink:#18222f;
+  --muted:#667789;
+  --paper:#fffdf8;
+  --card:#ffffff;
+  --line:#e3dccf;
+  --accent:#b87333;
+  --accent2:#1f6f78;
+  --accent3:#243447;
+  --soft:#f6f0e6;
+  --soft2:#eef6f4;
+  --good:#13795b;
+  --bad:#b42318;
+  --warn:#a15c00;
+  --shadow:0 24px 60px rgba(20,28,38,.14);
+  --radius:28px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter, Arial, Helvetica, sans-serif;color:var(--ink);background:linear-gradient(135deg,#f8f2e9,#e9f0ef 52%,#f5efe4) fixed;}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 4%,rgba(184,115,51,.17),transparent 27%),radial-gradient(circle at 90% 11%,rgba(31,111,120,.15),transparent 28%);z-index:-1}
+button,select,input,textarea{font-family:inherit}
+.app{max-width:1400px;margin:0 auto;padding:16px}
+.header{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.75fr);gap:14px;align-items:stretch;margin-bottom:14px}
+.hero{min-height:270px;border-radius:36px;overflow:hidden;position:relative;background:linear-gradient(90deg,rgba(12,17,24,.82),rgba(12,17,24,.45),rgba(12,17,24,.13)),url('https://i.ytimg.com/vi/lvZr4vTV7y8/maxresdefault.jpg') center/cover;border:1px solid rgba(255,255,255,.55);box-shadow:var(--shadow);display:flex;align-items:flex-end}
+.heroContent{padding:30px;max-width:900px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.28)}
+.eyebrow{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:14px}
+h1{margin:0;font-size:clamp(35px,4.7vw,70px);line-height:.92;letter-spacing:-2.6px;font-weight:950}.subtitle{margin:14px 0 0;color:rgba(255,255,255,.9);font-weight:760;font-size:17px;line-height:1.42;max-width:780px}
+.miniFacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:rgba(255,253,248,.72);border:1px solid rgba(255,255,255,.66);border-radius:34px;padding:12px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.fact{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff,#f8f3ea);border:1px solid var(--line);border-radius:23px;padding:16px 14px;box-shadow:0 10px 22px rgba(22,28,36,.07);min-height:106px;display:flex;flex-direction:column;justify-content:flex-end}.fact:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(184,115,51,.10),transparent 48%);pointer-events:none}.fact .num{position:relative;font-size:31px;font-weight:950;color:#1f2e3a;line-height:.95}.fact .txt{position:relative;font-size:11px;color:var(--muted);font-weight:900;margin-top:7px;text-transform:uppercase;letter-spacing:.08em;line-height:1.25}
+.layout{display:grid;grid-template-columns:430px 1fr;gap:15px;align-items:start}.left{position:sticky;top:12px;align-self:start;background:rgba(255,253,248,.84);border:1px solid rgba(255,255,255,.72);border-radius:32px;padding:14px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.videoTabs{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}.videoTabs button{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.92);padding:10px 12px;text-align:left;font-weight:950;cursor:pointer;color:#263340;transition:.16s}.videoTabs button:hover{transform:translateY(-1px);border-color:#c9aa89}.videoTabs button.active{background:#17212b;color:#fff;border-color:#17212b}.videoTabs span{display:block;font-size:11px;opacity:.72;margin-top:3px;font-weight:800}
+.videoBox{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.58);background:#0d1218;box-shadow:0 16px 34px rgba(15,23,42,.16)}.videoBox iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.sourceNote{font-size:12px;color:#566371;font-weight:800;line-height:1.38;margin:9px 3px 0}
+.photoGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sidePhoto{margin:0;border-radius:22px;overflow:hidden;position:relative;min-height:103px;border:1px solid rgba(255,255,255,.78);box-shadow:0 12px 26px rgba(22,28,36,.10);background:#ddd}.sidePhoto.large{grid-column:1/-1;min-height:122px}.sidePhoto img{width:100%;height:100%;min-height:inherit;object-fit:cover;display:block;filter:saturate(.96) contrast(1.02)}.sidePhoto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(0,0,0,.62))}.sidePhoto figcaption{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;font-size:12px;font-weight:950;letter-spacing:.02em;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.galleryTitle{margin:14px 2px 8px;font-size:12px;font-weight:950;color:#3c4a57;text-transform:uppercase;letter-spacing:.08em}.frameStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.videoFrame{margin:0;border-radius:17px;overflow:hidden;position:relative;min-height:72px;border:1px solid rgba(255,255,255,.78);box-shadow:0 9px 18px rgba(22,28,36,.09);background:#d9d9d9}.videoFrame img{width:100%;height:100%;min-height:72px;object-fit:cover;display:block}.videoFrame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.58))}.videoFrame figcaption{position:absolute;left:8px;right:8px;bottom:6px;color:#fff;font-size:10px;font-weight:950;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.keywordDock{margin-top:10px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#fff,#f7f0e7);padding:11px;font-size:12px;line-height:1.45;color:#5e6872;font-weight:850}.keywordDock b{color:#17212b}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;max-height:360px;overflow:auto;padding-right:3px}.nav::-webkit-scrollbar{width:7px}.nav::-webkit-scrollbar-thumb{background:#cbbca9;border-radius:999px}.nav button{border:1px solid var(--line);background:rgba(255,255,255,.92);border-radius:17px;padding:10px;text-align:left;cursor:pointer;min-height:50px;transition:.15s ease;box-shadow:0 8px 18px rgba(22,28,36,.055)}.nav button:hover{transform:translateY(-1px);border-color:#c9aa89}.nav button.active{background:#17212b;color:#fff;border-color:#17212b}.nav b{display:block;font-size:12.5px;line-height:1.1}.nav span{display:block;font-size:10.5px;opacity:.72;margin-top:3px;font-weight:800}.progressWrap{margin-top:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:20px;padding:11px}.progressMeta{display:flex;justify-content:space-between;font-size:12px;font-weight:950;color:#5e6872;margin-bottom:8px}.progress{height:9px;background:#eee6dc;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:.25s}
+.right{min-height:720px}.panel{display:none;background:rgba(255,253,248,.90);border:1px solid rgba(255,255,255,.72);border-radius:32px;padding:19px;box-shadow:var(--shadow);animation:fade .18s ease;backdrop-filter:blur(10px)}.panel.active{display:block}@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.taskHead{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:15px}h2{margin:0;font-size:26px;letter-spacing:-.55px}.taskHead p{margin:7px 0 0;color:#63717f;font-weight:780;line-height:1.38}.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#17212b;color:#fff;padding:8px 11px;font-weight:950;font-size:12px;white-space:nowrap;box-shadow:0 8px 18px rgba(23,33,43,.12)}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:12px;box-shadow:0 8px 20px rgba(22,28,36,.055)}.articleText{font-size:17.5px;line-height:1.58}.articleText p{margin:0 0 12px}.articleText .hi{background:linear-gradient(180deg,transparent 56%,#f1d7a9 56%);font-weight:950}.articleText .blue{color:var(--accent2);font-weight:950}.note{font-size:13px;color:#63717f;line-height:1.44;font-weight:800}.miniTitle{margin:0 0 9px;font-size:19px;font-weight:950;color:#253241}.sourceFooter{font-size:11.5px;color:#7b8794;font-weight:760;margin-top:10px;line-height:1.35}.textGrid{display:grid;grid-template-columns:1fr;gap:12px}.storyCard{padding:0;overflow:hidden}.storyPhoto{display:block;width:100%;height:172px;object-fit:cover;border-bottom:1px solid var(--line)}.storyBody{padding:16px}.storyBody h3{font-size:21px;margin:0 0 10px}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chip{background:#eef6f4;border:1px solid #c9dfd8;color:#23413b;border-radius:999px;padding:8px 12px;font-weight:950;font-size:14px}.chip.yellow{background:#fbefd9;border-color:#e7d0a7;color:#684714}.chip.mint{background:#e8f5ef;border-color:#c3ddcf;color:#174635}.chip.coral{background:#f7e7de;border-color:#e6c7b8;color:#79371d}.chip.dark{background:#17212b;color:#fff;border-color:#17212b}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.primary,.secondary,.ghost{border:0;border-radius:15px;padding:11px 14px;font-weight:950;cursor:pointer;font-size:14px}.primary{background:var(--accent2);color:#fff}.secondary{background:var(--accent);color:#fff}.ghost{background:#f0ebe3;color:#1d2b42;border:1px solid #d8cdbc}.primary:hover,.secondary:hover,.ghost:hover{filter:brightness(.97);transform:translateY(-1px)}
+.result{margin-top:10px;font-weight:950;min-height:22px}.correctText{color:var(--good)}.wrongText{color:var(--bad)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.flashCard{perspective:900px;min-height:160px}.flashInner{position:relative;width:100%;height:100%;min-height:160px;transition:transform .45s;transform-style:preserve-3d}.flashCard.flipped .flashInner{transform:rotateY(180deg)}.face{position:absolute;inset:0;border:1px solid var(--line);border-radius:20px;background:#fff;backface-visibility:hidden;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 18px rgba(22,28,36,.06)}.front{background:linear-gradient(135deg,#ffffff,#f4efe6)}.back{transform:rotateY(180deg);background:linear-gradient(135deg,#ffffff,#edf6f4)}.term{font-size:19px;font-weight:950}.trans{font-size:17px;font-weight:950;color:#7c4b19}.ex{font-size:13px;line-height:1.35;color:#3f4b57;font-weight:780;margin-top:8px}.listen{align-self:flex-start;border:1px solid #d5c8b8;background:#fff;border-radius:999px;padding:7px 11px;font-weight:950;cursor:pointer;color:#253241}
+.choiceItem{border:1px solid var(--line);border-radius:21px;padding:14px;margin:10px 0;background:rgba(255,255,255,.95);box-shadow:0 8px 18px rgba(22,28,36,.045)}.stem{font-size:16px;line-height:1.37;font-weight:870;margin-bottom:9px}.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{border:1px solid #d0c5b6;background:#fff;border-radius:999px;padding:8px 12px;font-weight:950;cursor:pointer;color:#253241}.choice:hover{border-color:#b87333}.choice.selected{background:#17212b;color:#fff;border-color:#17212b}.choice.correct{background:#e4f5ec;color:#075234;border-color:#8ed4ae}.choice.wrong{background:#fde8e4;color:#8b1b12;border-color:#f0a49a}
+.answerLine{display:grid;grid-template-columns:1fr 220px;gap:10px;align-items:center;border-bottom:1px dashed #d7cdbc;padding:11px 0}.answerLine:last-child{border-bottom:0}.smallInput{width:100%;border:1px solid #d0c5b6;border-radius:15px;padding:10px;font-weight:850;font-size:15px}.smallInput:focus{outline:2px solid rgba(31,111,120,.15)}.inputWide{grid-template-columns:1fr 280px}.bankTitle{font-size:12px;color:var(--muted);font-weight:950;text-transform:uppercase;letter-spacing:.08em;margin:2px 0 8px}
+.timer{display:flex;align-items:center;gap:12px;background:#f7f1e8;border:1px solid var(--line);border-radius:21px;padding:12px;margin-bottom:12px}.timer strong{font-size:30px}.timeBar{height:10px;background:#e5dbc9;flex:1;border-radius:999px;overflow:hidden}.timeBar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:999px}.quizQ{font-size:21px;font-weight:950;margin-bottom:12px}.quizOptions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quizOptions button{text-align:left;border:1px solid #d0c5b6;background:#fff;border-radius:18px;padding:13px;font-weight:900;cursor:pointer}.quizOptions button:hover{background:#f7f1e8}.scoreBig{font-size:38px;font-weight:950;color:var(--accent2)}
+.speakBox{border:1px solid rgba(255,255,255,.6);border-radius:28px;background:linear-gradient(90deg,rgba(13,18,24,.78),rgba(13,18,24,.48)),url('https://i.ytimg.com/vi/TYVJbupG3Xg/maxresdefault.jpg') center/cover;color:#fff;padding:24px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 38px rgba(22,28,36,.18)}.prompt{font-size:27px;line-height:1.22;font-weight:950;text-shadow:0 3px 18px rgba(0,0,0,.25)}.frames{display:grid;grid-template-columns:1fr 1fr;gap:10px}.frame{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:19px;padding:13px;font-size:14px;line-height:1.36;color:#253241;font-weight:780}.sourceLinks{font-size:11.5px;color:#7b8794;font-weight:780;margin-top:12px;line-height:1.35}
+@media(max-width:1050px){.header,.layout{grid-template-columns:1fr}.left{position:relative;top:auto}.nav{max-height:none}.hero{min-height:240px}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.miniFacts,.nav,.grid2,.grid3,.frames,.photoGrid{grid-template-columns:1fr}.answerLine,.inputWide{grid-template-columns:1fr}.taskHead{display:block}.pill{margin-top:10px}.quizOptions{grid-template-columns:1fr}.app{padding:10px}.heroContent{padding:22px}.storyPhoto{height:145px}}
+
+.factBank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.factCard{background:linear-gradient(145deg,#fff,#f7f0e7);border:1px solid var(--line);border-radius:24px;padding:15px;box-shadow:0 8px 20px rgba(22,28,36,.055);min-height:132px}
+.factCard h3{margin:0 0 8px;font-size:16px;color:#17212b;letter-spacing:-.2px}.factCard p{margin:0;color:#4d5b67;font-weight:800;line-height:1.42;font-size:14px}.tagRow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}.tagSmall{display:inline-flex;border-radius:999px;background:#17212b;color:#fff;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:950;padding:6px 8px}.tagSmall.jp{background:#8a4f2a}.tagSmall.uk{background:#1f6f78}.tagSmall.buy{background:#3f4a59}.tagSmall.rent{background:#68724c}
+.compareNote{border-left:4px solid var(--accent2);background:#eef6f4;border-radius:18px;padding:12px 13px;color:#33414d;font-size:14px;font-weight:850;line-height:1.45;margin-bottom:12px}
+@media(max-width:720px){.factBank{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="hero">
+      <div class="heroContent">
+        <div class="eyebrow">Microflats · urban living · conditionals</div>
+        <h1>Tiny Homes, Big Choices</h1>
+        <p class="subtitle">Three videos, three advanced texts, real video frames, vocabulary, phrasal verbs, word-building, grammar and conditional sentences.</p>
+      </div>
+    </div>
+    <div class="miniFacts">
+      <div class="fact"><div class="num">£275k</div><div class="txt">London video home</div></div>
+      <div class="fact"><div class="num">7 m²</div><div class="txt">Guardian microflat</div></div>
+      <div class="fact"><div class="num">8 m²</div><div class="txt">Tokyo apartment</div></div>
+      <div class="fact"><div class="num">¥69k</div><div class="txt">Tokyo monthly rent</div></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="left">
+      <div class="videoTabs" id="videoTabs"></div>
+      <div class="videoBox"><iframe id="videoFrame" src="https://www.youtube.com/embed/lvZr4vTV7y8" allowfullscreen title="Lesson video"></iframe></div>
+      <div class="sourceNote" id="videoNote">Video A: London’s very small expensive home. Use it to discuss price, location and value for money.</div>
+      <div class="photoGrid" aria-label="Frames from the lesson videos">
+        <figure class="sidePhoto large"><img src="https://i.ytimg.com/vi/TYVJbupG3Xg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/TYVJbupG3Xg/hqdefault.jpg'" alt="Frame from Tokyo 8 square metre apartment video"><figcaption>Video B: Tokyo 8 m² apartment</figcaption></figure>
+        <figure class="sidePhoto"><img src="https://i.ytimg.com/vi/lvZr4vTV7y8/hqdefault.jpg" alt="Frame from London smallest home video"><figcaption>Video A: London smallest home</figcaption></figure>
+        <figure class="sidePhoto"><img src="https://i.ytimg.com/vi/iHScxeE3a9M/hqdefault.jpg" alt="Frame from tiny home video"><figcaption>Video C: tiny-home comparison</figcaption></figure>
+      </div>
+      <div class="galleryTitle">More frames from the videos</div>
+      <div class="frameStrip" aria-label="Additional frames from the videos">
+        <figure class="videoFrame"><img src="https://i.ytimg.com/vi/lvZr4vTV7y8/1.jpg" alt="London video frame 1"><figcaption>A1</figcaption></figure>
+        <figure class="videoFrame"><img src="https://i.ytimg.com/vi/lvZr4vTV7y8/2.jpg" alt="London video frame 2"><figcaption>A2</figcaption></figure>
+        <figure class="videoFrame"><img src="https://i.ytimg.com/vi/lvZr4vTV7y8/3.jpg" alt="London video frame 3"><figcaption>A3</figcaption></figure>
+        <figure class="videoFrame"><img src="https://i.ytimg.com/vi/TYVJbupG3Xg/1.jpg" alt="Tokyo video frame 1"><figcaption>B1</figcaption></figure>
+        <figure class="videoFrame"><img src="https://i.ytimg.com/vi/TYVJbupG3Xg/2.jpg" alt="Tokyo video frame 2"><figcaption>B2</figcaption></figure>
+        <figure class="videoFrame"><img src="https://i.ytimg.com/vi/TYVJbupG3Xg/3.jpg" alt="Tokyo video frame 3"><figcaption>B3</figcaption></figure>
+        <figure class="videoFrame"><img src="https://i.ytimg.com/vi/iHScxeE3a9M/1.jpg" alt="Third video frame 1"><figcaption>C1</figcaption></figure>
+        <figure class="videoFrame"><img src="https://i.ytimg.com/vi/iHScxeE3a9M/2.jpg" alt="Third video frame 2"><figcaption>C2</figcaption></figure>
+        <figure class="videoFrame"><img src="https://i.ytimg.com/vi/iHScxeE3a9M/3.jpg" alt="Third video frame 3"><figcaption>C3</figcaption></figure>
+      </div>
+      <div class="keywordDock"><b>Focus:</b> micro-living, urban pressure, space-saving design, affordability, trade-offs, privacy, light, ventilation and routines.</div>
+      <nav class="nav" id="nav"></nav>
+      <div class="progressWrap">
+        <div class="progressMeta"><span>Checked tasks</span><span id="progressText">0 / 10</span></div>
+        <div class="progress"><span id="progressBar"></span></div>
+      </div>
+    </aside>
+
+    <section class="right">
+      <div class="panel active" id="panel1">
+        <div class="taskHead"><div><h2>1. Warm-up: advanced home lexis</h2><p>Choose the most natural word or phrase. The distractors are deliberately close.</p></div><span class="pill">Before watching</span></div>
+        <div class="card" id="warmTask"></div>
+        <div class="controls"><button class="primary" onclick="checkChoices('warm','res1')">Check</button><button class="ghost" onclick="showChoices('warm','res1')">Show answers</button><button class="ghost" onclick="resetPanel('panel1')">Reset</button></div>
+        <div class="result" id="res1"></div>
+      </div>
+
+      <div class="panel" id="panel2">
+        <div class="taskHead"><div><h2>2. Three texts for three videos</h2><p>Read the three texts. They are slightly more challenging and include useful phrasal verbs and higher-level adjectives.</p></div><span class="pill">Reading</span></div>
+        <div class="textGrid">
+          <div class="card storyCard articleText"><img class="storyPhoto" src="https://i.ytimg.com/vi/lvZr4vTV7y8/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/lvZr4vTV7y8/hqdefault.jpg'" alt="London small home frame"><div class="storyBody"><h3>Text A — London: when “compact” becomes controversial</h3><p>The London video presents a home whose main selling point is also its biggest problem: it is remarkably small, yet it was advertised at a price that many viewers would find <span class="hi">prohibitively expensive</span>. The tour naturally raises the question of what buyers are actually paying for: square metres, location, status, or the possibility of living without a long commute.</p><p>The Guardian article gives a sharper example of the same housing pressure. A <span class="blue">7 m²</span> microflat in Lower Clapton went on the market with a guide price of <span class="blue">£50,000</span>. It contained a bed, a microwave, a sink, storage and a separate wet room, but there was no proper kitchen or social space. The flat had previously been bought for <span class="blue">£103,500</span> and was rented out for around <span class="blue">£800</span> a month.</p><p>For an investor, the numbers might appear to add up. For a resident, however, the arrangement could easily wear you down: fewer windows, no room to separate work from rest, and an over-reliance on cafés and public spaces. The flat may work as a short-term <span class="hi">crash pad</span>, but experts argue that it should not be mistaken for sustainable living.</p><div class="sourceFooter">Sources used for facts: video A + Guardian article on the Lower Clapton microflat.</div></div></div>
+          <div class="card storyCard articleText"><img class="storyPhoto" src="https://i.ytimg.com/vi/TYVJbupG3Xg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/TYVJbupG3Xg/hqdefault.jpg'" alt="Tokyo 8 square metre apartment frame"><div class="storyBody"><h3>Text B — Tokyo: making eight square metres work</h3><p>In the Tokyo video, Emma Felice, an Australian living in Japan, shows how she manages to live in an <span class="blue">8 m²</span> apartment. The space is narrow enough for her to touch both walls at once, yet it has been made more liveable by its split-level layout: a loft separates the sleeping area from the living area.</p><p>The apartment was practical because it was close to a train line and available on a month-to-month contract, which suited the uncertainty of visa arrangements. It also had a tiny balcony for plants. The rent was <span class="blue">69,000 yen</span>, roughly <span class="blue">$800</span> a month. Inside, Emma had to make do with a kitchen “of sorts”, a bathroom, a bed and a small living area; the toaster oven and microwave had to be kept near the front door because they did not fit in the kitchen.</p><p>What makes the video interesting is not just the novelty of the size, but the psychology of it. Emma explains that you have to think carefully before buying anything, otherwise you quickly run out of space. At first, living small can feel liberating; over time, however, the space may start to close in, especially when it is cold outside and the room becomes stuffy. Her conclusion is measured: minimalism can teach you to value every centimetre, but it also makes you appreciate natural light, ventilation and room to breathe.</p><div class="sourceFooter">Source used for facts: uploaded Domain text about Emma Felice’s 8 m² Tokyo apartment.</div></div></div>
+          <div class="card storyCard articleText"><img class="storyPhoto" src="https://i.ytimg.com/vi/iHScxeE3a9M/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/iHScxeE3a9M/hqdefault.jpg'" alt="Third tiny home video frame"><div class="storyBody"><h3>Text C — Video C: the tiny-home sales pitch</h3><p>The third video can be watched as a lesson in how micro-living is presented. Instead of simply asking “How small is it?”, notice how the camera tries to turn a cramped space into a desirable lifestyle: clever angles, quick cuts, tidy surfaces and carefully chosen details can make a tiny flat look more spacious than it would feel on an ordinary Monday morning.</p><p>A well-designed micro-apartment often depends on multi-functional furniture, hidden storage and a strict one-in, one-out rule for possessions. A foldaway table opens up the room during the day; a raised bed frees up space underneath; built-in cupboards keep clutter out of sight. These ideas are genuinely useful, but they can also gloss over less glamorous issues: privacy, noise, ventilation, laundry, cooking smells and the mental fatigue of constantly tidying up.</p><p>The key question is whether micro-living solves a housing problem or merely repackages it. If the flat is affordable, well-ventilated and temporary, it may be a sensible compromise. If it is overpriced, badly lit and marketed as a permanent solution, it risks turning necessity into a lifestyle brand.</p><div class="sourceFooter">Use this text after watching video C: students check which design claims are visible in the clip.</div></div></div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel3">
+        <div class="taskHead"><div><h2>3. Vocabulary cards: micro-living</h2><p>Click a card to see the meaning. Audio works on the front side.</p></div><span class="pill">Vocabulary</span></div>
+        <div class="grid3" id="cards"></div>
+      </div>
+
+      <div class="panel" id="panel4">
+        <div class="taskHead"><div><h2>4. Phrasal verbs in context</h2><p>Choose the phrasal verb that fits the sentence best.</p></div><span class="pill">Phrasal verbs</span></div>
+        <div class="card" id="phrasalTask"></div>
+        <div class="controls"><button class="primary" onclick="checkChoices('phrasal','res4')">Check</button><button class="ghost" onclick="showChoices('phrasal','res4')">Show answers</button><button class="ghost" onclick="resetPanel('panel4')">Reset</button></div>
+        <div class="result" id="res4"></div>
+      </div>
+
+      <div class="panel" id="panel5">
+        <div class="taskHead"><div><h2>5. Advanced adjectives</h2><p>Choose the adjective that sounds most natural in each phrase.</p></div><span class="pill">Collocations</span></div>
+        <div class="card" id="adjTask"></div>
+        <div class="controls"><button class="primary" onclick="checkChoices('adj','res5')">Check</button><button class="ghost" onclick="showChoices('adj','res5')">Show answers</button><button class="ghost" onclick="resetPanel('panel5')">Reset</button></div>
+        <div class="result" id="res5"></div>
+      </div>
+
+      <div class="panel" id="panel6">
+        <div class="taskHead"><div><h2>6. Numbers challenge</h2><p>Type the exact number or figure from the texts/videos. No answer choices.</p></div><span class="pill">Recall</span></div>
+        <div class="card inputWide" id="numbersTask"></div>
+        <div class="controls"><button class="primary" onclick="checkTyped('numbers','res6')">Check</button><button class="ghost" onclick="showTyped('numbers','res6')">Show answers</button><button class="ghost" onclick="resetPanel('panel6')">Reset</button></div>
+        <div class="result" id="res6"></div>
+      </div>
+
+      <div class="panel" id="panel7">
+        <div class="taskHead"><div><h2>7. Word-building: Text A</h2><p>Use the word in capitals to form a suitable word.</p></div><span class="pill">London</span></div>
+        <div class="card" id="wbATask"></div>
+        <div class="controls"><button class="primary" onclick="checkTyped('wbA','res7')">Check</button><button class="ghost" onclick="showTyped('wbA','res7')">Show answers</button><button class="ghost" onclick="resetPanel('panel7')">Reset</button></div>
+        <div class="result" id="res7"></div>
+      </div>
+
+      <div class="panel" id="panel8">
+        <div class="taskHead"><div><h2>8. Word-building: Text B</h2><p>Use the word in capitals to form a suitable word.</p></div><span class="pill">Tokyo</span></div>
+        <div class="card" id="wbBTask"></div>
+        <div class="controls"><button class="primary" onclick="checkTyped('wbB','res8')">Check</button><button class="ghost" onclick="showTyped('wbB','res8')">Show answers</button><button class="ghost" onclick="resetPanel('panel8')">Reset</button></div>
+        <div class="result" id="res8"></div>
+      </div>
+
+      <div class="panel" id="panel9">
+        <div class="taskHead"><div><h2>9. Word-building: Text C</h2><p>Use the word in capitals to form a suitable word.</p></div><span class="pill">Video C</span></div>
+        <div class="card" id="wbCTask"></div>
+        <div class="controls"><button class="primary" onclick="checkTyped('wbC','res9')">Check</button><button class="ghost" onclick="showTyped('wbC','res9')">Show answers</button><button class="ghost" onclick="resetPanel('panel9')">Reset</button></div>
+        <div class="result" id="res9"></div>
+      </div>
+
+      <div class="panel" id="panel10">
+        <div class="taskHead"><div><h2>10. Grammar from the three texts</h2><p>Choose the best option. Focus on participle clauses, passive forms, concessive structures and comparison.</p></div><span class="pill">Grammar</span></div>
+        <div class="card" id="grammarTask"></div>
+        <div class="controls"><button class="primary" onclick="checkChoices('grammar','res10')">Check</button><button class="ghost" onclick="showChoices('grammar','res10')">Show answers</button><button class="ghost" onclick="resetPanel('panel10')">Reset</button></div>
+        <div class="result" id="res10"></div>
+      </div>
+
+      <div class="panel" id="panel11">
+        <div class="taskHead"><div><h2>11. Conditional sentences</h2><p>Choose the best ending. Mix of first, second, third and mixed conditionals.</p></div><span class="pill">Conditionals</span></div>
+        <div class="card" id="condTask"></div>
+        <div class="controls"><button class="primary" onclick="checkChoices('cond','res11')">Check</button><button class="ghost" onclick="showChoices('cond','res11')">Show answers</button><button class="ghost" onclick="resetPanel('panel11')">Reset</button></div>
+        <div class="result" id="res11"></div>
+      </div>
+
+      <div class="panel" id="panel12">
+        <div class="taskHead"><div><h2>12. Conditional transformations</h2><p>Complete the second sentence so that it means the same as the first. Do not change the word given.</p></div><span class="pill">Key word</span></div>
+        <div class="card" id="transformTask"></div>
+        <div class="controls"><button class="primary" onclick="checkTyped('transforms','res12')">Check</button><button class="ghost" onclick="showTyped('transforms','res12')">Show answers</button><button class="ghost" onclick="resetPanel('panel12')">Reset</button></div>
+        <div class="result" id="res12"></div>
+      </div>
+
+      <div class="panel" id="panel13">
+        <div class="taskHead"><div><h2>13. Speed quiz</h2><p>75 seconds. Vocabulary, facts and grammar mixed together.</p></div><span class="pill">Game</span></div>
+        <div class="card"><div class="timer"><strong id="timerText">75</strong><div class="timeBar"><span id="timeBar"></span></div></div><div id="quizScreen"><button class="primary" onclick="startQuiz()">Start</button></div></div>
+      </div>
+
+      <div class="panel" id="panel14">
+        <div class="taskHead"><div><h2>14. Speaking: trade-offs</h2><p>Click for a new prompt. Use at least one phrasal verb and one conditional sentence.</p></div><span class="pill">Discussion</span></div>
+        <div class="speakBox"><div class="prompt" id="promptText">Would you live in a microflat if it saved you one hour of commuting every day?</div><button class="secondary" onclick="newPrompt()">New prompt</button></div>
+        <div class="frames" style="margin-top:12px">
+          <div class="frame"><strong>Frame 1:</strong><br>If I lived in a microflat, I would have to cut down on …</div>
+          <div class="frame"><strong>Frame 2:</strong><br>I would consider it provided that …</div>
+          <div class="frame"><strong>Frame 3:</strong><br>Unless the flat was well-lit and ventilated, …</div>
+          <div class="frame"><strong>Frame 4:</strong><br>Had I bought a place like this, I might have …</div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel15">
+        <div class="taskHead"><div><h2>15. Fact bank: renting and buying</h2><p>Compare England and Japan. Focus on real rules and real-world housing vocabulary.</p></div><span class="pill">Verified facts</span></div>
+        <div class="compareNote">London = England for housing law. Scotland, Wales and Northern Ireland have their own rules, so avoid saying “the whole UK” when you mean London or England.</div>
+        <div class="factBank">
+          <div class="factCard"><div class="tagRow"><span class="tagSmall uk">England</span><span class="tagSmall rent">Rent</span></div><h3>Right to Rent check</h3><p>Before renting in England, adult tenants have to prove they have the legal right to rent. This rule does not apply in Wales, Scotland or Northern Ireland.</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall uk">England</span><span class="tagSmall rent">Rent</span></div><h3>Fees and deposits</h3><p>Most tenant fees are banned. A holding deposit is capped at one week’s rent, and the main tenancy deposit is capped at five or six weeks’ rent depending on annual rent.</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall uk">England</span><span class="tagSmall rent">Rent</span></div><h3>Renters’ rights</h3><p>From 1 May 2026, Section 21 “no-fault” evictions are banned in England; tenancies roll on periodically, rent rises are restricted, and bidding above the advertised rent is banned.</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall uk">England & Wales</span><span class="tagSmall buy">Buy</span></div><h3>Offer ≠ contract</h3><p>In England and Wales, an accepted offer is not legally binding until contracts are exchanged. Before that point, either side may still pull out.</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall uk">England & NI</span><span class="tagSmall buy">Buy</span></div><h3>Stamp duty surcharge</h3><p>Non-UK residents usually pay a 2% Stamp Duty Land Tax surcharge when buying residential property in England or Northern Ireland.</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall jp">Japan</span><span class="tagSmall rent">Rent</span></div><h3>Several upfront payments</h3><p>When signing a Japanese lease, tenants may need to pay rent, deposit, key money, agency fee, damage insurance and a common service fee.</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall jp">Japan</span><span class="tagSmall rent">Rent</span></div><h3>Key money / reikin</h3><p>Key money is usually one or two months’ rent paid to the landlord. It is non-refundable, which often surprises foreign tenants.</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall jp">Japan</span><span class="tagSmall rent">Rent</span></div><h3>Guarantor system</h3><p>A guarantor is often required when applying for a lease. If the tenant does not have one, a guarantor company may be used.</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall jp">Japan</span><span class="tagSmall rent">Rent</span></div><h3>Tatami and tsubo</h3><p>Room size may be described by tatami mats: one jo is usually about 1.6 m². Land area may be measured in tsubo: one tsubo is about 3.3 m².</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall jp">Japan</span><span class="tagSmall rent">Rent</span></div><h3>Fixed-term lease</h3><p>A regular lease is usually renewable, but a fixed-term lease does not automatically continue when the term expires.</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall jp">Japan</span><span class="tagSmall rent">Rent</span></div><h3>Pets and permission</h3><p>Many landlords do not allow pets. Tenants should check the contract before signing if they want to keep an animal.</p></div>
+          <div class="factCard"><div class="tagRow"><span class="tagSmall jp">Japan</span><span class="tagSmall rent">Rent</span></div><h3>No subletting or remodelling</h3><p>Tenants normally cannot sublet the property or renovate it without the landlord’s permission.</p></div>
+        </div>
+        <div class="sourceFooter">Source notes for teacher: GOV.UK housing guidance; MLIT rental guide; Saitama Prefecture housing guide.</div>
+      </div>
+
+      <div class="panel" id="panel16">
+        <div class="taskHead"><div><h2>16. UK or Japan? Housing facts challenge</h2><p>Choose the correct ending. Then use the facts to build short comparisons.</p></div><span class="pill">Culture + grammar</span></div>
+        <div class="card" id="factsTask"></div>
+        <div class="controls"><button class="primary" onclick="checkChoices('facts','res16a')">Check</button><button class="ghost" onclick="showChoices('facts','res16a')">Show answers</button><button class="ghost" onclick="resetPanel('panel16')">Reset</button></div>
+        <div class="result" id="res16a"></div>
+        <div class="taskHead" style="margin-top:18px"><div><h2>17. Grammar: giving advice</h2><p>Choose the best structure for legal and practical advice.</p></div><span class="pill">B2–C1</span></div>
+        <div class="card" id="legalGrammarTask"></div>
+        <div class="controls"><button class="primary" onclick="checkChoices('legalGrammar','res16b')">Check</button><button class="ghost" onclick="showChoices('legalGrammar','res16b')">Show answers</button></div>
+        <div class="result" id="res16b"></div>
+      </div>
+
+    </section>
+  </main>
+</div>
+<script>
+const videos=[
+  {id:'lvZr4vTV7y8',title:'Video A: London smallest home',note:'Video A: price, location, layout and value for money.'},
+  {id:'TYVJbupG3Xg',title:'Video B: Tokyo 8 m² apartment',note:'Video B: storage, daily routine, minimalism and living with less.'},
+  {id:'iHScxeE3a9M',title:'Video C: tiny-home comparison',note:'Video C: design tricks, camera presentation and the micro-living sales pitch.'}
+];
+const tabs=[
+ ['panel1','Warm-up','advanced lexis'],['panel2','Texts','3 videos'],['panel3','Cards','vocabulary'],['panel4','Phrasal','verbs'],['panel5','Adjectives','collocations'],['panel6','Numbers','recall'],['panel7','Build A','London'],['panel8','Build B','Tokyo'],['panel9','Build C','Video C'],['panel10','Grammar','3 texts'],['panel11','If-clauses','choices'],['panel12','Transform','key word'],['panel15','Fact bank','UK/Japan'],['panel16','Fact challenge','rules'],['panel13','Quiz','75 sec'],['panel14','Speaking','discussion']
+];
+const checked=new Set();
+const totalChecked=12;
+const data={
+ warm:[
+  ['A very small flat that contains everything in one unit is usually called a …','self-contained microflat','detached cottage','semi-open mansion','suburban terrace'],
+  ['A flat that is too expensive for most ordinary buyers is …','prohibitively expensive','mildly affordable','loosely rented','widely ventilated'],
+  ['A room with very little natural light can be described as …','light-starved','sun-proof','daylight-conscious','window-led'],
+  ['Furniture that has more than one use is …','multi-functional','overpopulated','densely furnished','commute-based'],
+  ['A place used for one or two nights near work is a …','crash pad','full-time residence','leasehold ladder','housing deposit'],
+  ['A tiny flat that looks clever because every centimetre is used is …','ingeniously fitted-out','accidentally detached','deeply suburban','carelessly spacious'],
+  ['A flat with too much stuff and no clear surfaces is …','cluttered','incumbent','sought-after','leasehold'],
+  ['A home that has enough fresh air is …','well-ventilated','well-taxed','well-commuted','well-tenantable']
+ ],
+ cards:[
+  ['self-contained microflat','a tiny one-room flat with its own bathroom/kitchenette','A self-contained microflat may look independent, but it can still feel claustrophobic.'],
+  ['prohibitively expensive','so expensive that most people cannot afford it','For many first-time buyers, even a tiny London flat is prohibitively expensive.'],
+  ['ingeniously fitted-out','designed very cleverly inside','The flat is ingeniously fitted-out, but it still has serious limits.'],
+  ['light-starved','lacking natural light','A light-starved room can affect your mood and sleep.'],
+  ['well-ventilated','with enough fresh air','A microflat must be well-ventilated if someone is going to live there.'],
+  ['crash pad','a small place used mainly for sleeping near work','The tenant used the flat as a crash pad rather than a full-time home.'],
+  ['foldaway table','a table that folds when not in use','A foldaway table frees up floor space during the day.'],
+  ['captain’s bed','a bed with storage underneath','A captain’s bed can make a small room more functional.'],
+  ['wet room','a bathroom where the shower and toilet share a waterproof area','A separate wet room is useful but often tiny.'],
+  ['incumbent tenant','the person currently renting the property','The flat was sold with an incumbent tenant.'],
+  ['guide price','the starting price suggested before an auction','The guide price was low enough to attract attention.'],
+  ['leasehold','ownership for a fixed number of years, common in UK flats','Some tiny flats are sold as long leasehold properties.'],
+  ['mortgage lender','a bank or company that gives a home loan','Some lenders will not finance properties below a certain size.'],
+  ['recoup the outlay','earn back the money spent','An investor may recoup the outlay through rent.'],
+  ['housing affordability','how easy or difficult it is to pay for housing','Microflats reveal a wider housing affordability problem.'],
+  ['liveable space','space that is suitable for normal daily life','Seven square metres is barely liveable space.'],
+  ['clutter','too many things in a small space','Clutter makes a small flat feel even smaller.'],
+  ['stuffy','unpleasant because there is not enough air','The apartment can get stuffy in winter.'],
+  ['liberating','making you feel free','At first, living with fewer possessions may feel liberating.'],
+  ['split-level layout','a design with different floor heights or levels','The split-level layout separates sleeping and living areas.'],
+  ['proximity to transport','being close to buses or trains','Proximity to transport partly explains the appeal.'],
+  ['no direct sunlight','not receiving sunlight straight through the windows','No direct sunlight can make a tiny flat feel gloomy.'],
+  ['property ladder','the idea of gradually buying better homes','A microflat may be sold as a first step on the property ladder.'],
+  ['space-conscious','careful about how space is used','A space-conscious resident plans every purchase.'],
+  ['one-in, one-out rule','buying one item only after removing another','The one-in, one-out rule helps prevent clutter.'],
+  ['over-reliance on cafés','needing cafés because the home cannot support normal life','Over-reliance on cafés makes “cheap” living more expensive.'],
+  ['foldout / foldaway','able to be folded away','Foldout furniture can open up a room.'],
+  ['to gloss over a problem','to make a problem seem less serious','A beautiful tour may gloss over noise and poor ventilation.'],
+  ['to open up space','to make a room feel larger or less blocked','Built-in storage can open up space.'],
+  ['to make do with','to manage with less than ideal resources','Emma had to make do with a kitchen of sorts.'],
+  ['to run out of space','to have no space left','You run out of space quickly if you keep buying things.'],
+  ['to cut down on possessions','to reduce the number of things you own','Micro-living forces people to cut down on possessions.'],
+  ['to move on from','to leave a situation and start something different','Emma was ready to move on from the tiny apartment.'],
+  ['to put up with','to tolerate something unpleasant','Would you put up with a stuffy room to live near work?'],
+  ['to pay off','to be worth the effort or cost','The compromise pays off only if the location is excellent.'],
+  ['to come down to','to depend mainly on one thing','The choice often comes down to money and commute time.'],
+  ['Right to Rent check','an immigration-status check before renting in England','Before renting in England, adult tenants may need to pass a Right to Rent check.'],
+  ['holding deposit','money paid to reserve a rental property before checks are completed','A holding deposit in England is capped at one week’s rent.'],
+  ['tenancy deposit cap','a legal maximum for the security deposit','The tenancy deposit cap protects tenants from excessive upfront payments.'],
+  ['no-fault eviction','an eviction without the landlord giving a specific legal reason','Section 21 no-fault evictions have been banned in England.'],
+  ['rental bidding','offering more than the advertised rent to beat other tenants','Rental bidding above the advertised price is banned in England.'],
+  ['conveyancing','the legal process of transferring property ownership','Conveyancing can make buying a home slower than expected.'],
+  ['exchange of contracts','the stage when a property sale becomes legally binding','In England and Wales, the offer is not binding until exchange of contracts.'],
+  ['Stamp Duty Land Tax','a tax paid when buying property in England or Northern Ireland','Non-UK residents may pay an extra 2% SDLT surcharge.'],
+  ['key money / reikin','non-refundable money paid to a Japanese landlord','Key money is one of the most surprising Japanese rental customs.'],
+  ['guarantor company','a company that guarantees payment if the tenant cannot pay rent','A guarantor company can be used when a tenant has no personal guarantor.'],
+  ['tatami mat / jo','a traditional way to describe room size in Japan','One jo is usually about 1.6 square metres.'],
+  ['tsubo','a Japanese unit often used for land area','One tsubo is approximately 3.3 square metres.'],
+  ['fixed-term lease','a lease that does not automatically renew at the end of the term','A fixed-term lease in Japan may require a new contract.']
+ ],
+ phrasal:[
+  ['The Lower Clapton flat was ___ for auction with a guide price of £50,000.','put up','put off','put aside','put through'],
+  ['In a microflat, you ___ space quickly if you buy things without a plan.','run out of','look down on','get away with','come across'],
+  ['Emma was eventually ready to ___ the tiny apartment and value more space.','move on from','hold out for','drop in on','get round to'],
+  ['Many residents have to ___ a kitchenette rather than a proper kitchen.','make do with','look up to','come up against','get away from'],
+  ['If you live in eight square metres, you must ___ unnecessary possessions.','cut down on','come down with','look after','put forward'],
+  ['Some investors hope the rent will help them ___ the original outlay.','recoup','carry out','rule out','bring up'],
+  ['A good designer can ___ a tiny flat with hidden storage and folding furniture.','fit out','fall through','give in','take after'],
+  ['A glossy video may ___ the disadvantages of living without privacy or light.','gloss over','turn down','set aside','bring about'],
+  ['The decision often ___ whether the flat saves time and money.','comes down to','comes up with','goes in for','gets away with'],
+  ['A balcony or clever storage can ___ a small room and make it feel less cramped.','open up','shut down','put off','work out']
+ ],
+ adj:[
+  ['a ___ expensive microflat','prohibitively','densely','ventilated','incumbent'],
+  ['an ___ fitted-out interior','ingeniously','affordably','clutteredly','tenantly'],
+  ['a ___ room with no direct sunlight','light-starved','leasehold','foldaway','commuting'],
+  ['a ___ and well-ventilated flat','well-lit','well-rented','well-purchased','well-squeezed'],
+  ['a ___ city where space is scarce','densely populated','deeply detached','barely leasehold','freshly incumbent'],
+  ['a ___ solution rather than a permanent home','short-term','overpricedly','run-out','mortgaged'],
+  ['a ___ but psychologically demanding lifestyle','minimalist','minimum','minimized','minutely'],
+  ['a ___ room that is hard to live in long-term','barely liveable','lively located','buy-to-let','auctioned'],
+  ['a ___ buyer looking for a first step onto the property ladder','first-time','first-classed','firstly','first-built'],
+  ['a ___ approach to possessions','space-conscious','spaceful','spaced-out','spaciously']
+ ],
+ numbers:[
+  ['The asking price mentioned in Video A for the London tiny home was about ____.', ['£275,000','£275000','275000','£275k','275k']],
+  ['The Guardian microflat measured ____ square metres.', ['7','7 m²','7 square metres','7 sqm']],
+  ['The Guardian guide price was ____.', ['£50,000','£50000','50000','£50k','50k']],
+  ['The Lower Clapton flat had previously been bought for ____ in 2017.', ['£103,500','£103500','103500']],
+  ['The monthly rent mentioned for the Lower Clapton flat was about ____.', ['£800','800','£800 a month','800 a month']],
+  ['The national minimum standard for a one-bedroom home mentioned in the article was ____ m².', ['37','37 m²','37 sq m','37 sqm']],
+  ['The size below which high street banks may refuse to lend was ____ m².', ['30','30 m²','30 sq m','30 sqm']],
+  ['Emma’s Tokyo apartment measured ____ square metres.', ['8','8 m²','8 square metres','8 sqm']],
+  ['Emma’s Tokyo rent was ____ yen a month.', ['69,000','69000','69,000 yen','69000 yen','¥69,000','¥69000']],
+  ['The approximate dollar equivalent of Emma’s rent was ____.', ['$800','800','$800 a month','800 dollars']],
+  ['The Tokyo video/article also gives the size as about ____ square feet.', ['82','82 ft²','82 square feet','82 sqft']],
+  ['Emma’s contract was available on a ____ basis.', ['month-to-month','month to month','monthly']]
+ ],
+ wbA:[
+  ['The flat became a symbol of London housing _____. (AFFORD)', ['unaffordability']],
+  ['Experts questioned whether such accommodation was truly _____. (SUSTAIN)', ['sustainable']],
+  ['The owner hoped to recoup the original ____ through rent. (INVEST)', ['investment']],
+  ['The flat was in a Victorian ____ in Lower Clapton. (CONVERT)', ['conversion']],
+  ['For many buyers, the market feels increasingly _____. (ACCESS)', ['inaccessible']],
+  ['The price reflected the ____ nature of the housing market. (INFLATE)', ['inflated']],
+  ['The lack of separate zones can affect sleep and mental _____. (HEALTHY)', ['health']],
+  ['Some critics argue that microflats lack basic _____. (AMENE)', ['amenity','amenities']]
+ ],
+ wbB:[
+  ['Emma chose the flat partly because of its ____ to a train line. (PROXIMATE)', ['proximity']],
+  ['The month-to-month contract was useful because of visa _____. (LIMIT)', ['limitations']],
+  ['She had to be very ____ about every purchase. (CONSCIOUSNESS)', ['conscious']],
+  ['Minimalism can make you value every ____ of space. (CENTIMETRE)', ['centimetre','centimeter']],
+  ['In winter, the room could become ____ and uncomfortable. (STUFF)', ['stuffy']],
+  ['At first, the small size felt surprisingly _____. (LIBERATE)', ['liberating']],
+  ['The lack of direct sunlight made good ____ especially important. (VENTILATE)', ['ventilation']],
+  ['She learned that happiness does not depend on material _____. (POSSESS)', ['possessions']]
+ ],
+ wbC:[
+  ['The video makes micro-living look more ____ than it may feel. (DESIRE)', ['desirable']],
+  ['Multi-functional furniture increases ____ in a tiny room. (FLEXIBLE)', ['flexibility']],
+  ['Hidden storage can make the space look less _____. (CLUTTER)', ['cluttered']],
+  ['Good design may improve ____ but cannot solve every problem. (LIVE)', ['liveability','livability']],
+  ['A glossy tour can be ____ if it ignores noise and privacy. (LEAD)', ['misleading']],
+  ['Micro-living is sometimes marketed as a lifestyle rather than a _____. (NECESSARY)', ['necessity']],
+  ['A tiny flat may demand constant ____ and tidying. (ORGANISE)', ['organisation','organization']],
+  ['The sales pitch can turn a compromise into an ____ image. (ASPIRATION)', ['aspirational']]
+ ],
+ grammar:[
+  ['___ only seven square metres, the flat attracted a huge amount of attention.','Despite measuring','Despite it measuring of','Although measuring of','In spite measure'],
+  ['The flat is said ___ bought for £103,500 in 2017.','to have been','to be being','having been','to have'],
+  ['The room was too cramped ___ guests comfortably.','to entertain','for entertaining of','so entertaining','that entertain'],
+  ['Had the flat been larger, banks ___ more willing to lend on it.','might have been','might be been','may have','would be being'],
+  ['Emma chose the apartment because it ___ near a train line.','was located','located','has locating','was locating'],
+  ['The more possessions she bought, ___ space she had left.','the less','less','the fewer of','the least'],
+  ['A microflat can work as a crash pad, ___ it is not used as a permanent home.','provided that','despite','unless not','even it'],
+  ['The video makes the flat look spacious by ___ clutter out of sight.','keeping','to keep','kept','having keep'],
+  ['No matter ___ clever the storage is, poor ventilation remains a problem.','how','what','such','which'],
+  ['If a property is below a certain size, lenders may refuse ___ a mortgage.','to offer','offering to','offer','to offering']
+ ],
+ cond:[
+  ['If the flat had more natural light, it …','would feel less claustrophobic','will have felt less claustrophobic','would have felt less claustrophobic now','feels less claustrophobic'],
+  ['Unless the rent was much lower, I …','would not put up with such a tiny kitchen','will not have put up with such a tiny kitchen','did not put up with such a tiny kitchen','would not have been put up'],
+  ['If Emma had bought things without a plan, she …','would have run out of space quickly','will run out of space quickly','would run out of space yesterday','had run out of space'],
+  ['Provided that a microflat is well-lit and ventilated, it …','could work for a short period','had worked for a short period','would have worked always','will be worked'],
+  ['If the commute were shorter, many people …','might accept less space','might have accepted less space yesterday','will accepted less space','accepting less space'],
+  ['Had the price not been so high, viewers …','might have judged the flat less harshly','might judge yesterday less harshly','will judge it less harshly','would judging it'],
+  ['If a flat is marketed as a lifestyle brand, buyers …','may overlook practical problems','would have overlooked last year','had overlooked practical problems','might overlooked'],
+  ['If I were advising a first-time buyer, I …','would warn them about resale risks','will warned them','had warned them','would have warned them tomorrow']
+ ],
+ transforms:[
+  ['The flat is too small for long-term living.','ENOUGH → The flat is not _____ for long-term living.',['spacious enough','large enough','big enough']],
+  ['I would only live there if the rent were much lower.','UNLESS → I would not live there _____ much lower.',['unless the rent were','unless the rent was']],
+  ['Emma bought very little because she had almost no storage.','HAD → If Emma had had more storage, she _____ more things.',['might have bought','could have bought']],
+  ['The room feels uncomfortable because there is no direct sunlight.','IF → The room would feel less uncomfortable _____ direct sunlight.',['if it had','if there was','if there were']],
+  ['The owner may earn back the investment through rent.','RECOUP → The owner may _____ through rent.',['recoup the investment','recoup the outlay']],
+  ['A glossy video can hide serious disadvantages.','GLOSS → A glossy video can _____ serious disadvantages.',['gloss over','gloss over the']],
+  ['The tenant used the flat mainly because it was close to work.','PROXIMITY → The tenant used the flat mainly because of _____.',['its proximity to work','the proximity to work']],
+  ['People need to own fewer things in a microflat.','CUT → People need to _____ possessions in a microflat.',['cut down on','cut back on']]
+ ],
+ facts:[
+  ['In England, a landlord or agent checks whether an adult tenant has the legal right to rent. This is called …','a Right to Rent check','key money','a tatami check','conveyancing'],
+  ['In England, a holding deposit to reserve a property is capped at …','one week’s rent','one month’s rent','five weeks’ rent','two months’ rent'],
+  ['In Japan, non-refundable “thank-you” money paid to the landlord is called …','key money / reikin','Stamp Duty Land Tax','a holding deposit','right to rent'],
+  ['In Japan, if you do not have a personal guarantor, the agent may suggest …','a guarantor company','a leasehold extension','a gazumping clause','a stamp duty refund'],
+  ['In England and Wales, an accepted offer becomes legally binding only when …','contracts are exchanged','the viewing is finished','the estate agent says yes','the first email is sent'],
+  ['A non-UK resident buying a home in England or Northern Ireland usually pays …','a 2% SDLT surcharge','key money','a tsubo fee','a month-to-month visa fee'],
+  ['In Japanese property descriptions, one jo is usually about …','1.6 m²','3.3 m²','7 m²','37 m²'],
+  ['In Japan, one tsubo is approximately …','3.3 m²','1.6 m²','8 m²','50 m²'],
+  ['From 1 May 2026 in England, landlords cannot accept offers above …','the advertised rent','the deposit cap','the service charge','the guide price'],
+  ['A regular Japanese lease is usually renewable, whereas a fixed-term lease …','does not automatically continue','is always free of key money','requires no contract','allows automatic subletting'],
+  ['In Japan, before keeping a pet, a tenant should check whether the contract …','allows pets','includes stamp duty','has been exchanged','sets a guide price'],
+  ['In Japan, tenants normally cannot renovate or sublet without …','the landlord’s permission','a British passport','a mortgage lender','a council tax bill']
+ ],
+ legalGrammar:[
+  ['If you want to rent in England, you ___ prove your Right to Rent.','may need to','must to','are needing','had better to'],
+  ['A holding deposit in England must not ___ one week’s rent.','exceed','to exceed','exceeding','be exceeded by tenant'],
+  ['Key money in Japan is generally ___ refundable.','not','no','none','never to'],
+  ['Unless contracts have been exchanged, an accepted offer in England and Wales ___ legally binding.','is not','has not','will not been','does not being'],
+  ['If a buyer is classed as non-UK resident, they ___ have to pay a 2% SDLT surcharge.','will usually','would always had','must to','could to'],
+  ['Tenants in England cannot be encouraged ___ above the advertised rent.','to bid','bidding','bid','to bidding'],
+  ['A tenant in Japan should ask whether pets ___ before signing the lease.','are allowed','allowed','allowing','have allowed'],
+  ['If you had known about key money earlier, you ___ your moving budget differently.','would have planned','would plan yesterday','will have planned','had planned would'],
+  ['Provided that a microflat is well-lit and ventilated, it ___ as a short-term solution.','may work','may working','would have worked yesterday','has work'],
+  ['Had the buyer exchanged contracts, the deal ___ legally binding.','would have become','will become','became to','would becoming']
+ ],
+ quiz:[
+  ['What does “prohibitively expensive” mean?',['too costly for most people','recently renovated','not well-lit','available monthly'],'too costly for most people'],
+  ['Which phrasal verb means “tolerate”?',['put up with','put up for','put through','put aside'],'put up with'],
+  ['The Guardian microflat measured …',['7 m²','8 m²','30 m²','37 m²'],'7 m²'],
+  ['Emma’s Tokyo rent was about …',['69,000 yen','£50,000','£800 for a week','37 m²'],'69,000 yen'],
+  ['A “crash pad” is …',['a place used mainly for sleeping near work','a luxury family home','a bank deposit','a shared kitchen'],'a place used mainly for sleeping near work'],
+  ['Choose the correct form: Despite ___ tiny, the flat was expensive.',['being','to be','was','been'],'being'],
+  ['What is the opposite of “cluttered”?',['tidy','stuffy','incumbent','overpriced'],'tidy'],
+  ['Which phrase means “earn back the money spent”?',['recoup the outlay','run out of space','move on from','gloss over'],'recoup the outlay'],
+  ['Complete: If the flat were better ventilated, it ___ less stuffy.',['would feel','will felt','had felt','would have felt yesterday'],'would feel'],
+  ['Which word is built from FLEXIBLE?',['flexibility','flexiblement','flexiblenessly','flexibilate'],'flexibility'],
+  ['Which country uses the term reikin?',['Japan','England','Northern Ireland','Wales'],'Japan'],
+  ['In England and Wales, a property offer is binding after …',['exchange of contracts','the first viewing','the estate agent call','the mortgage advert'],'exchange of contracts'],
+  ['In Japan, one tsubo is about …',['3.3 m²','1.6 m²','7 m²','50 m²'],'3.3 m²'],
+  ['In England, a holding deposit is capped at …',['one week’s rent','one month’s rent','two months’ rent','five weeks’ rent'],'one week’s rent'],
+  ['Which term means a company that backs the tenant if rent is unpaid?',['guarantor company','rental bidding','conveyancing','guide price'],'guarantor company']
+ ],
+ prompts:[
+  'Would you live in a microflat if it saved you one hour of commuting every day?',
+  'Is a microflat a clever compromise or a symptom of a broken housing market?',
+  'What would you cut down on first if you moved into eight square metres?',
+  'Should banks refuse mortgages on extremely small properties?',
+  'Could a tiny flat be good for mental health if it were beautifully designed?',
+  'Which matters more in a home: space, location, light, privacy or price?',
+  'Would you rather live alone in a microflat or share a larger flat with strangers?',
+  'If you had to design a microflat, what would you build in first?',
+  'How do renting rules in England differ from renting customs in Japan?',
+  'Which is harder for a foreign tenant: Right to Rent checks, key money, or finding a guarantor?',
+  'If you were moving to Tokyo, what costs would you budget for before signing a lease?',
+  'If you were buying in London, what would worry you more: stamp duty, mortgage rules, or gazumping?'
+ ]
+};
+function init(){buildVideoTabs();buildNav();buildChoiceTask('warmTask','warm',data.warm);buildCards();buildChoiceTask('phrasalTask','phrasal',data.phrasal);buildChoiceTask('adjTask','adj',data.adj);buildTypedTask('numbersTask','numbers',data.numbers,'exact number');buildTypedTask('wbATask','wbA',data.wbA,'word form');buildTypedTask('wbBTask','wbB',data.wbB,'word form');buildTypedTask('wbCTask','wbC',data.wbC,'word form');buildChoiceTask('grammarTask','grammar',data.grammar);buildChoiceTask('condTask','cond',data.cond);buildTypedTask('transformTask','transforms',data.transforms,'type answer');buildChoiceTask('factsTask','facts',data.facts);buildChoiceTask('legalGrammarTask','legalGrammar',data.legalGrammar);}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function escapeAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function buildVideoTabs(){const box=document.getElementById('videoTabs');box.innerHTML='';videos.forEach((v,i)=>{const b=document.createElement('button');b.innerHTML=`${v.title}<span>${i===0?'London / expensive tiny home':i===1?'Tokyo / 8 m² apartment':'comparison / design pitch'}</span>`;b.onclick=()=>{document.getElementById('videoFrame').src=`https://www.youtube.com/embed/${v.id}`;document.getElementById('videoNote').textContent=v.note;document.querySelectorAll('.videoTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');};if(i===0)b.classList.add('active');box.appendChild(b);});}
+function buildNav(){const nav=document.getElementById('nav');nav.innerHTML='';tabs.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${i+1}. ${t[1]}</b><span>${t[2]}</span>`;b.onclick=()=>showPanel(t[0],b);if(i===0)b.classList.add('active');nav.appendChild(b);});}
+function showPanel(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function speak(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const voices=speechSynthesis.getVoices();const gb=voices.find(v=>/en-GB|United Kingdom|British/i.test(v.lang+' '+v.name));if(gb)u.voice=gb;u.lang='en-GB';u.rate=.88;speechSynthesis.speak(u);}catch(e){}}
+function buildChoiceTask(id,task,rows){const box=document.getElementById(id);box.innerHTML='';rows.forEach((r,i)=>{const opts=shuffle(r.slice(1));const div=document.createElement('div');div.className='choiceItem';div.innerHTML=`<div class="stem">${i+1}. ${r[0]}</div><div class="choices">${opts.map(o=>`<button class="choice" data-task="${task}" data-idx="${i}" data-value="${escapeAttr(o)}" onclick="selectChoice(this)">${o}</button>`).join('')}</div>`;box.appendChild(div);});}
+function selectChoice(btn){const group=document.querySelectorAll(`.choice[data-task="${btn.dataset.task}"][data-idx="${btn.dataset.idx}"]`);group.forEach(b=>b.classList.remove('selected','correct','wrong'));btn.classList.add('selected');}
+function getChoiceAnswer(task,i){return data[task][i][1];}
+function checkChoices(task,resId){let rows=document.querySelectorAll(`.choice[data-task="${task}"]`);let idxs=[...new Set([...rows].map(b=>b.dataset.idx))];let ok=0;idxs.forEach(i=>{const selected=document.querySelector(`.choice[data-task="${task}"][data-idx="${i}"].selected`);const ans=getChoiceAnswer(task,Number(i));document.querySelectorAll(`.choice[data-task="${task}"][data-idx="${i}"]`).forEach(b=>{b.classList.remove('correct','wrong');if(b.dataset.value===ans)b.classList.add('correct');});if(selected){if(selected.dataset.value===ans)ok++;else selected.classList.add('wrong');}});finish(resId,ok,idxs.length,task);}
+function showChoices(task,resId){const rows=document.querySelectorAll(`.choice[data-task="${task}"]`);let idxs=[...new Set([...rows].map(b=>b.dataset.idx))];idxs.forEach(i=>{const ans=getChoiceAnswer(task,Number(i));document.querySelectorAll(`.choice[data-task="${task}"][data-idx="${i}"]`).forEach(b=>{b.classList.remove('wrong'); if(b.dataset.value===ans)b.classList.add('correct');});});document.getElementById(resId).innerHTML=`<span class="correctText">Answers shown: ${idxs.length} items.</span>`;checked.add(task);updateProgress();}
+function buildCards(){const box=document.getElementById('cards');box.innerHTML='';data.cards.forEach((c)=>{const div=document.createElement('div');div.className='flashCard';div.onclick=(e)=>{if(e.target.classList.contains('listen'))return; div.classList.toggle('flipped');};const termEsc=String(c[0]).replace(/'/g,"\\'");const exEsc=String(c[2]).replace(/'/g,"\\'");div.innerHTML=`<div class="flashInner"><div class="face front"><div><div class="term">${c[0]}</div><div class="ex">Click to check the meaning.</div></div><button class="listen" onclick="event.stopPropagation();speak('${termEsc}')">Listen</button></div><div class="face back"><div><div class="trans">${c[1]}</div><div class="ex">${c[2]}</div></div><button class="listen" onclick="event.stopPropagation();speak('${exEsc}')">Example</button></div></div>`;box.appendChild(div);});}
+function buildTypedTask(id,task,rows,placeholder){const box=document.getElementById(id);box.innerHTML='';rows.forEach((r,i)=>{const prompt = task==='transforms'?`<div><b>${i+1}.</b> ${r[0]}<br><span class="note">${r[1]}</span></div>`:`<div><b>${i+1}.</b> ${r[0]}</div>`;const div=document.createElement('div');div.className='answerLine';div.innerHTML=`${prompt}<input class="smallInput" data-task="${task}" data-idx="${i}" placeholder="${placeholder}">`;box.appendChild(div);});}
+function norm(s){return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/²/g,'2').replace(/㎡/g,'m2').replace(/[,$£¥]/g,'').replace(/square metres|square meters|sq metres|sq meters|sqm|sq m|m²/g,'m2').replace(/square feet|sq feet|sqft|ft²|sq ft/g,'ft2').replace(/-/g,' ').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();}
+function answerList(task,i){return data[task][i][task==='transforms'?2:1];}
+function checkTyped(task,resId){const inputs=[...document.querySelectorAll(`input[data-task="${task}"]`)];let ok=0;inputs.forEach(inp=>{const answers=answerList(task,Number(inp.dataset.idx));const val=norm(inp.value);const good=answers.some(a=>norm(a)===val);inp.style.borderColor='#d0c5b6';inp.style.background='#fff';if(good){ok++;inp.style.borderColor='#18a058';inp.style.background='#ecfdf3';}else{inp.style.borderColor='#ff8a80';inp.style.background='#fff2f0';}});finish(resId,ok,inputs.length,task);}
+function showTyped(task,resId){const inputs=[...document.querySelectorAll(`input[data-task="${task}"]`)];inputs.forEach(inp=>{inp.value=answerList(task,Number(inp.dataset.idx))[0];inp.style.borderColor='#18a058';inp.style.background='#ecfdf3';});document.getElementById(resId).innerHTML=`<span class="correctText">Answers shown: ${inputs.length} items.</span>`;checked.add(task);updateProgress();}
+function finish(resId,ok,total,task){const pct=total?Math.round(ok/total*100):0;document.getElementById(resId).innerHTML=pct>=80?`<span class="correctText">Great: ${ok}/${total}</span>`:pct>=50?`<span style="color:var(--warn)">Almost: ${ok}/${total}. Check the traps.</span>`:`<span class="wrongText">${ok}/${total}. Try again.</span>`;checked.add(task);updateProgress();}
+function updateProgress(){const n=Math.min(checked.size,totalChecked);document.getElementById('progressText').textContent=`${n} / ${totalChecked}`;document.getElementById('progressBar').style.width=`${Math.round(n/totalChecked*100)}%`;}
+function resetPanel(id){const panel=document.getElementById(id);panel.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected','correct','wrong'));panel.querySelectorAll('input.smallInput').forEach(i=>{i.value='';i.style.borderColor='#d0c5b6';i.style.background='#fff'});panel.querySelectorAll('.result').forEach(r=>r.innerHTML='');}
+let quizIndex=0,quizScore=0,quizTimer=null,quizTime=75,quizOrder=[];
+function startQuiz(){quizIndex=0;quizScore=0;quizTime=75;quizOrder=shuffle(data.quiz);document.getElementById('timerText').textContent=quizTime;document.getElementById('timeBar').style.width='100%';showQuizQ();clearInterval(quizTimer);quizTimer=setInterval(()=>{quizTime--;document.getElementById('timerText').textContent=quizTime;document.getElementById('timeBar').style.width=(quizTime/75*100)+'%';if(quizTime<=0)endQuiz();},1000);}
+function showQuizQ(){if(quizIndex>=quizOrder.length){endQuiz();return;}const q=quizOrder[quizIndex];const box=document.getElementById('quizScreen');box.innerHTML=`<div class="quizQ">${quizIndex+1}. ${q[0]}</div><div class="quizOptions">${shuffle(q[1]).map(o=>`<button onclick="answerQuiz('${escapeAttr(o)}')">${o}</button>`).join('')}</div>`;}
+function answerQuiz(ans){if(ans===quizOrder[quizIndex][2])quizScore++;quizIndex++;showQuizQ();}
+function endQuiz(){clearInterval(quizTimer);document.getElementById('quizScreen').innerHTML=`<div class="scoreBig">${quizScore}/${quizOrder.length}</div><div class="note">Speed quiz finished.</div><div class="controls"><button class="primary" onclick="startQuiz()">Play again</button></div>`;checked.add('quiz');updateProgress();}
+function newPrompt(){document.getElementById('promptText').textContent=data.prompts[Math.floor(Math.random()*data.prompts.length)];}
+window.onload=init;
+</script>
+</body>
+</html>

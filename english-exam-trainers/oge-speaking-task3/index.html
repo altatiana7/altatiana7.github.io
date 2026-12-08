@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ОГЭ Speaking Task 3 Trainer</title>
+<style>
+:root{
+  --bg:#f5f8fb;
+  --card:#ffffff;
+  --ink:#162233;
+  --muted:#65758a;
+  --line:#dce6ef;
+  --soft:#eef8fa;
+  --accent:#16a7ad;
+  --accent2:#2f6fed;
+  --dark:#0f3c4a;
+  --warn:#f0a934;
+  --danger:#d84759;
+  --ok:#25765d;
+  --shadow:0 18px 48px rgba(22,34,51,.12);
+  --radius:28px;
+}
+*{box-sizing:border-box}
+html{min-height:100%; scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100%;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 9% 12%, rgba(22,167,173,.16), transparent 30%),
+    radial-gradient(circle at 88% 6%, rgba(47,111,237,.13), transparent 28%),
+    linear-gradient(135deg,#fbfdff 0%,#edf4f8 100%);
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{
+  width:min(1380px,100%);
+  margin:0 auto;
+  padding:14px;
+}
+.shell{display:grid; gap:12px}
+.top{
+  position:sticky; top:0; z-index:20;
+  background:rgba(255,255,255,.88);
+  backdrop-filter: blur(14px);
+  border:1px solid rgba(220,230,239,.96);
+  border-radius:26px;
+  box-shadow:0 12px 30px rgba(22,34,51,.09);
+  padding:12px;
+}
+.topGrid{display:grid; grid-template-columns:minmax(300px,1fr) minmax(380px,520px); gap:12px; align-items:center}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.logo{
+  width:54px;height:54px;border-radius:18px;
+  background:linear-gradient(135deg,var(--accent),#6bd2d6);
+  display:grid;place-items:center; flex:0 0 auto;
+  box-shadow:0 12px 26px rgba(22,167,173,.24);
+}
+.logo svg{width:34px;height:34px;stroke:#fff;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:1000;margin-bottom:3px}
+h1{font-size:clamp(22px,2.4vw,34px);line-height:1;margin:0;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subtitle{margin:4px 0 0;color:var(--muted);font-weight:800;font-size:13px}
+.controls{display:grid;grid-template-columns:1fr 1.35fr auto;gap:8px;align-items:center;margin-top:10px}
+.select{
+  width:100%; border:1px solid var(--line); background:#fff; border-radius:16px;
+  padding:10px 12px; outline:none; font-weight:900; color:#25374a;
+  box-shadow:0 4px 12px rgba(22,34,51,.04);
+}
+.btn{
+  border:1px solid var(--line); background:#fff; border-radius:16px; padding:10px 12px;
+  font-size:13px; font-weight:1000; color:#16495a; box-shadow:0 4px 12px rgba(22,34,51,.05);
+}
+.btn:hover{border-color:var(--accent); transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#60cfd3);border-color:transparent;color:#fff;box-shadow:0 10px 22px rgba(22,167,173,.22)}
+.btn.blue{background:#eef3ff;border-color:#d4dfff;color:#244f9c}
+.btn.flat{box-shadow:none;background:#f7fbfc}
+.timerBox{border:1px solid var(--line); border-radius:22px; background:#fbfdff; padding:10px}
+.timerTop{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:8px}
+.timerLabel{font-size:12px;font-weight:1000;text-transform:uppercase;letter-spacing:.12em;color:var(--dark)}
+.timeValue{font-size:30px;line-height:1;font-weight:1000;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.track{height:13px;border-radius:999px;background:#e8f0f4;overflow:hidden;box-shadow:inset 0 1px 4px rgba(22,34,51,.13)}
+.fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#63d0d3);transition:width .18s linear, background .18s ease}
+.fill.warn{background:linear-gradient(90deg,#f1ba50,#e68143)}
+.fill.danger{background:linear-gradient(90deg,var(--danger),#a8182a)}
+.timerBtns{display:grid;grid-template-columns:1fr 1fr .7fr .7fr;gap:7px;margin-top:8px}
+.timerBtns .btn{padding:9px 8px;border-radius:14px;font-size:12px}
+.lessonBar{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #d2e9ee;background:#f2fbfc;color:#1c5867;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:1000}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.stage{
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(220,230,239,.96);
+  border-radius:30px;
+  box-shadow:var(--shadow);
+  padding:14px;
+  overflow:visible;
+}
+.card{
+  background:var(--card);
+  border:1px solid rgba(210,222,234,.98);
+  border-radius:26px;
+  box-shadow:0 14px 34px rgba(22,34,51,.08);
+  overflow:visible;
+  min-height:520px;
+  animation:fadeSlide .22s ease both;
+}
+@keyframes fadeSlide{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.face{padding:22px}
+.frontGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px;align-items:stretch}
+.frontMain{display:flex;flex-direction:column;gap:14px;min-width:0}
+.frontHead{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.num{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);font-weight:1000}
+h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.06em;line-height:.95;margin:4px 0 0}
+.badges{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.badge{border:1px solid #d6e8ef;background:#f5fbfc;border-radius:999px;padding:7px 9px;font-size:12px;font-weight:1000;color:#245466;white-space:nowrap}
+.taskText{font-size:clamp(18px,1.75vw,25px);line-height:1.36;font-weight:780;color:#243246}
+.taskText b{color:#0e6d75}
+.remember{border:1px solid var(--line);border-radius:22px;background:#fbfdff;padding:16px}
+.sectionTitle{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:1000;margin-bottom:10px}
+ul.bullets{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.bullets li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;font-size:clamp(18px,1.55vw,24px);line-height:1.25;font-weight:850}
+.idx{width:32px;height:32px;border-radius:12px;background:#e9fafa;color:#087b82;display:grid;place-items:center;font-weight:1000;font-size:14px}
+.continuous{font-size:clamp(17px,1.4vw,22px);font-weight:950;color:#2b3e52}
+.actionRow{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.visual{
+  position:relative; overflow:hidden; border-radius:24px; border:1px solid #dcebf1; background:linear-gradient(135deg,#f0fbfc,#f7faff);
+  padding:18px; min-height:360px; display:flex;flex-direction:column;justify-content:space-between;
+}
+.visual:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(22,167,173,.12);right:-70px;top:-70px}
+.visual:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(47,111,237,.10);left:-70px;bottom:-60px}
+.visualContent{position:relative;z-index:1}
+.visualSvg{display:grid;place-items:center;min-height:190px}
+.visualSvg svg{width:min(84%,270px);height:auto;stroke:#16445a;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.frameBox{position:relative;z-index:1;border:1px solid #cfecef;background:rgba(255,255,255,.74);border-radius:20px;padding:13px;font-weight:900;color:#214a59;display:grid;gap:7px;font-size:14px}
+.frameBox small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#638092;font-weight:1000;margin-bottom:1px}
+.back{display:none}
+.card.showAnswer .front{display:none}
+.card.showAnswer .back{display:block}
+.backHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.backHead h2{font-size:clamp(28px,3.5vw,44px);margin:0;line-height:1}
+.backHead p{margin:6px 0 0;color:var(--muted);font-weight:820}
+.answer{
+  font-size:clamp(19px,1.65vw,26px);
+  line-height:1.48;
+  font-weight:760;
+  color:#203044;
+  max-width:1120px;
+}
+.answer p{margin:0 0 12px}
+.answer .lead{font-weight:1000;color:#0e5967}
+.answer .linker{font-weight:1000;color:#087b82}
+.answer .finish{font-weight:1000;color:#314255}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.metaCard{border:1px solid var(--line);border-radius:18px;background:#fbfdff;padding:11px;font-size:13px;line-height:1.35;font-weight:830;color:#33485b}
+.metaCard b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#0f6770;margin-bottom:4px}
+.modalLayer{position:fixed;inset:0;background:rgba(15,28,40,.38);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
+.modalLayer.open{display:flex}
+.modal{width:min(980px,100%);max-height:88vh;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:28px;box-shadow:0 25px 80px rgba(15,28,40,.28);padding:20px}
+.modalHead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.modal h3{font-size:28px;letter-spacing:-.04em;margin:0 0 4px}
+.modal p{margin:0;color:var(--muted);font-weight:780;line-height:1.45}
+.guideGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.guide{border:1px solid var(--line);background:#fbfdff;border-radius:20px;padding:15px}
+.guide h4{margin:0 0 8px;font-size:16px;color:#0f5966}
+.guide ul{margin:0;padding-left:20px;line-height:1.45;font-weight:760;color:#33485b}
+.guide li{margin:5px 0}
+.toast{position:fixed;right:18px;bottom:18px;background:#102434;color:#fff;border-radius:16px;padding:11px 14px;font-weight:1000;box-shadow:0 15px 40px rgba(16,36,52,.25);opacity:0;transform:translateY(10px);transition:.2s ease;z-index:80;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+@media (max-width:980px){
+  .top{position:static}
+  .topGrid,.frontGrid{grid-template-columns:1fr}
+  .visual{min-height:250px}
+  .controls{grid-template-columns:1fr}
+  .timerBtns{grid-template-columns:1fr 1fr}
+  h1{white-space:normal}
+  .meta{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .app{padding:8px}
+  .top,.stage{border-radius:20px}
+  .face{padding:16px}
+  .frontHead,.backHead{display:block}
+  .badges{justify-content:flex-start;margin-top:10px}
+  .lessonBar{margin-top:8px}
+  .meta,.guideGrid{grid-template-columns:1fr}
+  .visual{display:none}
+  .card{min-height:auto}
+}
+@media print{
+  body{background:#fff}
+  .top,.visual,.modalLayer,.toast,.actionRow{display:none!important}
+  .app{width:100%;padding:0}
+  .stage,.card{box-shadow:none;border:0;padding:0}
+  .front,.back{display:block!important;page-break-inside:avoid}
+  .back{page-break-before:always}
+}
+
+/* FINAL EDIT: keep previous design, remove/shrink Speaking Card area, enlarge questions */
+.frontGrid{
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:0 !important;
+}
+.visual{
+  display:none !important;
+}
+.frontMain{
+  max-width:1180px;
+  width:100%;
+  margin:0 auto;
+}
+.remember{
+  padding:18px 20px !important;
+}
+ul.bullets{
+  gap:13px !important;
+}
+ul.bullets li{
+  grid-template-columns:38px 1fr !important;
+  gap:12px !important;
+  font-size:clamp(20px,1.85vw,28px) !important;
+  line-height:1.28 !important;
+}
+.idx{
+  width:38px !important;
+  height:38px !important;
+  border-radius:14px !important;
+  font-size:16px !important;
+}
+.taskText{
+  max-width:1060px;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="shell">
+    <header class="top">
+      <div class="topGrid">
+        <div>
+          <div class="brand">
+            <div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M13 14h38v28H25L13 52V14Z"/><path d="M22 25h22M22 33h14"/></svg></div>
+            <div class="brandText">
+              <div class="kicker">ОГЭ устная часть · задание 3</div>
+              <h1 id="pageTitle">Speaking Task 3</h1>
+              <div class="subtitle">Задание открывается по выбору варианта. Ответ спрятан на обратной стороне карточки.</div>
+            </div>
+          </div>
+          <div class="controls">
+            <select id="categorySelect" class="select" aria-label="Выберите тему"></select>
+            <select id="variantSelect" class="select" aria-label="Выберите вариант"></select>
+            <button class="btn primary" id="randomBtn">Случайный</button>
+          </div>
+        </div>
+        <div>
+          <div class="timerBox">
+            <div class="timerTop"><div class="timerLabel" id="timerLabel">Timer ready</div><div class="timeValue" id="timeValue">00:00</div></div>
+            <div class="track"><div class="fill" id="timerFill"></div></div>
+            <div class="timerBtns">
+              <button class="btn primary" data-time="90" data-label="Preparation">Подготовка 1:30</button>
+              <button class="btn blue" data-time="120" data-label="Speaking">Ответ 2:00</button>
+              <button class="btn flat" id="pauseBtn">Пауза</button>
+              <button class="btn flat" id="resetBtn">Сброс</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lessonBar" style="margin-top:10px">
+        <span class="pill"><span class="dot"></span>10–12 sentences</span>
+        <span class="pill"><span class="dot"></span>all 4 points</span>
+        <span class="pill"><span class="dot"></span>continuous talk</span>
+        <button class="btn flat" id="guideBtn">Памятка ответа</button>
+        <button class="btn flat" id="printBtn">Печать карточки</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="card" id="card">
+        <article class="face front" id="frontFace"></article>
+        <article class="face back" id="backFace"></article>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modalLayer" id="guideModal" role="dialog" aria-modal="true" aria-label="Памятка ответа">
+  <div class="modal">
+    <div class="modalHead">
+      <div><h3>Памятка для монолога</h3><p>Формат ответа: короткое вступление, 4 пункта задания, отношение к теме, заключительная фраза.</p></div>
+      <button class="btn flat" id="closeGuide">Закрыть</button>
+    </div>
+    <div class="guideGrid">
+      <div class="guide"><h4>Структура</h4><ul><li>I’m going to give a talk about...</li><li>To begin with... — первый пункт.</li><li>As for... / Personally... — следующие пункты.</li><li>My attitude to ... is...</li><li>That’s all I wanted to say about...</li></ul></div>
+      <div class="guide"><h4>По требованиям ОГЭ</h4><ul><li>Нужно раскрыть все 4 пункта.</li><li>Говорить связно, не списком отдельных слов.</li><li>Оптимальный объём: 10–12 предложений.</li><li>Время ответа: не более 2 минут.</li></ul></div>
+      <div class="guide"><h4>Как сделать ответ сильнее</h4><ul><li>Добавляй короткое объяснение после каждого факта.</li><li>Используй простые, но правильные фразы.</li><li>Не усложняй грамматику, если не уверен.</li><li>Следи, чтобы последний пункт про attitude был явно сказан.</li></ul></div>
+      <div class="guide"><h4>Чего избегать</h4><ul><li>Не пропускать пункты задания.</li><li>Не отвечать одним словом.</li><li>Не говорить слишком быстро.</li><li>Не уходить в другую тему.</li></ul></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Done</div>
+<script>
+const DATA = [{"id": 1, "category": "School", "topic": "your school", "title": "School", "accent": "teal", "bullets": ["what your school day is like", "what your favourite subject is, and why", "what you like most about your school", "what your attitude to your school life is"], "answer": "I’m going to give a talk about my school. To begin with, my school day usually starts at eight thirty and finishes after six lessons. My favourite subject is English because it is useful for travelling and exams. Actually, I also enjoy literature because I like discussing stories. What I like most about my school is the friendly atmosphere. Our teachers are strict when necessary, but they are always ready to help. I also like that we have interesting school events and class projects. My attitude to school life is mostly positive. Sometimes it is stressful, especially before tests. That’s all I wanted to say about my school.", "sentences": 10}, {"id": 2, "category": "School", "topic": "your school", "title": "School", "accent": "teal", "bullets": ["what your typical school day is like", "what subjects at school you find most useful for your future, and why", "what you are going to do when you leave school", "what your attitude to school life is"], "answer": "I’m going to give a talk about my school. To begin with, a typical school day for me is quite busy. I usually have six or seven lessons and then I go home to do my homework. For my future, I find English and Russian the most useful subjects. English can help me communicate with people from other countries, and Russian helps me express my ideas clearly. When I leave school, I am going to continue my education and choose a profession I really like. I have not made a final decision yet, but I want my future job to be interesting. My attitude to school life is positive because school gives us knowledge and friends. Of course, I sometimes get tired of tests. That’s all I wanted to say about my school.", "sentences": 10}, {"id": 3, "category": "School", "topic": "your school", "title": "School", "accent": "teal", "bullets": ["what you like most about your school", "what weekday you find the most difficult, and why", "what you would like to change in your school life", "what your attitude to your school life is"], "answer": "I’m going to give a talk about my school. To begin with, what I like most about my school is that I feel safe and comfortable there. I also like my classmates because we can help each other during difficult lessons. The most difficult weekday for me is Monday. It is hard to start studying again after the weekend, and we usually have many serious subjects on that day. If I could change something in my school life, I would make the breaks a little longer. Students would have more time to relax and talk to their friends. My attitude to school life is generally positive. It teaches me to be more responsible and organised. That’s all I wanted to say about my school.", "sentences": 10}, {"id": 4, "category": "School", "topic": "your school", "title": "School", "accent": "teal", "bullets": ["what you like about your school most of all", "how many lessons a day you usually have", "what school subjects you have chosen for your exams, and why", "what your attitude to the number of subjects you have to learn is"], "answer": "I’m going to give a talk about my school. To begin with, I like the atmosphere in my school most of all. Many teachers try to explain difficult things clearly and support students before exams. I usually have six lessons a day, but sometimes I have seven. This year I have chosen English and social studies for my exams. I chose English because I want to improve my speaking skills, and social studies because it is useful for everyday life. As for the number of subjects, I think it is quite big. It is difficult to be equally good at everything. However, different subjects help us understand the world better. That’s all I wanted to say about my school.", "sentences": 10}, {"id": 5, "category": "School", "topic": "school life", "title": "School life", "accent": "teal", "bullets": ["what your weekday is like", "what you like about your school most of all", "whether you prefer classroom learning or online learning, and why", "what your attitude to your school life is"], "answer": "I’m going to give a talk about school life. To begin with, my weekday is usually full of lessons, homework and short breaks. I get up early, go to school and then spend some time preparing for the next day. What I like about my school most of all is communication. I can meet my friends every day and discuss different things with them. Personally, I prefer classroom learning to online learning. It is easier for me to ask questions and understand the teacher when we are in the same room. My attitude to school life is positive, although it can be tiring. I think school helps teenagers become more independent. That’s all I wanted to say about school life.", "sentences": 10}, {"id": 6, "category": "School", "topic": "school holidays", "title": "School holidays", "accent": "teal", "bullets": ["when you have school holidays", "what school holidays you would make longer, and why", "what you enjoy doing during your school holidays", "what your attitude to school holidays is"], "answer": "I’m going to give a talk about school holidays. To begin with, we have school holidays in autumn, winter, spring and summer. The longest holidays are in summer, and they last about three months. If I could make one holiday longer, I would choose the winter holidays. I like this time because there are New Year celebrations and a special family atmosphere. During my school holidays, I enjoy sleeping longer, watching films and meeting my friends. I also try to read something for pleasure, not only for school. My attitude to school holidays is very positive. They help students have a rest and get new energy. That’s all I wanted to say about school holidays.", "sentences": 10}, {"id": 7, "category": "School", "topic": "school homework", "title": "School homework", "accent": "teal", "bullets": ["how long it takes you to do your homework", "what subject you usually start with, and why", "whether schoolchildren should be given more or less homework, and why", "what your attitude to school homework is"], "answer": "I’m going to give a talk about school homework. To begin with, it usually takes me about two hours to do my homework. Before tests it can take longer because I need to revise more carefully. I usually start with English or Russian. These subjects require concentration, so I prefer doing them while I am not too tired. I think schoolchildren should be given less mechanical homework. Instead, tasks should be more useful and connected with real skills. My attitude to homework is rather neutral. I understand that it helps us practise, but too much homework can be stressful. That’s all I wanted to say about school homework.", "sentences": 10}, {"id": 8, "category": "Travelling", "topic": "travelling", "title": "Travelling in Russia", "accent": "blue", "bullets": ["why people like travelling in Russia", "what means of transport is the most popular for travelling in Russia, and why", "what places in Russia you would like to visit", "what your attitude to travelling is"], "answer": "I’m going to give a talk about travelling. To begin with, people like travelling in Russia because our country is very large and diverse. Tourists can see old cities, beautiful nature, mountains, lakes and seas. In my opinion, the train is one of the most popular means of transport for travelling in Russia. It is cheaper than a plane and more comfortable for long distances than a bus. I would like to visit Saint Petersburg because it is famous for its museums and architecture. I would also like to see Lake Baikal one day. My attitude to travelling is very positive. It helps people learn more about their country and become more open-minded. That’s all I wanted to say about travelling.", "sentences": 10}, {"id": 9, "category": "Travelling", "topic": "travelling", "title": "Travelling", "accent": "blue", "bullets": ["why most people enjoy travelling", "what people like doing while travelling", "what place you would like to go to, and why", "what your attitude to travelling is"], "answer": "I’m going to give a talk about travelling. To begin with, most people enjoy travelling because it gives them a break from their daily routine. It is also a good chance to see new places and meet different people. While travelling, people usually like taking photos, trying local food and visiting famous sights. Some people prefer active holidays, while others just want to relax. As for me, I would like to go to Saint Petersburg. I want to see the Hermitage and walk along the beautiful streets in the city centre. My attitude to travelling is positive. Travelling teaches us to be curious and independent. It can also give us memories for the whole life. That’s all I wanted to say about travelling.", "sentences": 11}, {"id": 10, "category": "Travelling", "topic": "travelling", "title": "Travelling", "accent": "blue", "bullets": ["why most people like travelling", "which season is the best for travelling in your opinion", "what means of transport is the best for travelling, and why", "what your attitude to travelling is"], "answer": "I’m going to give a talk about travelling. To begin with, most people like travelling because it makes life more interesting. When we travel, we can change the place, learn new facts and enjoy beautiful views. In my opinion, summer is the best season for travelling. The weather is usually warm, and students have long holidays. I think the best means of transport is the plane if the place is far away. It saves time and makes the journey more comfortable. My attitude to travelling is positive. I believe that even a short trip can make a person happier. Travelling is one of the best ways to spend free time. That’s all I wanted to say about travelling.", "sentences": 11}, {"id": 11, "category": "Reading", "topic": "reading books", "title": "Reading books", "accent": "violet", "bullets": ["whether reading is popular with teenagers, and why, or why not", "what kind of books you like reading", "why many people prefer e-books to paper books", "what your attitude to reading is"], "answer": "I’m going to give a talk about reading books. To begin with, I think reading is not as popular with teenagers as social networks and videos. Many teenagers say that they do not have enough time or patience for books. As for me, I like reading detective stories and modern novels. They are interesting because they make me think about people and their choices. Many people prefer e-books to paper books because e-books are cheaper and easier to carry. A whole library can be stored on one phone. My attitude to reading is positive. Reading improves imagination, vocabulary and concentration. I would like teenagers to read more for pleasure. That’s all I wanted to say about reading books.", "sentences": 11}, {"id": 12, "category": "Sports and health", "topic": "sports", "title": "Sports", "accent": "green", "bullets": ["why a lot of young people do sports nowadays", "what sports clubs and teams there are in your school", "what you do to keep fit", "what your attitude to doing sports activities is"], "answer": "I’m going to give a talk about sports. To begin with, a lot of young people do sports nowadays because they want to be healthy and look good. Sport also helps teenagers reduce stress after school. In my school there are usually clubs for volleyball, basketball and athletics. Some students also take part in school competitions. As for me, I am not a professional athlete, but I try to keep fit. I have PE lessons, walk a lot and sometimes do simple exercises at home. My attitude to doing sports activities is positive. I think sport is useful if people choose an activity they really enjoy. It should not feel like punishment. That’s all I wanted to say about sports.", "sentences": 11}, {"id": 13, "category": "Sports and health", "topic": "sports", "title": "Sports activities", "accent": "green", "bullets": ["why doing sport is very important for modern teenagers", "what else besides sport young people do to keep fit", "what you enjoy doing in your free time", "what your attitude to doing sports activities is"], "answer": "I’m going to give a talk about sports. To begin with, doing sport is very important for modern teenagers because many of us spend too much time sitting. Sport makes the body stronger and improves mood. Besides sport, young people can keep fit by eating healthy food, sleeping enough and walking more. It is also important not to spend the whole day with a phone. In my free time, I enjoy watching films, listening to music and meeting friends. I also like calm activities because school can be tiring. My attitude to sports activities is positive, but I think they should be enjoyable. Not everyone has to become a champion. Regular movement is already a good result. That’s all I wanted to say about sports.", "sentences": 11}, {"id": 14, "category": "Sports and health", "topic": "keeping fit", "title": "Keeping fit", "accent": "green", "bullets": ["why a healthy lifestyle is popular nowadays", "what you do to keep fit", "what sports activities are popular with teenagers in your region", "what your attitude to a healthy lifestyle is"], "answer": "I’m going to give a talk about keeping fit. To begin with, a healthy lifestyle is popular nowadays because people understand that health is more important than fashion. Social networks also show many examples of sport and healthy food. As for me, I try to keep fit by walking, drinking enough water and sleeping regularly. I also have PE lessons at school. In my region, teenagers often play football, volleyball and basketball. Some of them go to the gym or attend dance classes. My attitude to a healthy lifestyle is positive. However, I think people should not be too strict with themselves. Balance is the most important thing. That’s all I wanted to say about keeping fit.", "sentences": 11}, {"id": 15, "category": "Animals", "topic": "animals", "title": "Animals", "accent": "amber", "bullets": ["what wild animals live in your region", "whether it is a good idea to keep a wild animal as a pet, and why", "why people build zoos in cities and towns", "what your attitude to zoos is"], "answer": "I’m going to give a talk about animals. To begin with, different wild animals can live in my region, for example foxes, hares and many kinds of birds. Some areas may also have squirrels and hedgehogs. I do not think it is a good idea to keep a wild animal as a pet. Wild animals need special conditions, space and professional care. People build zoos in cities and towns so that children and adults can see animals from other countries. Zoos can also help protect rare species. My attitude to zoos is mixed. A good zoo can be useful, but animals must live in comfortable and safe conditions. Cruel entertainment with animals is not acceptable. That’s all I wanted to say about animals.", "sentences": 11}, {"id": 16, "category": "Films and TV", "topic": "films", "title": "Films", "accent": "rose", "bullets": ["what kinds of films modern teenagers enjoy", "where you prefer watching films: on TV, on the Internet or in the cinema, and why", "what film you have seen recently, what it was about", "what your attitude to watching films as a way to spend your free time is"], "answer": "I’m going to give a talk about films. To begin with, modern teenagers enjoy comedies, fantasy films, thrillers and superhero films. Many teenagers also like series because the story lasts longer. Personally, I prefer watching films on the Internet. It is convenient because I can choose the time and pause the film when I need to. Recently I watched a family comedy about teenagers who had to solve a problem together. It was funny, but it also showed the importance of friendship. My attitude to watching films as a way to spend free time is positive. Films can help us relax and learn something new. However, it is better not to watch them all day. That’s all I wanted to say about films.", "sentences": 11}, {"id": 17, "category": "Films and TV", "topic": "TV", "title": "TV", "accent": "rose", "bullets": ["why people spend time watching TV", "what most teenagers prefer: watching TV or browsing the Internet, and why", "whether there is a TV programme you really like", "what your attitude to watching TV as a way to spend your free time is"], "answer": "I’m going to give a talk about TV. To begin with, people spend time watching TV because it helps them relax after work or school. Some people also watch the news to know what is happening in the world. Most teenagers prefer browsing the Internet to watching TV. The Internet gives them more choice, and they can watch short videos, films or blogs at any time. As for me, I sometimes like watching travel or science programmes. They are interesting because they show unusual places and facts. My attitude to watching TV as a way to spend free time is neutral. It can be useful and entertaining, but it should not replace real communication. That’s all I wanted to say about TV.", "sentences": 10}, {"id": 18, "category": "Films and TV", "topic": "TV", "title": "TV", "accent": "rose", "bullets": ["whether watching TV is a popular pastime with teenagers, and why, or why not", "how many hours a week you watch TV", "what TV programme is the most popular in your family", "what your attitude to TV is"], "answer": "I’m going to give a talk about TV. To begin with, I do not think watching TV is very popular with teenagers now. Most teenagers prefer the Internet because it is faster and more personal. I watch TV only a few hours a week. Usually I watch something with my family or when there is an interesting film on. In my family, the most popular TV programme is probably the news or a good quiz show. My parents like programmes that are useful and not too noisy. My attitude to TV is calm. I think TV can be a good source of information. Still, teenagers should not spend too much time in front of any screen. That’s all I wanted to say about TV.", "sentences": 11}, {"id": 19, "category": "Everyday life", "topic": "environmental problems", "title": "Environmental problems", "accent": "green", "bullets": ["why people worry about environmental problems nowadays", "what the most serious environmental problem in the place where you live is", "what young people can do to improve the ecological situation", "what your attitude to environmental problems is"], "answer": "I’m going to give a talk about environmental problems. To begin with, people worry about environmental problems nowadays because they can influence our health and future. Air pollution, rubbish and climate change are discussed all over the world. In the place where I live, one of the most serious problems is rubbish in streets and parks. Sometimes people do not sort waste and leave plastic bottles outside. Young people can help by taking part in clean-up days and using reusable bags and bottles. They can also save water and electricity at home. My attitude to environmental problems is serious. I believe that small actions are important if many people do them. We should take care of nature before it is too late. That’s all I wanted to say about environmental problems.", "sentences": 11}, {"id": 20, "category": "Everyday life", "topic": "your free time", "title": "Free time", "accent": "orange", "bullets": ["whether you have a lot of free time, and why, or why not", "what you enjoy doing in your free time", "what your Sunday afternoons are like", "what your attitude to planning your free time is"], "answer": "I’m going to give a talk about my free time. To begin with, I do not have a lot of free time on weekdays because of school and homework. I usually have more free time at the weekend. In my free time, I enjoy listening to music, watching films and chatting with my friends. Sometimes I read or go for a walk. My Sunday afternoons are usually calm. I try to finish my homework, prepare my school things and relax before Monday. My attitude to planning free time is positive. A simple plan helps me do important things and still have time for rest. Without a plan, I often waste time on my phone. That’s all I wanted to say about my free time.", "sentences": 11}, {"id": 21, "category": "Everyday life", "topic": "hobbies", "title": "Hobbies", "accent": "orange", "bullets": ["why it is important for people to have a hobby", "what your hobby is and how long you have been doing it", "how much time a week you give to your hobby and why", "what your attitude to creative hobbies is"], "answer": "I’m going to give a talk about hobbies. To begin with, it is important for people to have a hobby because it helps them relax and express themselves. A hobby can also make life more interesting. My hobby is listening to music and learning new English words through songs and videos. I have been doing it for several years. I usually spend a few hours a week on this hobby. I do not always have much time, but it helps me improve my mood and my English. My attitude to creative hobbies is positive. Drawing, music, photography and writing can develop imagination. They also help teenagers show their personality. That’s all I wanted to say about hobbies.", "sentences": 11}, {"id": 22, "category": "Languages and Internet", "topic": "learning foreign languages", "title": "Learning foreign languages", "accent": "blue", "bullets": ["why lots of people learn foreign languages nowadays", "why you have chosen to do the English exam this year", "what you did to prepare for your English exam", "what your attitude to learning foreign languages is"], "answer": "I’m going to give a talk about learning foreign languages. To begin with, lots of people learn foreign languages nowadays because the world is becoming more connected. English is useful for travelling, studying, using the Internet and finding information. I have chosen to do the English exam this year because I want to check my level and get more confidence. It may also be useful for my future education. To prepare for my English exam, I learned new words, revised grammar and practised speaking tasks. I also listened to short texts and did exam-style exercises. My attitude to learning foreign languages is positive. It is not always easy, but it opens many doors. Even simple English can help you communicate. That’s all I wanted to say about learning foreign languages.", "sentences": 11}, {"id": 23, "category": "Languages and Internet", "topic": "the Internet", "title": "Internet", "accent": "blue", "bullets": ["why today’s teenagers use the Internet so much", "how the Internet makes long-distance communication easier", "what dangers teenagers can face when they use the Internet", "what your attitude to the Internet is"], "answer": "I’m going to give a talk about the Internet. To begin with, today’s teenagers use the Internet so much because it is part of their everyday life. They study, communicate, watch videos and play games online. The Internet makes long-distance communication easier because we can send messages and make video calls in seconds. It is possible to keep in touch with friends and relatives who live far away. However, teenagers can face some dangers online. They may meet rude people, fake information or unsafe websites. My attitude to the Internet is mostly positive. It is a powerful tool if people use it wisely. Teenagers should remember about safety and time limits. That’s all I wanted to say about the Internet.", "sentences": 11}, {"id": 24, "category": "Friends and family", "topic": "your best friend", "title": "Best friend", "accent": "violet", "bullets": ["what people need friends for", "how long you and your friend have known each other", "what you enjoy doing together", "what your attitude to friendship is"], "answer": "I’m going to give a talk about my best friend. To begin with, people need friends for support, communication and fun. A good friend can listen to you and help you when you have a problem. My best friend and I have known each other for several years. We met at school and became close because we had similar interests. We enjoy walking, chatting, watching films and discussing school news together. Sometimes we help each other with homework. My attitude to friendship is very positive. I believe that real friendship is based on trust and respect. It is important to be honest and not selfish with your friends. That’s all I wanted to say about my best friend.", "sentences": 11}, {"id": 25, "category": "Friends and family", "topic": "conflicts with your friends", "title": "Conflicts with friends", "accent": "violet", "bullets": ["why teenagers can have a conflict with their friends", "what you usually have conflicts with your friends about", "how you usually make up with your friends", "what your attitude to conflicts with your friends is"], "answer": "I’m going to give a talk about conflicts with friends. To begin with, teenagers can have conflicts with their friends because they are emotional and sometimes misunderstand each other. They may also have different opinions or feel jealous. As for me, I usually have small conflicts with friends about plans or messages. For example, someone may be late or forget to answer. When we make up, I try to speak calmly and explain my feelings. I also think it is important to say sorry if you are wrong. My attitude to conflicts with friends is realistic. They are unpleasant, but they can happen in any friendship. The main thing is not to hurt each other on purpose. That’s all I wanted to say about conflicts with friends.", "sentences": 11}, {"id": 26, "category": "City and home", "topic": "the place where you live", "title": "The place where you live", "accent": "teal", "bullets": ["what your city, town or village is famous for", "what your favourite place in your city, town or village is, and why you like it", "whether you are going to stay in your city, town or village after leaving school or move to another place, and why", "what your attitude to your city, town or village is"], "answer": "I’m going to give a talk about the place where I live. To begin with, my town is famous for its people, schools and some interesting local places. It may not be very large, but it is comfortable for everyday life. My favourite place is a park because I can walk there and relax after school. I also like meeting my friends there when the weather is good. After leaving school, I may move to another place to continue my education. I think a bigger city can give more opportunities for studying and work. However, I will always remember my home town. My attitude to the place where I live is warm and positive. It is the place where my family and many memories are. That’s all I wanted to say about the place where I live.", "sentences": 11}, {"id": 27, "category": "Friends and family", "topic": "family", "title": "Family", "accent": "violet", "bullets": ["why family plays an important role in every person’s life", "what a typical Russian family is like", "who you feel closest to in your family and why", "what your attitude to having a big family is"], "answer": "I’m going to give a talk about family. To begin with, family plays an important role in every person’s life because it gives love, support and safety. Family members can help us when we have difficult moments. A typical Russian family usually includes parents and one or two children. Grandparents often take part in family life too. I feel closest to my mum because she understands me and gives good advice. I can talk to her about school, friends and my plans. My attitude to having a big family is positive, but it depends on the people. A big family can be noisy, but it can also be warm and supportive. The most important thing is respect. That’s all I wanted to say about family.", "sentences": 11}, {"id": 28, "category": "Shopping and money", "topic": "shopping", "title": "Shopping", "accent": "amber", "bullets": ["why many people enjoy shopping", "who you like shopping with and why", "what you like and dislike shopping for", "what your attitude to online shopping is"], "answer": "I’m going to give a talk about shopping. To begin with, many people enjoy shopping because it gives them pleasure and a feeling of choice. Some people also like buying new things for a special event. I like shopping with my mum or my friend. They can give honest advice and help me choose something practical. I like shopping for clothes, stationery and small gifts. However, I dislike shopping for food when the shop is crowded. My attitude to online shopping is mostly positive. It is convenient because you can compare prices and read reviews. At the same time, people should be careful and not buy unnecessary things. That’s all I wanted to say about shopping.", "sentences": 11}, {"id": 29, "category": "Shopping and money", "topic": "pocket money", "title": "Pocket money", "accent": "amber", "bullets": ["why it is important for a teenager to have pocket money", "how much pocket money a week you usually get", "what you spend your pocket money on and why", "what your attitude to earning pocket money is"], "answer": "I’m going to give a talk about pocket money. To begin with, it is important for a teenager to have pocket money because it teaches responsibility. Teenagers learn to plan small expenses and understand the value of money. I usually get a small amount of pocket money every week. The exact sum can be different, and it depends on the situation in the family. I spend my pocket money on snacks, transport, stationery or small things for myself. Sometimes I try to save money for something more important. My attitude to earning pocket money is positive. It can teach teenagers to be independent. However, school should still be the main priority. That’s all I wanted to say about pocket money.", "sentences": 11}, {"id": 30, "category": "City and home", "topic": "household chores", "title": "Household chores", "accent": "teal", "bullets": ["why it is important to share the household chores in a family", "how household chores are divided in your family", "what household chores you like and dislike doing and why", "what your attitude to ignoring household chores is"], "answer": "I’m going to give a talk about household chores. To begin with, it is important to share household chores because all family members live in the same home. One person should not do everything alone. In my family, my parents usually cook and do the most difficult chores. I clean my room, wash the dishes and sometimes help with shopping. I like tidying my room because I feel more comfortable after that. I dislike washing the dishes when there are too many of them. My attitude to ignoring household chores is negative. It is unfair to other family members. Even teenagers can do simple chores and be useful at home. That’s all I wanted to say about household chores.", "sentences": 11}];
+const icons = {
+  "School": '<svg viewBox="0 0 64 64"><path d="M8 24 32 12l24 12-24 12L8 24Z"/><path d="M18 30v12c7 6 21 6 28 0V30"/><path d="M54 25v18"/></svg>',
+  "Travelling": '<svg viewBox="0 0 64 64"><path d="M14 44h36l6-12H8l6 12Z"/><path d="M20 32l8-14h8l8 14"/><path d="M18 50h28"/><circle cx="22" cy="44" r="3"/><circle cx="42" cy="44" r="3"/></svg>',
+  "Reading": '<svg viewBox="0 0 64 64"><path d="M12 16h18c5 0 8 3 8 8v28c0-5-3-8-8-8H12V16Z"/><path d="M52 16H34c-5 0-8 3-8 8v28c0-5 3-8 8-8h18V16Z"/><path d="M18 25h10M18 33h9M40 25h7M40 33h8"/></svg>',
+  "Sports": '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20"/><path d="M12 32h40M32 12c7 7 10 13 10 20s-3 13-10 20M32 12c-7 7-10 13-10 20s3 13 10 20"/></svg>',
+  "Animals": '<svg viewBox="0 0 64 64"><path d="M18 36c0-11 8-18 18-18 7 0 13 4 16 10"/><path d="M18 36c-5 2-8 6-8 11h40c0-7-5-13-12-15"/><path d="M24 20l-8-8v14M46 23l6-9v15"/><path d="M29 31h.1M41 31h.1M32 39c3 2 6 2 9 0"/></svg>',
+  "Watching TV/Films": '<svg viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="30" rx="4"/><path d="M24 54h16M32 48v6"/><path d="M28 27l12 6-12 6V27Z"/></svg>',
+  "Free time": '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="21"/><path d="M32 18v15l10 6"/><path d="M16 12l-6 6M48 12l6 6"/></svg>',
+  "Environmental problems": '<svg viewBox="0 0 64 64"><path d="M48 12C30 12 17 22 17 38c0 8 6 14 14 14 16 0 22-18 17-40Z"/><path d="M18 50c8-14 18-21 30-27"/></svg>',
+  "Learning foreign languages": '<svg viewBox="0 0 64 64"><path d="M12 16h24v28H12z"/><path d="M28 22h24v28H28z"/><path d="M18 25h12M18 32h8M36 32h10M36 39h8"/></svg>',
+  "Internet": '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="21"/><path d="M11 32h42M32 11c7 8 10 15 10 21s-3 13-10 21M32 11c-7 8-10 15-10 21s3 13 10 21"/></svg>',
+  "Friends": '<svg viewBox="0 0 64 64"><path d="M22 30a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M42 30a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M10 52c2-10 8-16 16-16"/><path d="M54 52c-2-10-8-16-16-16"/><path d="M25 44h14"/></svg>',
+  "Friends and family": '<svg viewBox="0 0 64 64"><path d="M22 30a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M42 30a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M10 52c2-10 8-16 16-16"/><path d="M54 52c-2-10-8-16-16-16"/><path d="M25 44h14"/></svg>',
+  "City and home": '<svg viewBox="0 0 64 64"><path d="M10 52h44"/><path d="M14 52V24l14-10 14 10v28"/><path d="M42 32h10v20"/><path d="M24 52V38h8v14"/><path d="M22 28h4M34 28h4"/></svg>',
+  "Shopping and money": '<svg viewBox="0 0 64 64"><path d="M18 24h34l-5 20H22l-4-20Z"/><path d="M18 24l-2-8h-6"/><circle cx="25" cy="52" r="3"/><circle cx="45" cy="52" r="3"/><path d="M32 17c0-5 3-8 7-8s7 3 7 8"/><path d="M32 34h12"/></svg>'
+};
+let current = DATA[0];
+let activeCategory = 'All';
+let timer = null, timerEnd = 0, timerTotal = 0, timerRemaining = 0, paused = false;
+const $ = s => document.querySelector(s);
+const categorySelect = $('#categorySelect');
+const variantSelect = $('#variantSelect');
+const card = $('#card');
+const frontFace = $('#frontFace');
+const backFace = $('#backFace');
+const pageTitle = $('#pageTitle');
+const timerLabel = $('#timerLabel');
+const timeValue = $('#timeValue');
+const timerFill = $('#timerFill');
+function escapeHTML(str){return String(str).replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));}
+function categories(){return ['All', ...Array.from(new Set(DATA.map(v=>v.category)))];}
+function filtered(){return activeCategory === 'All' ? DATA : DATA.filter(v=>v.category === activeCategory);}
+function initSelectors(){
+  categorySelect.innerHTML = categories().map(c=>`<option value="${escapeHTML(c)}">${c==='All'?'Все темы':escapeHTML(c)}</option>`).join('');
+  renderVariantSelect();
+}
+function renderVariantSelect(){
+  const list = filtered();
+  variantSelect.innerHTML = list.map(v=>`<option value="${v.id}">Вариант ${v.id} · ${escapeHTML(v.title)} · ${escapeHTML(v.topic)}</option>`).join('');
+  variantSelect.value = String(current.id);
+}
+function taskIntro(v){return `Task 3. You are going to give a talk about <b>${escapeHTML(v.topic)}</b>. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences).`;}
+function markAnswer(text){
+  const marks = ["I’m going to give a talk about", "To begin with", "As for me", "Personally", "Actually", "In my opinion", "My attitude", "That’s all I wanted to say about"];
+  let safe = escapeHTML(text);
+  marks.forEach(m => safe = safe.replaceAll(escapeHTML(m), `<span class="linker">${escapeHTML(m)}</span>`));
+  safe = safe.replace(/(<span class="linker">I’m going to give a talk about<\/span>[^.]*\.)/, '<span class="lead">$1</span>');
+  safe = safe.replace(/(<span class="linker">That’s all I wanted to say about<\/span>[^.]*\.)/, '<span class="finish">$1</span>');
+  return safe;
+}
+function icon(cat){return icons[cat] || icons['School'];}
+function renderCard(){
+  card.classList.remove('showAnswer');
+  pageTitle.textContent = `Variant ${current.id}. ${current.title}`;
+  renderVariantSelect();
+  frontFace.innerHTML = `
+    <div class="frontGrid">
+      <div class="frontMain">
+        <div class="frontHead">
+          <div><div class="num">Variant ${current.id}</div><h2>${escapeHTML(current.title)}</h2></div>
+          <div class="badges"><span class="badge">1.5 min prep</span><span class="badge">2 min speaking</span><span class="badge">10–12 sentences</span></div>
+        </div>
+        <div class="taskText">${taskIntro(current)}</div>
+        <div class="remember">
+          <div class="sectionTitle">Remember to say</div>
+          <ul class="bullets">${current.bullets.map((b,i)=>`<li><span class="idx">${i+1}</span><span>${escapeHTML(b)}</span></li>`).join('')}</ul>
+        </div>
+        <div class="continuous">You have to talk continuously.</div>
+        <div class="actionRow">
+          <button class="btn primary" id="showAnswerBtn">Открыть примерный ответ</button>
+          <button class="btn flat" id="prepBtnCard">Запустить подготовку</button>
+          <button class="btn flat" id="speakBtnCard">Запустить ответ</button>
+        </div>
+      </div>
+      <aside class="visual">
+        <div class="visualContent">
+          <div class="sectionTitle">Speaking card</div>
+          <div class="visualSvg">${icon(current.category)}</div>
+        </div>
+        <div class="frameBox"><div><small>Opening</small>I’m going to give a talk about...</div><div><small>Main part</small>To begin with... / Actually... / As for me...</div><div><small>Closing</small>That’s all I wanted to say about...</div></div>
+      </aside>
+    </div>`;
+  backFace.innerHTML = `
+    <div class="backHead">
+      <div><div class="num">Reverse side</div><h2>Model answer</h2><p>Variant ${current.id} · ${escapeHTML(current.title)}. Нажмите “Вернуться к заданию”, чтобы снова открыть лицевую сторону.</p></div>
+      <div class="actionRow"><button class="btn flat" id="copyAnswerBtn">Скопировать</button><button class="btn primary" id="backToTaskBtn">Вернуться к заданию</button></div>
+    </div>
+    <div class="answer"><p>${markAnswer(current.answer)}</p></div>
+    <div class="meta">
+      <div class="metaCard"><b>Opening</b>Тема названа в первом предложении.</div>
+      <div class="metaCard"><b>4 points</b>Все пункты раскрыты отдельными фразами.</div>
+      <div class="metaCard"><b>Timing</b>Ответ удобно произнести за 1–2 минуты.</div>
+      <div class="metaCard"><b>Volume</b>${current.sentences} complete sentences.</div>
+    </div>`;
+  $('#showAnswerBtn').addEventListener('click', () => {card.classList.add('showAnswer'); window.scrollTo({top:0,behavior:'smooth'});});
+  $('#prepBtnCard').addEventListener('click', () => startTimer(90,'Preparation'));
+  $('#speakBtnCard').addEventListener('click', () => startTimer(120,'Speaking'));
+  $('#backToTaskBtn').addEventListener('click', () => {card.classList.remove('showAnswer'); window.scrollTo({top:0,behavior:'smooth'});});
+  $('#copyAnswerBtn').addEventListener('click', () => copyText(current.answer));
+}
+function selectVariant(id){current = DATA.find(v=>v.id===Number(id)) || DATA[0]; renderCard();}
+function formatTime(sec){sec=Math.max(0,Math.ceil(sec));return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;}
+function updateTimer(rem,total,label){
+  timeValue.textContent = formatTime(rem);
+  timerLabel.textContent = label;
+  const pct = total ? (rem/total)*100 : 100;
+  timerFill.style.width = `${Math.max(0,Math.min(100,pct))}%`;
+  timerFill.classList.toggle('warn', pct <= 35 && pct > 15);
+  timerFill.classList.toggle('danger', pct <= 15);
+}
+function tick(){
+  const rem = Math.max(0,(timerEnd-Date.now())/1000);
+  timerRemaining = rem;
+  updateTimer(rem,timerTotal,timerLabel.dataset.phase || 'Timer');
+  if(rem<=0){clearInterval(timer); timer=null; timeValue.textContent='00:00'; timerLabel.textContent=(timerLabel.dataset.phase||'Timer')+' finished'; showToast('Время вышло');}
+}
+function startTimer(seconds,label){
+  clearInterval(timer); paused=false; timerTotal=seconds; timerRemaining=seconds; timerEnd=Date.now()+seconds*1000; timerLabel.dataset.phase=label;
+  updateTimer(seconds,seconds,label); timer=setInterval(tick,180); tick(); $('#pauseBtn').textContent='Пауза';
+}
+function pauseTimer(){
+  if(!timer && paused && timerRemaining>0){timerEnd=Date.now()+timerRemaining*1000; timer=setInterval(tick,180); paused=false; $('#pauseBtn').textContent='Пауза'; return;}
+  if(timer){clearInterval(timer); timer=null; paused=true; $('#pauseBtn').textContent='Продолжить'; showToast('Пауза');}
+}
+function resetTimer(){
+  clearInterval(timer); timer=null; paused=false; timerTotal=0; timerRemaining=0; $('#pauseBtn').textContent='Пауза'; timerLabel.dataset.phase='Timer ready'; updateTimer(0,1,'Timer ready'); timerFill.style.width='100%'; timerFill.classList.remove('warn','danger');
+}
+function showToast(text){const t=$('#toast'); t.textContent=text; t.classList.add('show'); clearTimeout(showToast._id); showToast._id=setTimeout(()=>t.classList.remove('show'),1400);}
+async function copyText(text){try{await navigator.clipboard.writeText(text);showToast('Ответ скопирован');}catch(e){showToast('Копирование недоступно');}}
+categorySelect.addEventListener('change', () => {activeCategory = categorySelect.value; const list = filtered(); if(!list.some(v=>v.id===current.id)) current = list[0] || DATA[0]; renderCard();});
+variantSelect.addEventListener('change', () => selectVariant(variantSelect.value));
+$('#randomBtn').addEventListener('click', () => {const list=filtered(); selectVariant(list[Math.floor(Math.random()*list.length)].id);});
+$('#printBtn').addEventListener('click', () => window.print());
+$('#guideBtn').addEventListener('click', () => $('#guideModal').classList.add('open'));
+$('#closeGuide').addEventListener('click', () => $('#guideModal').classList.remove('open'));
+$('#guideModal').addEventListener('click', e => {if(e.target.id==='guideModal') $('#guideModal').classList.remove('open');});
+$('#pauseBtn').addEventListener('click', pauseTimer);
+$('#resetBtn').addEventListener('click', resetTimer);
+document.querySelectorAll('[data-time]').forEach(btn=>btn.addEventListener('click',()=>startTimer(Number(btn.dataset.time),btn.dataset.label)));
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'){const i=DATA.findIndex(v=>v.id===current.id); selectVariant(DATA[(i+1)%DATA.length].id);}
+  if(e.key==='ArrowLeft'){const i=DATA.findIndex(v=>v.id===current.id); selectVariant(DATA[(i-1+DATA.length)%DATA.length].id);}
+  if(e.key.toLowerCase()==='a') card.classList.toggle('showAnswer');
+  if(e.key==='Escape') $('#guideModal').classList.remove('open');
+});
+initSelectors();
+resetTimer();
+renderCard();
+</script>
+</body>
+</html>

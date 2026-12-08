@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk — Full Screen Activities</title>
+<style>
+:root{
+  --ink:#17252c;--muted:#61747b;--line:#d7e3e1;--paper:#fffdf8;--teal:#0b8f8a;--teal2:#0a6068;--gold:#c2914d;--sage:#eaf3ee;--sand:#f6ecdc;--red:#d9545d;--blue:#2f83d1;--green:#2a9f68;--yellow:#f3c64d;
+  --shadow:0 28px 68px rgba(33,35,31,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 8% 0%,rgba(194,145,77,.18),transparent 30%),radial-gradient(circle at 92% 7%,rgba(12,143,139,.16),transparent 30%),linear-gradient(135deg,#f8f3ea,#eef5f3 44%,#f6efe6);color:var(--ink)}
+button,select,input,textarea{font:inherit}
+body{overflow:hidden}
+.topbar{height:64px;padding:8px 10px;display:grid;grid-template-columns:145px minmax(0,1fr);gap:8px;align-items:center;background:rgba(255,253,248,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand h1{margin:0;font-family:Georgia,serif;font-size:22px;line-height:1}.brand p{margin:2px 0 0;color:var(--muted);font-size:10px}
+.nav{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding-bottom:3px;min-width:0;scrollbar-width:thin}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 8px;font-weight:850;white-space:nowrap;cursor:pointer;font-size:12px;line-height:1.15}
+.nav button.active,.nav button:hover{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff}
+
+.stage{height:calc(100vh - 64px);padding:14px}
+.activity{height:100%;display:none;background:rgba(255,253,248,.9);border:1px solid rgba(215,227,225,.96);border-radius:30px;box-shadow:var(--shadow);overflow:hidden}
+.activity.active{display:grid;grid-template-rows:auto 1fr;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.activity-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.66)}
+.activity-head h2{margin:0;font-family:Georgia,serif;font-size:30px;line-height:1.05}.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--teal2);font-weight:900;font-size:13px;white-space:nowrap}
+.activity-body{padding:18px;overflow:auto}
+.hero{height:210px;border-radius:24px;background:center/cover no-repeat;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.28))}
+.note{background:linear-gradient(180deg,#eef7f6,#fff);border:1px solid var(--line);border-radius:18px;padding:13px 15px;line-height:1.55;margin-bottom:14px;color:#30434d;font-size:17px}
+.screen-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wide-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:0 10px 24px rgba(33,35,31,.06)}.card h3{margin:0 0 10px;font-size:20px}.small{font-size:13px;color:var(--muted);line-height:1.45}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}.btn{border:0;border-radius:999px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:10px 15px;font-weight:900;cursor:pointer}.btn.ghost{background:#fff;color:var(--teal2);border:1px solid var(--line)}
+.media-panel{display:none;margin-bottom:16px}.media-panel.active,.media-panel.fixed-media{display:block}.media-box{background:#091c25;border-radius:24px;padding:12px;box-shadow:0 16px 34px rgba(0,0,0,.16)}.media-box audio,.media-box video{width:100%;border-radius:16px;background:#000}.media-box iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+.row{display:grid;grid-template-columns:1fr 180px;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin-bottom:9px;font-size:16px}.row select,.row input{width:100%;padding:9px;border:1px solid #ccd8d9;border-radius:12px;background:#fff}.choice{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;cursor:pointer;font-size:16px}.choice input{margin-right:8px}.ok{background:#effff5!important;border-color:#85d8a6!important}.bad{background:#fff2f2!important;border-color:#ef9999!important}
+.flip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.flip{height:220px;perspective:900px;position:relative;cursor:pointer}.face{position:absolute;inset:0;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 10px 24px rgba(33,35,31,.07);display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;transition:transform .45s;overflow:hidden}.back{transform:rotateY(180deg);background:#fbfefd}.flip.flipped .front{transform:rotateY(180deg)}.flip.flipped .back{transform:rotateY(360deg)}.card-img{height:92px;background:center/cover no-repeat;border-bottom:1px solid var(--line)}.face-inner{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}.term{font-size:19px;font-weight:950;line-height:1.1}.ru{font-size:16px;color:var(--teal2);font-weight:900}.example{font-size:13px;color:#465b65;line-height:1.38}.audio-chip{width:max-content;border:0;background:#fff;border-radius:999px;padding:7px 9px;box-shadow:0 2px 10px rgba(0,0,0,.07);cursor:pointer}
+.thermo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.thermo .row{grid-template-columns:1fr 180px;margin-bottom:0}.badge{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--yellow);border-radius:50%;font-weight:900;margin-left:8px}
+.decision-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.decision-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.decision-buttons{display:flex;gap:8px;margin:8px 0}.decision-buttons button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;cursor:pointer}.decision-card input{width:100%;padding:9px;border:1px solid #ccd8d9;border-radius:11px}
+.game-wrap{height:100%;display:grid;grid-template-rows:auto minmax(110px,auto) 1fr auto;gap:16px}.game-top{display:flex;justify-content:space-between;background:#102331;color:#fff;border-radius:24px;padding:18px 22px}.timer{font-size:52px;font-weight:950}.score{font-size:26px;font-weight:950;color:var(--yellow)}.qbox{font-size:34px;font-weight:950;line-height:1.2;background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;align-items:center}.answers{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ans{border:0;border-radius:26px;color:#fff;font-size:24px;font-weight:900;cursor:pointer;padding:22px;text-align:left;min-height:126px}.ans:nth-child(1){background:var(--red)}.ans:nth-child(2){background:var(--blue)}.ans:nth-child(3){background:#f2b733;color:#12232b}.ans:nth-child(4){background:#2a9f68}.feedback{font-size:24px;font-weight:950;min-height:34px}
+
+.photo-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.photo-strip img,.image-card img{width:100%;display:block;border-radius:18px;border:1px solid var(--line);object-fit:cover}
+.photo-strip img{height:140px;box-shadow:0 8px 20px rgba(33,35,31,.08)}
+.image-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 10px 24px rgba(33,35,31,.06)}
+.image-card img{height:210px}
+.image-card p{margin:10px 2px 0;color:var(--muted);font-size:14px;line-height:1.45}
+@media(max-width:1000px){.photo-strip{grid-template-columns:1fr 1fr}}
+
+@media(max-width:1000px){body{overflow:auto}.topbar{height:auto;grid-template-columns:1fr}.stage{height:auto}.activity{min-height:900px}.screen-grid,.wide-grid,.thermo,.decision-grid,.flip-grid,.answers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><h1>Risk</h1><p>full-screen activities</p></div>
+  <nav class="nav" id="nav">
+    <button data-activity="opening" class="active">Opening listening</button>
+    <button data-activity="thermo">Risk thermometer</button>
+    <button data-activity="ted">TED discussion</button>
+    <button data-activity="nurseryAudio">Nursery audio</button>
+    <button data-activity="riskcards">Risk cards</button>
+    <button data-activity="riskpractice">Collocations</button>
+    <button data-activity="sophie">Sophie audio</button>
+    <button data-activity="takecards">Take cards</button>
+    <button data-activity="waves">Riding the Waves</button>
+    <button data-activity="grammar">Conditionals</button>
+  </nav>
+  </header>
+
+<main class="stage">
+  <section class="activity active" id="opening">
+    <div class="activity-head"><h2>Opening listening</h2><span class="pill">audio + detail</span></div>
+    <div class="activity-body">
+      <div class="media-panel fixed-media active" id="media-bbc"><div class="media-box"><audio controls preload="metadata"><source src="assets/bbc_risk.mp3" type="audio/mpeg"></audio></div></div>
+      <div class="hero" style="background-image:url('assets/outdoor_nursery.jpg')"></div>
+      <div class="note">Listen to the BBC audio first. Then complete the tasks. The focus is on different attitudes to risk.</div>
+      <div class="screen-grid">
+        <div class="card"><h3>True / False / Not stated</h3><div id="bbcTFNS"></div><div class="toolbar"><button class="btn" data-action="checkSelects" data-root="bbcTFNS" data-score="bbcTFNSScore">Check</button><span class="small" id="bbcTFNSScore"></span></div></div>
+        <div class="card"><h3>Complete the notes</h3><div id="bbcNotes"></div><div class="toolbar"><button class="btn" data-action="checkNotes" data-root="bbcNotes" data-score="bbcNotesScore">Check</button><button class="btn ghost" data-action="revealBBC">Reveal</button><span class="small" id="bbcNotesScore"></span></div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>Vocabulary from the audio</h3><div id="bbcVocab" class="screen-grid"></div><div class="toolbar"><button class="btn" data-action="checkSelects" data-root="bbcVocab" data-score="bbcVocabScore">Check</button><span class="small" id="bbcVocabScore"></span></div></div>
+    </div>
+  </section>
+
+  <section class="activity" id="thermo">
+    <div class="activity-head"><h2>Risk thermometer</h2><span class="pill">parents allow or forbid</span></div>
+    <div class="activity-body">
+      <div class="hero" style="background-image:url('assets/outdoor_nursery.jpg')"></div>
+      <div class="note">Rate each situation and explain: would most parents allow it? Why / why not?</div>
+      <div id="thermoList" class="thermo"></div>
+    </div>
+  </section>
+
+  <section class="activity" id="ted">
+    <div class="activity-head"><h2>TED discussion</h2><span class="pill">5 Dangerous Things</span></div>
+    <div class="activity-body">
+      <div class="media-panel fixed-media active" id="media-tedVideo"><div class="media-box"><iframe src="https://www.youtube-nocookie.com/embed/C-VacaaN75o?rel=0" allowfullscreen></iframe></div></div>
+      <div class="hero" style="background-image:url('assets/outdoor_nursery.jpg')"></div>
+      <div class="note">Watch “5 Dangerous Things You Should Let Your Children Do”. Tick ideas you hear, then discuss whether parents should allow them.</div>
+      
+<div class="photo-strip">
+  <img src="assets/outdoor_nursery.jpg" alt="">
+  <img src="assets/wave_1.jpg" alt="">
+  <img src="assets/wave_2.jpg" alt="">
+  <img src="assets/wave_3.jpg" alt="">
+</div>
+
+      <div id="tedPredict" class="screen-grid"></div>
+      <div class="toolbar"><button class="btn" data-action="checkTED">Check</button><span class="small" id="tedScore"></span><button class="btn ghost" data-media="tedVideo">Open TED</button></div>
+    </div>
+  </section>
+
+  
+  <section class="activity" id="nurseryAudio">
+    <div class="activity-head"><h2>Nursery audio</h2><span class="pill">risk-taking nursery</span></div>
+    <div class="activity-body">
+      <div class="media-panel fixed-media active" id="media-nurseryAudio">
+        <div class="media-box">
+          <audio controls preload="metadata"><source src="assets/nursery_audio.mp3" type="audio/mpeg"></audio>
+        </div>
+      </div>
+      <div class="hero" style="background-image:url('assets/outdoor_nursery.jpg')"></div>
+      <div class="note">Listen to the interview about a risk-taking nursery. Focus on what adults allow, what they control, and why children need manageable risk.</div>
+      
+<div class="photo-strip">
+  <img src="assets/outdoor_nursery.jpg" alt="">
+  <img src="assets/wave_1.jpg" alt="">
+  <img src="assets/wave_2.jpg" alt="">
+  <img src="assets/wave_3.jpg" alt="">
+</div>
+
+      <div class="screen-grid">
+        <div class="card">
+          <h3>Complete the information</h3>
+          <div id="nurseryNotes">
+            <div class="row"><span>1. The nursery is on a ________ in southern England.</span><input data-answer="farm"></div>
+            <div class="row"><span>2. Children spend most of their time ________, even in the rain.</span><input data-answer="outdoors"></div>
+            <div class="row"><span>3. They learn about the world by ________.</span><input data-answer="trying things out"></div>
+            <div class="row"><span>4. Sue thinks children today don’t have enough ________.</span><input data-answer="freedom"></div>
+            <div class="row"><span>5. They need to be allowed to ________ when they play.</span><input data-answer="take risks"></div>
+            <div class="row"><span>6. Schools may worry that if children ________, parents may sue.</span><input data-answer="have accidents"></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn" data-action="checkNotes" data-root="nurseryNotes" data-score="nurseryNotesScore">Check</button>
+            <button class="btn ghost" data-action="revealNursery">Reveal</button>
+            <span class="small" id="nurseryNotesScore"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>True / False / Not stated</h3>
+          <div id="nurseryTF">
+            <div class="row"><span>1. The nursery removes every possible risk from children’s play.</span><select data-answer="False"><option value="">choose</option><option>True</option><option>False</option><option>Not stated</option></select></div>
+            <div class="row"><span>2. Children spend a lot of time outside.</span><select data-answer="True"><option value="">choose</option><option>True</option><option>False</option><option>Not stated</option></select></div>
+            <div class="row"><span>3. Risky play can help children learn how to judge danger.</span><select data-answer="True"><option value="">choose</option><option>True</option><option>False</option><option>Not stated</option></select></div>
+            <div class="row"><span>4. The speaker says all nurseries in Britain follow this model.</span><select data-answer="Not stated"><option value="">choose</option><option>True</option><option>False</option><option>Not stated</option></select></div>
+            <div class="row"><span>5. Schools may avoid risky play because of fear of blame or legal action.</span><select data-answer="True"><option value="">choose</option><option>True</option><option>False</option><option>Not stated</option></select></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn" data-action="checkSelects" data-root="nurseryTF" data-score="nurseryTFScore">Check</button>
+            <span class="small" id="nurseryTFScore"></span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Discuss</h3>
+        <ul>
+          <li>What are children allowed to do in this nursery?</li>
+          <li>What makes the risks controlled rather than reckless?</li>
+          <li>Why might parents accept this approach?</li>
+          <li>Would this model work with your students’ families? Why / why not?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="activity" id="riskcards">
+    <div class="activity-head"><h2>Risk word cards</h2><span class="pill">image cards</span></div>
+    <div class="activity-body">
+      <div class="note">Flip the cards. Each card has a picture, English phrase, Russian support and meaning.</div>
+      <div id="riskCards" class="flip-grid"></div>
+    </div>
+  </section>
+
+  <section class="activity" id="riskpractice">
+    <div class="activity-head"><h2>Collocation practice</h2><span class="pill">risk language</span></div>
+    <div class="activity-body">
+      <div class="hero" style="background-image:url('assets/outdoor_nursery.jpg')"></div>
+      <div class="note">Choose the best collocation. Then make your own sentence about parents, children or sport.</div>
+      <div id="riskGap"></div>
+      <div class="toolbar"><button class="btn" data-action="checkSelects" data-root="riskGap" data-score="riskGapScore">Check</button><span class="small" id="riskGapScore"></span></div>
+    </div>
+  </section>
+
+  <section class="activity" id="sophie">
+    <div class="activity-head"><h2>Sophie Rees audio</h2><span class="pill">extreme sports</span></div>
+    <div class="activity-body">
+      <div class="media-panel fixed-media active" id="media-sophieAudio"><div class="media-box"><audio controls preload="metadata"><source src="assets/sophie_rees_4_14.mp3" type="audio/mpeg"></audio></div></div>
+      <div class="hero" style="background-image:url('assets/wave_1.jpg')"></div>
+      <div class="note">Listen to Sophie Rees. Match questions A–F with her answers 1–6, then notice expressions with take.</div>
+      
+<div class="photo-strip">
+  <img src="assets/wave_1.jpg" alt="">
+  <img src="assets/wave_2.jpg" alt="">
+  <img src="assets/wave_4.jpg" alt="">
+  <img src="assets/wave_6.jpg" alt="">
+</div>
+
+      <div class="screen-grid">
+        <div class="card"><h3>Match questions A–F with answers 1–6</h3><div id="sophieMatch"></div><div class="toolbar"><button class="btn" data-action="checkSelects" data-root="sophieMatch" data-score="sophieScore">Check</button><span class="small" id="sophieScore"></span></div></div>
+        <div class="card"><h3>Expressions from the audio</h3><div id="sophieTake"></div><div class="toolbar"><button class="btn" data-action="checkSelects" data-root="sophieTake" data-score="sophieTakeScore">Check</button><span class="small" id="sophieTakeScore"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="activity" id="takecards">
+    <div class="activity-head"><h2>Expressions with take</h2><span class="pill">cards + practice</span></div>
+    <div class="activity-body">
+      <div class="note">Flip cards first, then complete the practice.</div>
+      <div id="takeCards" class="flip-grid"></div>
+      <div class="card" style="margin-top:16px"><h3>Practice</h3><div id="takePractice"></div><div class="toolbar"><button class="btn" data-action="checkSelects" data-root="takePractice" data-score="takePracticeScore">Check</button><span class="small" id="takePracticeScore"></span></div></div>
+    </div>
+  </section>
+
+  <section class="activity" id="waves">
+    <div class="activity-head"><h2>Riding the Waves</h2><span class="pill">video listening</span></div>
+    <div class="activity-body">
+      <div class="media-panel fixed-media active" id="media-wavesVideo"><div class="media-box"><video controls preload="metadata" poster="assets/wave_1.jpg"><source src="assets/riding_the_waves.mp4" type="video/mp4"></video></div></div>
+      <div class="hero" style="background-image:url('assets/wave_3.jpg')"></div>
+      <div class="note">Work with the documentary Riding the Waves. Use the video button at the top.</div>
+      
+<div class="photo-strip">
+  <img src="assets/wave_1.jpg" alt="">
+  <img src="assets/wave_2.jpg" alt="">
+  <img src="assets/wave_4.jpg" alt="">
+  <img src="assets/wave_6.jpg" alt="">
+</div>
+
+      <div class="screen-grid">
+        <div class="card"><h3>Complete the information</h3><div id="wavesGaps"></div><div class="toolbar"><button class="btn" data-action="checkNotes" data-root="wavesGaps" data-score="wavesGapScore">Check</button><button class="btn ghost" data-action="revealWaves">Reveal</button><span class="small" id="wavesGapScore"></span></div></div>
+        <div class="card"><h3>True / False / Not stated</h3><div id="wavesTF"></div><div class="toolbar"><button class="btn" data-action="checkSelects" data-root="wavesTF" data-score="wavesTFScore">Check</button><span class="small" id="wavesTFScore"></span></div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>Discussion</h3><ul><li>Why do people take risks in extreme sports?</li><li>Which risks are controlled and which are unpredictable?</li><li>Would you call big-wave surfing reckless or a calculated risk?</li></ul></div>
+    </div>
+  </section>
+
+  <section class="activity" id="grammar">
+    <div class="activity-head"><h2>Conditionals</h2><span class="pill">risk consequences</span></div>
+    <div class="activity-body">
+      <div class="hero" style="background-image:url('assets/outdoor_nursery.jpg')"></div>
+      <div class="note">Use conditionals to explain when a risk is acceptable, what may happen, and what could have been different.</div>
+      
+<div class="photo-strip">
+  <img src="assets/outdoor_nursery.jpg" alt="">
+  <img src="assets/wave_1.jpg" alt="">
+  <img src="assets/wave_2.jpg" alt="">
+  <img src="assets/wave_3.jpg" alt="">
+</div>
+
+
+      <div class="screen-grid" style="grid-template-columns:.9fr .8fr 1.3fr">
+        <div class="card">
+          <h3>Quick map</h3>
+          <p><strong>Zero:</strong> If children face small risks, they learn judgement.</p>
+          <p><strong>First:</strong> If parents allow controlled risk, children will gain confidence.</p>
+          <p><strong>Second:</strong> If I ran a nursery, I would allow supervised risky play.</p>
+          <p><strong>Third:</strong> If I had had more freedom, I would have become more independent.</p>
+          <p><strong>Mixed:</strong> If I had grown up overprotected, I would be more risk-averse now.</p>
+        </div>
+
+        <div class="image-card">
+          <img src="assets/outdoor_nursery.jpg" alt="">
+          <p>Think about controlled risk, freedom, supervision and independence while you work with the grammar.</p>
+        </div>
+
+        <div class="card">
+          <h3>1. Choose the correct form</h3>
+          <div id="grammarPractice">
+            <div class="row"><span>1. If children never face small risks, they ___ how to assess danger.</span><select data-answer="don't learn"><option value="">choose</option><option>don't learn</option><option>wouldn't learn</option><option>wouldn't have learnt</option></select></div>
+            <div class="row"><span>2. If parents allow children to walk alone too early, they ___ anxious.</span><select data-answer="may become"><option value="">choose</option><option>may become</option><option>would become</option><option>would have become</option></select></div>
+            <div class="row"><span>3. If I ran a nursery, I ___ controlled risk every day.</span><select data-answer="would include"><option value="">choose</option><option>would include</option><option>will include</option><option>had included</option></select></div>
+            <div class="row"><span>4. If children had been taught to assess danger earlier, they ___ more confident now.</span><select data-answer="would be"><option value="">choose</option><option>would be</option><option>will be</option><option>would have been</option></select></div>
+            <div class="row"><span>5. Had the school ignored safety rules, parents ___ it for negligence.</span><select data-answer="would have sued"><option value="">choose</option><option>would have sued</option><option>will sue</option><option>had sued</option></select></div>
+            <div class="row"><span>6. Provided that adults supervise the activity, children ___ use real tools.</span><select data-answer="can"><option value="">choose</option><option>can</option><option>could have</option><option>had</option></select></div>
+            <div class="row"><span>7. Unless children practise decision-making, they ___ autonomy.</span><select data-answer="won't develop"><option value="">choose</option><option>won't develop</option><option>wouldn't have developed</option><option>hadn't developed</option></select></div>
+            <div class="row"><span>8. If my parents had wrapped me in cotton wool, I ___ more risk-averse now.</span><select data-answer="would be"><option value="">choose</option><option>would be</option><option>will be</option><option>would have been</option></select></div>
+          </div>
+          <div class="toolbar"><button class="btn" data-action="checkSelects" data-root="grammarPractice" data-score="grammarScore">Check</button><span class="small" id="grammarScore"></span></div>
+        </div>
+    </div>
+
+      <div class="screen-grid" style="margin-top:16px">
+        <div class="card">
+          <h3>2. Finish the sentences</h3>
+          <div class="row"><span>If children are never allowed to take small risks, ...</span><input placeholder="finish the sentence"></div>
+          <div class="row"><span>If parents over-engineer safety, ...</span><input placeholder="finish the sentence"></div>
+          <div class="row"><span>If I were responsible for an outdoor nursery, ...</span><input placeholder="finish the sentence"></div>
+          <div class="row"><span>If I had had more freedom as a child, ...</span><input placeholder="finish the sentence"></div>
+          <div class="row"><span>Unless adults teach children to assess danger, ...</span><input placeholder="finish the sentence"></div>
+          <div class="row"><span>Provided that the risk is controlled, ...</span><input placeholder="finish the sentence"></div>
+        </div>
+
+        <div class="card">
+          <h3>3. Transform the idea</h3>
+          <p class="small">Rewrite each idea using the conditional prompt.</p>
+          <div class="row"><span>Children do not face risks. They do not learn judgement.<br><strong>If...</strong></span><input placeholder="If children..."></div>
+          <div class="row"><span>The nursery has clear rules. Children can use real tools.<br><strong>Provided that...</strong></span><input placeholder="Provided that..."></div>
+          <div class="row"><span>My parents protected me too much. I am cautious now.<br><strong>If my parents...</strong></span><input placeholder="If my parents..."></div>
+          <div class="row"><span>The school ignored safety. Parents sued it.<br><strong>Had...</strong></span><input placeholder="Had the school..."></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>4. Speaking challenge</h3>
+        <p>Choose one activity: walking to school alone, climbing trees, using tools, playing near fire, or big-wave surfing. Explain your opinion using at least three conditional sentences.</p>
+        <textarea style="width:100%;min-height:120px;border:1px solid var(--line);border-radius:18px;padding:14px" placeholder="If..., provided that..., unless..., had I..., I would..."></textarea>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const DATA = {"activities": {"opening": ["Opening listening", "BBC audio + detail"], "thermo": ["Risk thermometer", "parent decisions"], "ted": ["TED discussion", "5 Dangerous Things"], "riskcards": ["Risk word cards", "collocations"], "riskpractice": ["Collocation practice", "risk language"], "sophie": ["Sophie Rees audio", "extreme sports"], "takecards": ["Expressions with take", "cards + practice"], "waves": ["Riding the Waves", "video listening"], "parents": ["Parents allow?", "speaking"], "grammar": ["Conditionals", "risk consequences"], "policy": ["Speaking policy", "final speaking"], "revision": ["Revision game", "Units 3 & 4"]}, "bbc_tfns": [["Rob says bungee jumping in New Zealand was probably the riskiest thing he has done.", "True"], ["Rob enjoyed bungee jumping and wants to do it again.", "False"], ["Rob would be happy to travel in a driverless car.", "False"], ["Joe Kable describes three attitudes to risk: risk-averse, risk-tolerant and risk-seeking.", "True"], ["The programme says brain scans are dangerous for most people.", "Not stated"], ["Financial advisors may want to know how tolerant a person is of risk.", "True"]], "bbc_notes": [["Rob’s riskiest activity was probably ________.", "bungee jumping"], ["Rob does not want to travel in a ________.", "driverless car"], ["Joe Kable mentions ________ broad attitudes to risk.", "three"], ["Risk tolerance could be useful in ________.", "financial planning"], ["The first driverless car demonstration on a public road was in the ________.", "1920s"], ["The phrase meaning “save money” is ________.", "put your money away"]], "bbc_vocab": [["risk-averse", "people who avoid risk and dislike risky decisions"], ["risk-tolerant", "people who accept some risk and do not mind it"], ["risk-seeking", "people who actively look for risky decisions or experiences"], ["assess", "make a judgement based on information"], ["put money away", "save money for the future"], ["retirement", "the time when someone stops working because of age or money"]], "risk_scenarios": [["letting a 7-year-old walk to school alone", 4], ["letting children climb trees", 3], ["letting children use a pocketknife under supervision", 5], ["letting children play near a small fire", 6], ["letting children take apart an old appliance", 5], ["removing every possible hazard from a playground", 6]], "ted_predict": [["play with fire", true], ["own a pocketknife", true], ["throw a spear", true], ["take apart appliances", true], ["break rules / test boundaries", true], ["use social media unsupervised", false], ["fight other children to build character", false], ["walk on rooftops", false]], "risk_cards": [["take a calculated risk", "идти на обдуманный риск", "accept a risk after thinking carefully", "outdoor_nursery.jpg"], ["risk-averse", "избегающий риска", "unwilling to take risks", "outdoor_nursery.jpg"], ["pose a risk to", "представлять риск для", "create possible danger for someone", "wave_2.jpg"], ["mitigate the risk", "снизить риск", "make a risk smaller", "outdoor_nursery.jpg"], ["weigh up the risks and benefits", "взвесить риски и пользу", "compare danger and value", "wave_3.jpg"], ["wrap children in cotton wool", "чрезмерно опекать", "overprotect children", "outdoor_nursery.jpg"], ["learn by trial and error", "учиться методом проб и ошибок", "learn through trying and failing", "outdoor_nursery.jpg"], ["push boundaries", "расширять границы", "test limits safely", "wave_4.jpg"], ["duty of care", "обязанность заботиться о безопасности", "responsibility to keep people reasonably safe", "outdoor_nursery.jpg"], ["negligence", "халатность", "failure to take reasonable care", "wave_5.jpg"], ["controlled risk", "контролируемый риск", "planned, supervised, limited risk", "outdoor_nursery.jpg"], ["the benefits outweigh the risks", "польза превышает риски", "the positive effects are stronger than the danger", "wave_6.jpg"]], "risk_gap": [["Many parents are too ___ to let children go anywhere alone.", "risk-averse", ["risk-averse", "controlled risk", "negligence"]], ["If teachers set clear rules, they can ___ instead of banning the activity.", "mitigate the risk", ["mitigate the risk", "pose a risk to", "curtail autonomy"]], ["Schools may ban adventurous play because of ___ and fear of being sued.", "liability concerns", ["liability concerns", "trial and error", "comfort zone"]], ["A child who never makes small mistakes cannot easily ___.", "learn by trial and error", ["learn by trial and error", "take no notice of", "take off"]], ["The key question is whether the benefits of the activity ___.", "outweigh the risks", ["outweigh the risks", "take place", "wrap children in cotton wool"]], ["A campfire can be acceptable if adults turn it into a ___.", "controlled risk", ["controlled risk", "negligence", "zero-risk policy"]]], "sophie_match": [["Are you ever afraid that you might get injured or killed?", "6"], ["Do you think extreme sports are more popular with men than with women?", "4"], ["What other extreme sports have you done?", "2"], ["What’s the first extreme sport you did? When was it?", "1"], ["Why do you enjoy extreme sports?", "3"], ["Why do you think extreme sports are becoming more popular?", "5"]], "sophie_take": [["I think it’s because I love ___ a risk.", "taking", ["taking", "take", "taken"]], ["I think more and more people are ___ part in extreme sports.", "taking", ["taking", "take", "taken"]], ["You need to ___ into account weather, experience and equipment.", "take", ["take", "make", "do"]], ["If you are a beginner, you should ___ your time.", "take", ["take", "do", "make"]]], "take_cards": [["take a risk", "рискнуть / пойти на риск", "You take a risk when you do something uncertain or dangerous.", "wave_1.jpg"], ["take care of", "заботиться о / присматривать за", "My neighbour takes care of my son while I’m at work.", "outdoor_nursery.jpg"], ["take advantage of", "воспользоваться", "You should take advantage of that offer.", "wave_2.jpg"], ["take place", "происходить", "The concert will take place on 6th March.", "wave_3.jpg"], ["take your time", "не торопиться", "You don’t need to hurry. Take your time.", "outdoor_nursery.jpg"], ["be taken into account", "приниматься во внимание", "Coursework is taken into account, as well as exam results.", "outdoor_nursery.jpg"], ["take no notice of", "не обращать внимания", "Some risk seekers take no notice of warnings.", "wave_4.jpg"], ["take pity on", "сжалиться над", "The dog looked hungry, so I took pity on it.", "outdoor_nursery.jpg"], ["take off", "снимать / взлетать", "Take your jacket off — it’s hot in here.", "wave_5.jpg"], ["take up", "заняться чем-либо", "I’d love to take up snowboarding.", "wave_6.jpg"], ["take to", "полюбить / быстро освоиться", "She has really taken to me.", "wave_7.jpg"], ["take against", "невзлюбить", "My mum suddenly took against the neighbours.", "outdoor_nursery.jpg"], ["take out", "выносить / достать", "Please take the rubbish out.", "outdoor_nursery.jpg"]], "take_practice": [["The concert will ___ on 6th March.", "take place", ["take place", "take off", "take up"]], ["I’d love to ___ snowboarding.", "take up", ["take up", "take out", "take care of"]], ["Please ___ the rubbish out.", "take", ["take", "make", "do"]], ["My neighbour ___ my son while I’m at work.", "takes care of", ["takes care of", "takes no notice of", "takes against"]], ["You should ___ that job offer.", "take advantage of", ["take advantage of", "take pity on", "take out"]], ["Coursework is ___ when evaluating students.", "taken into account", ["taken into account", "taken off", "taken against"]]], "waves_gaps": [["Grace is from a small town in ___ .", "Australia"], ["She originally trained to be ___ .", "a ballet dancer"], ["She got interested in surfing when she was young because of her ___ .", "father"], ["Grace has surfed abroad in places such as Central America and ___ .", "Hawaii"], ["The global surfing business is worth about ___ billion.", "22"], ["According to Grace, people are attracted to surfing because it is ___ .", "breathtaking"], ["If you fall off a big wave, you need to hold your ___ and relax.", "breath"], ["Grace enjoys the balance between danger and the chance she might get the ___ of her life.", "wave"], ["In high competitive surfing, there is a real risk that you could get ___ .", "hurt"]], "waves_tf": [["Grace Doyle is connected with big-wave surfing.", "True"], ["She says beginners should ignore safety rules.", "False"], ["The documentary mentions the global surfing business.", "True"], ["Grace has never surfed outside Australia.", "False"], ["The video says all extreme sports should be banned.", "Not stated"], ["Grace describes both danger and enjoyment.", "True"]], "parent_decisions": ["A child walks to a local shop alone.", "Children use a small knife in a workshop.", "Children play outdoors in cold rain.", "Children make a small fire.", "A child is tracked by GPS all day.", "A playground has no climbing equipment."], "grammar_items": [["If children never face small risks, they ___ how to assess danger.", "don't learn", ["don't learn", "wouldn't learn", "wouldn't have learnt"]], ["If parents allow children to walk alone too early, they ___ anxious.", "may become", ["may become", "would become", "would have become"]], ["If I ran a nursery, I ___ controlled risk every day.", "would include", ["would include", "will include", "had included"]], ["If children had been taught to assess danger earlier, they ___ more confident now.", "would be", ["would be", "will be", "would have been"]], ["Had the school ignored safety rules, parents ___ it for negligence.", "would have sued", ["would have sued", "will sue", "had sued"]], ["Provided that adults supervise the activity, children ___ use real tools.", "can", ["can", "could have", "had"]], ["Unless children practise decision-making, they ___ autonomy.", "won't develop", ["won't develop", "wouldn't have developed", "hadn't developed"]], ["If my parents had wrapped me in cotton wool, I ___ more risk-averse now.", "would be", ["would be", "will be", "would have been"]]], "revision_questions": [["Grammar", "When we got to Terminal 2, the flight from London ___ .", ["had already landed", "has already landed", "already landed", "was already landing"], 0], ["Grammar", "When we arrived at the airport, we ___ that our flight was delayed.", ["had discovered", "discovered", "were discovering", "have discovered"], 1], ["Grammar", "We ___ for about an hour when suddenly the plane began to lose height.", ["flew", "were flying", "had been flying", "have flown"], 2], ["Grammar", "The driver ___ in the accident.", ["was seriously injured", "seriously injured", "had seriously injured", "was seriously injuring"], 0], ["Grammar", "You can watch TV as soon as you ___ your homework.", ["will finish", "finish", "finished", "are finishing"], 1], ["Vocabulary", "The place where you wait to board your flight is the ___ .", ["gate", "aisle", "runway", "baggage reclaim"], 0], ["Vocabulary", "Your luggage often travels around on a ___ .", ["platform", "boarding pass", "carousel", "receipt"], 2], ["Vocabulary", "A journey by sea is a ___ .", ["voyage", "travel", "trip by train", "ride"], 0], ["Vocabulary", "extremely angry = ___", ["freezing", "furious", "starving", "delighted"], 1], ["Vocabulary", "badly hurt = ___ injured", ["heavily", "deeply", "seriously", "absolutely"], 2], ["Take", "The concert will ___ on 6th March.", ["take care", "take place", "take off", "take against"], 1], ["Take", "I’d love to ___ snowboarding.", ["take up", "take out", "take pity", "take against"], 0], ["Take", "Please ___ the rubbish out.", ["take", "take to", "take off", "take care"], 0], ["Risk", "A person who avoids danger is ___ .", ["risk-seeking", "risk-averse", "risk-tolerant", "reckless"], 1], ["Video", "The video is about Grace Doyle, who is a ___ surfer.", ["big-wave", "river", "indoor", "wind"], 0]]};
+function qs(sel, root=document){return root.querySelector(sel)}
+function qsa(sel, root=document){return Array.from(root.querySelectorAll(sel))}
+function esc(s){return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function norm(s){return (s||'').trim().toLowerCase().replace(/[.!?]/g,'')}
+
+function selectHTML(answer, opts){
+  return '<select data-answer="'+esc(answer)+'"><option value="">choose</option>'+opts.map(o=>'<option value="'+esc(o)+'">'+esc(o)+'</option>').join('')+'</select>';
+}
+function rowHTML(left, right){return '<div class="row"><span>'+left+'</span>'+right+'</div>'}
+function cardHTML(x){
+  const img = x[3] || 'outdoor_nursery.jpg';
+  return `<article class="flip"><div class="face front"><div class="card-img" style="background-image:url('assets/${esc(img)}')"></div><div class="face-inner"><div class="term">${esc(x[0])}</div><button class="audio-chip" data-speak="${esc(x[0])}">audio</button><div class="small">click to flip</div></div></div><div class="face back"><div class="card-img" style="background-image:url('assets/${esc(img)}')"></div><div class="face-inner"><div class="ru">${esc(x[1])}</div><div class="example">${esc(x[2])}</div></div></div></article>`;
+}
+function build(){
+  qs('#bbcTFNS').innerHTML = DATA.bbc_tfns.map((x,i)=>rowHTML((i+1)+'. '+esc(x[0]), selectHTML(x[1], ['True','False','Not stated']))).join('');
+  qs('#bbcNotes').innerHTML = DATA.bbc_notes.map((x,i)=>rowHTML((i+1)+'. '+esc(x[0]), '<input data-answer="'+esc(x[1].toLowerCase())+'">')).join('');
+  qs('#bbcVocab').innerHTML = DATA.bbc_vocab.map(x=>rowHTML('<strong>'+esc(x[0])+'</strong>', selectHTML(x[1], DATA.bbc_vocab.map(v=>v[1])))).join('');
+  qs('#thermoList').innerHTML = DATA.risk_scenarios.map((x,i)=>rowHTML((i+1)+'. '+esc(x[0]), '<span><input type="range" min="1" max="8" value="'+x[1]+'" oninput="this.nextElementSibling.textContent=this.value"><span class="badge">'+x[1]+'</span></span>')).join('');
+  qs('#tedPredict').innerHTML = DATA.ted_predict.map(x=>'<label class="choice"><input type="checkbox" data-correct="'+(x[1]?'1':'0')+'"> '+esc(x[0])+'</label>').join('');
+  qs('#riskCards').innerHTML = DATA.risk_cards.map(cardHTML).join('');
+  qs('#riskGap').innerHTML = DATA.risk_gap.map((x,i)=>rowHTML((i+1)+'. '+esc(x[0]), selectHTML(x[1], x[2]))).join('');
+  qs('#sophieMatch').innerHTML = DATA.sophie_match.map((x,i)=>rowHTML('<strong>'+String.fromCharCode(65+i)+'.</strong> '+esc(x[0]), selectHTML(x[1], ['1','2','3','4','5','6']))).join('');
+  qs('#sophieTake').innerHTML = DATA.sophie_take.map((x,i)=>rowHTML((i+1)+'. '+esc(x[0]), selectHTML(x[1], x[2]))).join('');
+  qs('#takeCards').innerHTML = DATA.take_cards.map(cardHTML).join('');
+  qs('#takePractice').innerHTML = DATA.take_practice.map((x,i)=>rowHTML((i+1)+'. '+esc(x[0]), selectHTML(x[1], x[2]))).join('');
+  qs('#wavesGaps').innerHTML = DATA.waves_gaps.map((x,i)=>rowHTML((i+1)+'. '+esc(x[0]), '<input data-answer="'+esc(x[1].toLowerCase())+'">')).join('');
+  qs('#wavesTF').innerHTML = DATA.waves_tf.map((x,i)=>rowHTML((i+1)+'. '+esc(x[0]), selectHTML(x[1], ['True','False','Not stated']))).join('');
+  qs('#decisions').innerHTML = DATA.parent_decisions.map((x,i)=>`<div class="decision-card"><strong>${i+1}. ${esc(x)}</strong><div class="decision-buttons"><button data-decision="allow">allow</button><button data-decision="forbid">forbid</button><button data-decision="depends">depends</button></div><input placeholder="because... / provided that... / unless..."></div>`).join('');
+  qs('#grammarPractice').innerHTML = DATA.grammar_items.map((x,i)=>rowHTML((i+1)+'. '+esc(x[0]), selectHTML(x[1], x[2]))).join('');
+}
+function setActivity(id){
+  qsa('.activity').forEach(a=>a.classList.remove('active'));
+  qs('#'+id).classList.add('active');
+  qsa('#nav button').forEach(b=>b.classList.toggle('active', b.dataset.activity===id));
+}
+function showMedia(id){
+  const target = qs('#media-'+id);
+  if(!target) return;
+  qsa('.media-panel').forEach(p=>{ if(!p.classList.contains('fixed-media')) p.classList.remove('active'); });
+  target.classList.add('active');
+  
+  const parent = target.closest('.activity');
+  if(parent) setActivity(parent.id);
+}
+function checkSelects(rootId, scoreId){
+  const els = qsa('select', qs('#'+rootId));
+  let ok=0;
+  els.forEach(e=>{e.classList.remove('ok','bad'); if(e.value===e.dataset.answer){e.classList.add('ok');ok++} else e.classList.add('bad')});
+  qs('#'+scoreId).textContent = ok+' / '+els.length+' correct';
+}
+function checkNotes(rootId, scoreId){
+  const els = qsa('input', qs('#'+rootId));
+  let ok=0;
+  els.forEach(e=>{e.classList.remove('ok','bad'); if(norm(e.value)===norm(e.dataset.answer)){e.classList.add('ok');ok++} else e.classList.add('bad')});
+  qs('#'+scoreId).textContent = ok+' / '+els.length+' correct';
+}
+function revealBBC(){qsa('#bbcNotes input').forEach((e,i)=>e.value=DATA.bbc_notes[i][1])}
+function revealWaves(){qsa('#wavesGaps input').forEach((e,i)=>e.value=DATA.waves_gaps[i][1])}
+function revealNursery(){
+  const vals=['farm','outdoors','trying things out','freedom','take risks','have accidents'];
+  qsa('#nurseryNotes input').forEach((e,i)=>e.value=vals[i]);
+}
+function checkTED(){
+  let ok=0,total=0;
+  qsa('#tedPredict input').forEach(i=>{
+    const label=i.closest('.choice');
+    label.classList.remove('ok','bad');
+    const good=i.dataset.correct==='1';
+    if(good) total++;
+    if(i.checked && good){ok++;label.classList.add('ok')}
+    else if(i.checked && !good) label.classList.add('bad');
+    else if(!i.checked && good) label.classList.add('ok');
+  });
+  qs('#tedScore').textContent = ok+' / '+total+' correct ideas selected';
+}
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+  const v = voices.find(x=>/en-GB/i.test(x.lang)) || voices.find(x=>/English/i.test(x.name));
+  if(v) u.voice = v;
+  u.lang = v ? v.lang : 'en-GB';
+  u.rate = .9;
+  speechSynthesis.speak(u);
+}
+function readPolicy(){speak((qs('#policy1').value||'')+'. '+(qs('#policy2').value||''))}
+
+let gameIndex=0, gameScore=0, gameTimer=null, gameTime=20;
+function startGame(){gameIndex=0;gameScore=0;qs('#scoreBox').textContent=gameScore;nextQuestion()}
+function restartGame(){clearInterval(gameTimer);startGame()}
+function nextQuestion(){
+  clearInterval(gameTimer);
+  if(gameIndex>=DATA.revision_questions.length){
+    qs('#qbox').textContent='Game over!';
+    qs('#answers').innerHTML='';
+    qs('#feedback').textContent='Final score: '+gameScore;
+    return;
+  }
+  const q=DATA.revision_questions[gameIndex];
+  gameTime=20;
+  qs('#timerBox').textContent=gameTime;
+  qs('#qbox').textContent=q[0]+': '+q[1];
+  qs('#answers').innerHTML=q[2].map((a,i)=>'<button class="ans" data-ans="'+i+'">'+esc(a)+'</button>').join('');
+  qs('#feedback').textContent='';
+  gameTimer=setInterval(()=>{
+    gameTime--;
+    qs('#timerBox').textContent=gameTime;
+    if(gameTime<=0){
+      clearInterval(gameTimer);
+      gameScore-=50;
+      qs('#scoreBox').textContent=gameScore;
+      qs('#feedback').textContent='Time is up! −50';
+      gameIndex++;
+      setTimeout(nextQuestion,900);
+    }
+  },1000);
+}
+function answerGame(i){
+  clearInterval(gameTimer);
+  const q=DATA.revision_questions[gameIndex];
+  if(i===q[3]){gameScore+=100;qs('#feedback').textContent='Correct +100'}
+  else{gameScore-=50;qs('#feedback').textContent='Wrong −50. Correct: '+q[2][q[3]]}
+  qs('#scoreBox').textContent=gameScore;
+  qsa('#answers .ans').forEach((b,idx)=>{if(idx===q[3])b.style.outline='5px solid #b8ffce'; if(idx===i&&idx!==q[3])b.style.outline='5px solid #ffc1c1'});
+  gameIndex++;
+  setTimeout(nextQuestion,1100);
+}
+document.addEventListener('click', e=>{
+  const activityBtn=e.target.closest('[data-activity]');
+  if(activityBtn){setActivity(activityBtn.dataset.activity);return}
+  const mediaBtn=e.target.closest('[data-media]');
+  if(mediaBtn){showMedia(mediaBtn.dataset.media);return}
+  const action=e.target.closest('[data-action]');
+  if(action){
+    const a=action.dataset.action;
+    if(a==='checkSelects') checkSelects(action.dataset.root, action.dataset.score);
+    if(a==='checkNotes') checkNotes(action.dataset.root, action.dataset.score);
+    if(a==='revealBBC') revealBBC();
+    if(a==='revealWaves') revealWaves();
+    if(a==='revealNursery') revealNursery();
+    if(a==='checkTED') checkTED();
+    if(a==='readPolicy') readPolicy();
+    if(a==='startGame') startGame();
+    if(a==='restartGame') restartGame();
+    return;
+  }
+  const speakBtn=e.target.closest('[data-speak]');
+  if(speakBtn){speak(speakBtn.dataset.speak);return}
+  const flip=e.target.closest('.flip');
+  if(flip && !e.target.closest('.audio-chip')){flip.classList.toggle('flipped');return}
+  const dec=e.target.closest('[data-decision]');
+  if(dec){
+    const card=dec.closest('.decision-card');
+    qsa('[data-decision]', card).forEach(b=>b.classList.remove('ok'));
+    dec.classList.add('ok');
+    const input=qs('input', card);
+    if(!input.value) input.value=dec.dataset.decision+' because ';
+    return;
+  }
+  const ans=e.target.closest('[data-ans]');
+  if(ans){answerGame(Number(ans.dataset.ans));return}
+});
+build();
+</script>
+</body>
+</html>
