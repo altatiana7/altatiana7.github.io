@@ -89,6 +89,11 @@ h1 .cur{display:inline-block;width:.55em;height:.08em;margin-left:.1em;backgroun
         <b>OGE Homework</b>
         <svg class="ar" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
       </button>
+      <button class="go" type="button" data-open="monologue">
+        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect class="f" x="18" y="5" width="12" height="23" rx="6"/><path d="M12 22v2a12 12 0 0 0 24 0v-2M24 36v7M17 43h14"/></svg>
+        <b>Монолог · The Trick</b>
+        <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+      </button>
       <button class="go" type="button" data-open="homework">
         <svg class="ic" viewBox="0 0 48 48"><rect class="f" x="4" y="7" width="40" height="27" rx="3"/><path d="M20 15v11l9-5.5z"/><path d="M18 42h12M24 34v8"/></svg>
         <b>ON SCREEN Homework</b>
@@ -123,6 +128,7 @@ h1 .cur{display:inline-block;width:.55em;height:.08em;margin-left:.1em;backgroun
   function hasTeacherCode(){try{return Boolean(localStorage.getItem('arina-teacher-code'));}catch(e){return false;}}
   const PAGES={
     oge:['OGE Homework','../timofey-oge-homework/?v='+V],
+    monologue:['Монолог · The Trick','../timofey-oge-homework/2026-12-10.html?v=844df2b#story'],
     homework:['ON SCREEN Homework','../timofey-homework/?v='+V],
     practice:['OGE Practice','../timofey-oge/?v='+V+'#reading'],
     memo:['Памятка ОГЭ · Баллы и критерии','./oge-memo.html?v='+V]
@@ -138,6 +144,9 @@ h1 .cur{display:inline-block;width:.55em;height:.08em;margin-left:.1em;backgroun
       const doc=f.contentDocument;
       doc.querySelectorAll('a[href="../timofey/"]').forEach(a=>a.style.display='none');
       if(key==='oge')doc.body.classList.add('embed');
+      if(key==='monologue'&&doc.getElementById('story')){
+        doc.querySelectorAll('body > header, main > h1, #tabs, main > .foot').forEach(el=>el.hidden=true);
+      }
     }catch(e){}});
     ws.appendChild(f);
     screen.classList.add('open');screen.setAttribute('aria-hidden','false');
