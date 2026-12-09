@@ -68,6 +68,11 @@ img{display:block;max-width:100%}
   color:#fff;text-shadow:0 4px 0 var(--p800),0 10px 26px rgba(0,0,0,.35)}
 .title span{color:var(--yellow)}
 .top-tools{display:flex;gap:10px;align-items:center}
+.voice-picker{display:flex;align-items:center;gap:6px;background:#fff;color:var(--p800);padding:5px 9px;border-radius:12px;box-shadow:var(--shadow);max-width:min(240px,42vw)}
+.voice-picker>span{font-size:18px}
+.voice-picker select{max-width:195px;min-width:0;border:0;background:transparent;color:var(--p800);font:800 13px 'Nunito',system-ui,sans-serif;outline:none;cursor:pointer}
+.voice-picker select:disabled{opacity:.65;cursor:wait}
+#voiceTestBtn{width:40px;height:40px;font-size:14px}
 .stars{display:flex;align-items:center;gap:8px;background:#fff;color:var(--p800);font-family:var(--head);font-weight:800;font-size:22px;
   padding:6px 16px;border-radius:999px;box-shadow:var(--shadow)}
 .stars.bump{animation:bump .5s}
@@ -147,7 +152,6 @@ img{display:block;max-width:100%}
 .tile.t-correct{background:linear-gradient(135deg,var(--yellow),#ffb703);color:var(--p900)}
 .tile.t-test{background:linear-gradient(135deg,#8b5a2b,#6b3f1d)}
 .tile.t-battle{background:linear-gradient(135deg,var(--pink),var(--p700))}
-.tile.t-video{background:linear-gradient(135deg,var(--blue),var(--teal-d))}
 
 /* ===== learn ===== */
 .learn-forms{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
@@ -251,25 +255,6 @@ img{display:block;max-width:100%}
 .listen-opt:disabled{cursor:default;transform:none}
 .listen-why{font-weight:700;color:var(--muted);margin-top:8px;display:none}
 .listen-why.show{display:block}
-
-/* ===== VIDEO CLIPS ===== */
-.clip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.clip-card{background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow);border:3px solid rgba(255,255,255,.7)}
-.clip-screen{min-height:230px;border-radius:16px;background:linear-gradient(145deg,var(--navy),var(--p800));color:#fff;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;position:relative}
-.clip-screen::before{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.17);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.045),0 0 0 44px rgba(255,255,255,.035);animation:clipOrbit 12s linear infinite}
-@keyframes clipOrbit{to{transform:rotate(360deg)}}
-.clip-emoji{position:relative;font-size:54px;margin-bottom:6px;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
-.clip-headline{position:relative;font-family:var(--head);font-weight:800;font-size:25px;line-height:1.15;color:var(--yellow);text-shadow:0 3px 0 rgba(0,0,0,.35)}
-.clip-line{position:relative;font-size:18px;font-weight:900;line-height:1.35;margin:10px 0 6px}
-.clip-rule{position:relative;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:6px 14px;font-weight:900}
-.clip-screen.playing .clip-emoji{animation:clipPop .7s ease-in-out infinite alternate}
-.clip-screen.playing .clip-line{animation:clipGlow 1.4s ease-in-out infinite alternate}
-@keyframes clipPop{to{transform:translateY(-8px) rotate(7deg) scale(1.08)}}
-@keyframes clipGlow{to{text-shadow:0 0 16px rgba(255,210,63,.8)}}
-.clip-meta{font-size:14px;font-weight:800;color:var(--muted);margin:10px 2px}
-.clip-controls{display:flex;gap:8px;flex-wrap:wrap}
-.clip-controls .btn{flex:1}
-.clip-status{font-size:13px;font-weight:800;color:var(--muted);margin-top:8px;min-height:18px}
 
 /* ===== cloze ===== */
 .cloze-text{font-size:20px;font-weight:700;line-height:2.1;color:var(--ink);background:#f8f4ff;border:2px solid #e6d9ff;border-radius:16px;padding:20px}
@@ -389,7 +374,6 @@ img{display:block;max-width:100%}
   .tile.wide{grid-column:span 2}
   .learn-forms,.verb-lists{grid-template-columns:1fr}
   .vocab-grid{grid-template-columns:1fr 1fr}
-  .clip-grid{grid-template-columns:1fr 1fr}
   .which-opts,.test-opts,.battle-opts{grid-template-columns:1fr}
   .meaning-head,.meaning-row{grid-template-columns:110px 1fr 1fr}
   .battle-names{grid-template-columns:1fr}
@@ -399,7 +383,7 @@ img{display:block;max-width:100%}
   .main{padding:12px 12px 40px}
   .tiles{grid-template-columns:1fr}
   .tile.wide{grid-column:span 1}
-  .vocab-grid,.clip-grid{grid-template-columns:1fr}
+  .vocab-grid{grid-template-columns:1fr}
   .verb-grid{grid-template-columns:1fr 1fr}
   .meaning-head,.meaning-row{grid-template-columns:1fr}
   .meaning-head>div:first-child{display:none}
@@ -420,8 +404,7 @@ img{display:block;max-width:100%}
       <button data-view="which"><span class="ic">🎯</span>WHICH ONE</button>
       <button data-view="speaking"><span class="ic">🗣️</span>OPEN QUESTIONS</button>
       <button data-view="cloze"><span class="ic">📝</span>Open Cloze Reading</button>
-      <button data-view="videos"><span class="ic">📺</span>VIDEO CLIPS</button>
-      <button data-view="listening"><span class="ic">🎧</span>Listening</button>
+      <button data-view="listening"><span class="ic">🎧</span>LISTENING</button>
       <button data-view="correct"><span class="ic">✅</span>Correct or Wrong</button>
       <button data-view="test"><span class="ic">📋</span>TEST</button>
       <button data-view="battle"><span class="ic">⚔️</span>Battle Round</button>
@@ -443,6 +426,8 @@ img{display:block;max-width:100%}
       <h1 class="title">Infinitive <span>vs</span> Gerund</h1>
       <div class="top-tools">
         <div class="trainer-tag">🎬 TRAINER</div>
+        <label class="voice-picker" title="Выбери английский голос озвучки"><span aria-hidden="true">🗣️</span><select id="voiceSelect" aria-label="English voice"><option>Loading voices…</option></select></label>
+        <button class="icon-btn" id="voiceTestBtn" title="Проверить выбранный голос" aria-label="Test voice">▶</button>
         <div class="stars" id="stars" title="Твои звёзды">⭐ <span>0</span></div>
         <button class="icon-btn" id="soundBtn" title="Звук вкл/выкл">🔊</button>
       </div>
@@ -593,12 +578,6 @@ img{display:block;max-width:100%}
       <h2 class="section-title">Open Cloze Reading <small>Choose infinitive or gerund for the verbs in the boxes</small></h2>
       <div class="story-tabs" id="clozeTabs"></div>
       <div class="panel" id="clozeBox"></div>
-    </section>
-
-    <!-- VIDEO CLIPS -->
-    <section class="view" id="v-videos">
-      <h2 class="section-title">VIDEO CLIPS <small>Short animated grammar clips · watch, listen, repeat</small></h2>
-      <div class="clip-grid" id="videoClips"></div>
     </section>
 
     <!-- SPEAKING -->
@@ -759,43 +738,6 @@ window.TRAINER_DATA = {
     { s: "We need ______ our parents.", v: "call", a: "to call", b: "calling", c: 0, hint: "📞", why: "need + to-infinitive = it is necessary: need to call." },
     { s: "I remember ______ my keys at home.", v: "leave", a: "to leave", b: "leaving", c: 1, hint: "🔑", why: "remember + gerund = about the past: remember leaving." },
     { s: "Don't forget ______ the door.", v: "lock", a: "to lock", b: "locking", c: 0, hint: "🚪", why: "forget + to-infinitive = about the future: forget to lock." }
-  ],
-
-  /* ---------- VIDEO CLIPS: self-contained animated mini-lessons ---------- */
-  videoClips: [
-    {
-      id: "intentions",
-      title: "The Infinitive: Plans & Intentions",
-      subtitle: "Use to + verb after want, decide, hope, promise.",
-      emoji: "🎯",
-      frames: [
-        { emoji: "🗺️", headline: "A plan for tomorrow", line: "They want to find gold in the mountains.", rule: "want + to + verb" },
-        { emoji: "📅", headline: "A decision", line: "He decided to go on a diet.", rule: "decide + to + verb" },
-        { emoji: "🤝", headline: "A promise", line: "She promised to help her friend.", rule: "promise + to + verb" }
-      ]
-    },
-    {
-      id: "gerunds",
-      title: "The Gerund: Real Actions",
-      subtitle: "Use verb + -ing after enjoy, avoid, finish, mind.",
-      emoji: "📚",
-      frames: [
-        { emoji: "🍳", headline: "Something you enjoy", line: "I enjoy cooking for my family.", rule: "enjoy + verb-ing" },
-        { emoji: "☔", headline: "Something you avoid", line: "We avoided walking in the rain.", rule: "avoid + verb-ing" },
-        { emoji: "✅", headline: "An activity is complete", line: "She finished doing her homework.", rule: "finish + verb-ing" }
-      ]
-    },
-    {
-      id: "meaning",
-      title: "Same Verb, Different Meaning",
-      subtitle: "Notice how the infinitive and gerund change the message.",
-      emoji: "🔀",
-      frames: [
-        { emoji: "🚪", headline: "Stop to do", line: "He stopped to use the restroom.", rule: "stop + to do = pause in order to" },
-        { emoji: "🍔", headline: "Stop doing", line: "He stopped eating fast food.", rule: "stop + -ing = end an activity" },
-        { emoji: "💊", headline: "Try doing", line: "I tried taking aspirin, but it didn't help.", rule: "try + -ing = test an idea" }
-      ]
-    }
   ],
 
   /* ---------- LISTENING: 3 tracks x 6 questions = 18 ---------- */
@@ -1030,7 +972,6 @@ try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store =
 store.stars = store.stars || 0;
 store.done = store.done || {};
 store.best = store.best || {};
-store.clips = store.clips || {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
 function renderStars() { $('#stars span').textContent = store.stars; }
 function addStars(n = 1) {
@@ -1063,28 +1004,75 @@ const goodSnd = () => tone([660, 880, 1320], .09, 'triangle');
 const badSnd = () => tone([240, 170], .16, 'sawtooth');
 const fanfare = () => tone([523, 659, 784, 1046, 1318], .11, 'triangle');
 
-/* ================= TTS (listening) ================= */
+/* ================= TTS: prefer natural English voices; let learners choose ================= */
 let ttsRate = 0.92;
-function pickVoice() {
-  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-  return vs.find(v => /en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+let preferredVoiceURI = store.voiceURI || '';
+function voiceScore(v) {
+  const name = (v.name || '').toLowerCase();
+  let score = /^en[-_]gb/i.test(v.lang) ? 40 : (/^en/i.test(v.lang) ? 20 : 0);
+  if (/(natural|neural|online|premium)/i.test(name)) score += 100;
+  if (/(female|woman|sonia|libby|serena|kate|samantha|jenny|aria|ava|zira)/i.test(name)) score += 35;
+  if (/google.*english/i.test(name)) score += 15;
+  return score;
 }
-if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => {};
+function getEnglishVoices() {
+  if (!window.speechSynthesis) return [];
+  return speechSynthesis.getVoices().filter(v => /^en(?:[-_]|$)/i.test(v.lang));
+}
+function pickVoice() {
+  const voices = getEnglishVoices();
+  return voices.find(v => v.voiceURI === preferredVoiceURI) || [...voices].sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null;
+}
+function loadVoiceOptions() {
+  const select = $('#voiceSelect');
+  if (!select) return;
+  if (!window.speechSynthesis) {
+    select.innerHTML = '<option>Browser speech unavailable</option>';
+    select.disabled = true;
+    return;
+  }
+  const voices = getEnglishVoices().sort((a, b) => voiceScore(b) - voiceScore(a));
+  if (!voices.length) {
+    select.innerHTML = '<option value="">Loading English voices…</option>';
+    select.disabled = true;
+    return;
+  }
+  const chosen = voices.find(v => v.voiceURI === preferredVoiceURI) || voices[0];
+  preferredVoiceURI = chosen.voiceURI;
+  select.innerHTML = voices.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} · ${esc(v.lang)}${v.voiceURI === chosen.voiceURI ? ' · recommended' : ''}</option>`).join('');
+  select.value = preferredVoiceURI;
+  select.disabled = false;
+  if (store.voiceURI !== preferredVoiceURI) { store.voiceURI = preferredVoiceURI; save(); }
+}
+if (window.speechSynthesis) {
+  speechSynthesis.onvoiceschanged = loadVoiceOptions;
+  loadVoiceOptions();
+  setTimeout(loadVoiceOptions, 300);
+}
 function speak(text, rate) {
   if (!soundOn) { toast('Включи звук кнопкой 🔊'); return; }
   if (!window.speechSynthesis) { toast('Озвучка не поддерживается в этом браузере'); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  const v = pickVoice(); if (v) u.voice = v;
-  u.lang = 'en-GB'; u.rate = rate || ttsRate; u.pitch = 1;
+  const v = pickVoice();
+  if (v) { u.voice = v; u.lang = v.lang; }
+  else u.lang = 'en-GB';
+  u.rate = rate || ttsRate;
+  u.pitch = 1;
   speechSynthesis.speak(u);
 }
 function stopSpeak() { if (window.speechSynthesis) speechSynthesis.cancel(); }
+$('#voiceSelect').addEventListener('change', e => {
+  preferredVoiceURI = e.target.value;
+  store.voiceURI = preferredVoiceURI;
+  save();
+  speak('Hello! I enjoy learning English and I want to keep learning.', 0.9);
+});
+$('#voiceTestBtn').addEventListener('click', () => speak('Hello! I enjoy learning English and I want to keep learning.', 0.9));
 
 /* ================= navigation ================= */
 function showView(name) {
   stopSpeak();
-  if (name !== 'videos') stopVideoClips(false);
   $$('.view').forEach(v => v.classList.remove('active'));
   const el = $('#v-' + name); if (el) el.classList.add('active');
   $$('#mainNav button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
@@ -1114,9 +1102,8 @@ $('#soundBtn').addEventListener('click', () => {
 });
 $('#soundBtn').textContent = soundOn ? '🔊' : '🔇';
 $('#resetProgress').addEventListener('click', () => {
-  store.stars = 0; store.done = {}; store.best = {}; store.clips = {}; save();
-  stopVideoClips();
-  renderStars(); renderTiles(); renderHeroStats(); renderVideoClips();
+  store.stars = 0; store.done = {}; store.best = {}; save();
+  renderStars(); renderTiles(); renderHeroStats();
   toast('Прогресс сброшен');
 });
 
@@ -1125,7 +1112,6 @@ const TILES = [
   { view: 'learn', cls: 't-learn', icon: '📖', title: 'LEARN', sub: 'Charts · verbs · meaning', badge: 'theory' },
   { view: 'which', cls: 't-which', icon: '🎯', title: 'WHICH ONE', sub: 'to find or finding?', badge: D.whichOne.length + ' q' },
   { view: 'listening', cls: 't-listen', icon: '🎧', title: 'LISTENING', sub: '3 tracks + Listen & Choose', badge: '26 tasks' },
-  { view: 'videos', cls: 't-video', icon: '📺', title: 'VIDEO CLIPS', sub: 'Animated grammar mini-lessons', badge: D.videoClips.length + ' clips' },
   { view: 'cloze', cls: 't-cloze', icon: '📝', title: 'Open Cloze Reading', sub: 'Bernardo · Rights · Pip', badge: '3 texts' },
   { view: 'speaking', cls: 't-speak', icon: '🗣️', title: 'OPEN QUESTIONS', sub: 'Speak aloud', badge: D.openQuestions.length + ' q' },
   { view: 'correct', cls: 't-correct', icon: '✅', title: 'Correct or Wrong', sub: 'Find & fix mistakes', badge: D.correctWrong.length + ' q' },
@@ -1166,74 +1152,6 @@ function renderLearn() {
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-say]'); if (!s) return;
   speak(s.dataset.say, 0.85);
-});
-
-/* ================= VIDEO CLIPS ================= */
-const clipPlayback = new Map();
-function stopVideoClips(cancelSpeech = true) {
-  clipPlayback.forEach(timer => clearTimeout(timer));
-  clipPlayback.clear();
-  $$('.clip-screen.playing').forEach(screen => screen.classList.remove('playing'));
-  $$('.clip-status[data-playing="true"]').forEach(status => {
-    status.textContent = 'Clip stopped. Press Play to start again.';
-    status.dataset.playing = 'false';
-  });
-  if (cancelSpeech) stopSpeak();
-}
-function renderVideoClips() {
-  $('#videoClips').innerHTML = D.videoClips.map(clip => {
-    const frame = clip.frames[0];
-    return `<article class="clip-card" data-clip-card="${esc(clip.id)}">` +
-      `<div class="clip-screen" id="clip-screen-${esc(clip.id)}" aria-live="polite"><span class="clip-emoji">${esc(frame.emoji)}</span><span class="clip-headline">${esc(frame.headline)}</span><span class="clip-line">${esc(frame.line)}</span><span class="clip-rule">${esc(frame.rule)}</span></div>` +
-      `<div class="clip-meta"><b>${esc(clip.title)}</b><br>${esc(clip.subtitle)}</div>` +
-      `<div class="clip-controls"><button class="btn sm pk" data-clip-play="${esc(clip.id)}">▶ Play clip</button><button class="btn sm ghost" data-clip-stop="${esc(clip.id)}">⏹ Stop</button><button class="btn sm y" data-clip-read="${esc(clip.id)}">🔊 Read</button></div>` +
-      `<div class="clip-status" id="clip-status-${esc(clip.id)}">${store.clips[clip.id] ? '✓ Watched · replay any time' : `${clip.frames.length} animated frames · tap Play, then listen and repeat`}</div></article>`;
-  }).join('');
-}
-document.addEventListener('click', e => {
-  const play = e.target.closest('[data-clip-play]');
-  if (play) {
-    const id = play.dataset.clipPlay, clip = D.videoClips.find(x => x.id === id);
-    if (!clip) return;
-    stopVideoClips(true);
-    const screen = $('#clip-screen-' + id), status = $('#clip-status-' + id);
-    let frameIdx = 0;
-    screen.classList.add('playing');
-    status.dataset.playing = 'true';
-    const nextFrame = () => {
-      const frame = clip.frames[frameIdx];
-      screen.innerHTML = `<span class="clip-emoji">${esc(frame.emoji)}</span><span class="clip-headline">${esc(frame.headline)}</span><span class="clip-line">${esc(frame.line)}</span><span class="clip-rule">${esc(frame.rule)}</span>`;
-      status.textContent = `Frame ${frameIdx + 1} / ${clip.frames.length} · listen and repeat`;
-      speak(frame.line, 0.88);
-      frameIdx++;
-      if (frameIdx < clip.frames.length) clipPlayback.set(id, setTimeout(nextFrame, 3500));
-      else {
-        clipPlayback.set(id, setTimeout(() => {
-          clipPlayback.delete(id);
-          screen.classList.remove('playing');
-          status.dataset.playing = 'false';
-          status.textContent = 'Clip complete · replay any time';
-          if (!store.clips[id]) { store.clips[id] = true; save(); addStars(1); }
-          if (D.videoClips.every(item => store.clips[item.id])) markDone('videos');
-        }, 3500));
-      }
-    };
-    nextFrame();
-    return;
-  }
-  const stop = e.target.closest('[data-clip-stop]');
-  if (stop) {
-    const id = stop.dataset.clipStop;
-    stopVideoClips(true);
-    const status = $('#clip-status-' + id);
-    if (status) { status.textContent = 'Clip stopped. Press Play to start again.'; status.dataset.playing = 'false'; }
-    return;
-  }
-  const read = e.target.closest('[data-clip-read]');
-  if (read) {
-    const clip = D.videoClips.find(x => x.id === read.dataset.clipRead);
-    if (clip) { stopVideoClips(true); speak(clip.frames.map(f => f.line).join(' '), 0.88); }
-  }
 });
 
 /* ================= WHICH ONE (24) ================= */
@@ -1617,7 +1535,6 @@ renderStars();
 renderTiles();
 renderHeroStats();
 renderLearn();
-renderVideoClips();
 startWhich();
 renderTrackTabs();
 renderListening();
