@@ -245,6 +245,13 @@ img{display:block;max-width:100%}
 .speed-btn.active{background:#fff;color:var(--navy)}
 .listen-transcript{background:#fff;border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:700;line-height:1.6;color:var(--ink);display:none}
 .listen-transcript.show{display:block}
+.dialogue-note{background:#f1eaff;color:var(--p800);border-radius:10px;padding:8px 11px;margin-bottom:12px;font-size:13px;font-weight:800}
+.dialogue-lines{display:grid;gap:9px}
+.dialogue-turn{display:grid;grid-template-columns:minmax(74px,auto) 1fr;align-items:start;gap:10px;max-width:94%;padding:9px 12px;border-radius:14px;background:#f4efff;border:1px solid #e1d4ff}
+.dialogue-turn.role-1{margin-left:auto;background:#eaf8f6;border-color:#c6e9e3}
+.speaker-label{font-family:var(--head);font-weight:800;color:var(--p700)}
+.dialogue-turn.role-1 .speaker-label{color:var(--teal-d)}
+.speaker-line{font-weight:700}
 .listen-q{background:#f8f4ff;border:2px solid #e6d9ff;border-radius:16px;padding:14px 16px;margin-bottom:12px}
 .listen-q h4{font-family:var(--head);font-size:19px;margin:0 0 10px;color:var(--p800)}
 .listen-opts{display:flex;flex-direction:column;gap:8px}
@@ -556,7 +563,7 @@ img{display:block;max-width:100%}
       </div>
       <div class="sub active" data-sub="tracks">
         <div class="panel">
-          <div class="panel-head"><div class="pill"><span class="ico">🎧</span>Listening Tracks</div><span class="hint">Нажми ▶ — текст озвучится (en-GB). Скорость можно менять.</span></div>
+          <div class="panel-head"><div class="pill"><span class="ico">🎧</span>Listening Tracks</div><span class="hint">В диалогах реплики разделены, английские голоса назначаются ролям автоматически, если доступны. Скорость можно менять.</span></div>
           <div class="track-tabs" id="trackTabs"></div>
           <div id="listenBox"></div>
         </div>
@@ -1004,9 +1011,10 @@ const goodSnd = () => tone([660, 880, 1320], .09, 'triangle');
 const badSnd = () => tone([240, 170], .16, 'sawtooth');
 const fanfare = () => tone([523, 659, 784, 1046, 1318], .11, 'triangle');
 
-/* ================= TTS: prefer natural English voices; let learners choose ================= */
+/* ================= TTS: natural English voices + role-based dialogue ================= */
 let ttsRate = 0.92;
 let preferredVoiceURI = store.voiceURI || '';
+let speechRun = 0;
 function voiceScore(v) {
   const name = (v.name || '').toLowerCase();
   let score = /^en[-_]gb/i.test(v.lang) ? 40 : (/^en/i.test(v.lang) ? 20 : 0);
@@ -1015,9 +1023,11 @@ function voiceScore(v) {
   if (/google.*english/i.test(name)) score += 15;
   return score;
 }
+function voiceKey(v) { return v.voiceURI || `${v.name || ''}|${v.lang || ''}`; }
 function getEnglishVoices() {
   if (!window.speechSynthesis) return [];
-  return speechSynthesis.getVoices().filter(v => /^en(?:[-_]|$)/i.test(v.lang));
+  const voices = speechSynthesis.getVoices().filter(v => /^en(?:[-_]|$)/i.test(v.lang));
+  return [...new Map(voices.map(v => [voiceKey(v), v])).values()];
 }
 function pickVoice() {
   const voices = getEnglishVoices();
@@ -1049,10 +1059,51 @@ if (window.speechSynthesis) {
   loadVoiceOptions();
   setTimeout(loadVoiceOptions, 300);
 }
+function voiceGender(v) {
+  const name = (v.name || '').toLowerCase();
+  if (/(female|woman|girl|sonia|libby|serena|kate|samantha|jenny|aria|ava|zira)/i.test(name)) return 'feminine';
+  if (/(male|man|boy|david|george|daniel|ryan|mark|james|tom|liam)/i.test(name)) return 'masculine';
+  return '';
+}
+function roleGender(role) {
+  return /\b(anna|woman|female|girl|mother|mum)\b/i.test(role) ? 'feminine' : '';
+}
+function dialogueVoiceMap(turns) {
+  const roles = [...new Set(turns.map(t => t.speaker))];
+  const voices = getEnglishVoices().sort((a, b) => voiceScore(b) - voiceScore(a));
+  const used = new Set(), map = new Map();
+  function assign(role) {
+    let pool = voices.filter(v => !used.has(voiceKey(v)));
+    const gender = roleGender(role);
+    if (gender) {
+      const matched = pool.filter(v => voiceGender(v) === gender);
+      if (matched.length) pool = matched;
+    }
+    const chosen = pool.find(v => v.voiceURI === preferredVoiceURI) || pool[0] || voices.find(v => v.voiceURI === preferredVoiceURI) || voices[0] || null;
+    if (chosen) used.add(voiceKey(chosen));
+    map.set(role, chosen);
+  }
+  roles.filter(role => roleGender(role)).forEach(assign);
+  roles.filter(role => !roleGender(role)).forEach(assign);
+  return map;
+}
+function dialogueTurns(text) {
+  const matches = [...String(text).matchAll(/([A-Z][A-Za-z'’-]*):\s*/g)];
+  if (matches.length < 2) return null;
+  const turns = matches.map((match, i) => ({
+    speaker: match[1],
+    text: String(text).slice(match.index + match[0].length, i + 1 < matches.length ? matches[i + 1].index : String(text).length).trim()
+  })).filter(turn => turn.text);
+  return turns.length > 1 ? turns : null;
+}
+function stopSpeak() {
+  speechRun++;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+}
 function speak(text, rate) {
   if (!soundOn) { toast('Включи звук кнопкой 🔊'); return; }
   if (!window.speechSynthesis) { toast('Озвучка не поддерживается в этом браузере'); return; }
-  speechSynthesis.cancel();
+  stopSpeak();
   const u = new SpeechSynthesisUtterance(text);
   const v = pickVoice();
   if (v) { u.voice = v; u.lang = v.lang; }
@@ -1061,7 +1112,29 @@ function speak(text, rate) {
   u.pitch = 1;
   speechSynthesis.speak(u);
 }
-function stopSpeak() { if (window.speechSynthesis) speechSynthesis.cancel(); }
+function speakDialogue(turns) {
+  if (!soundOn) { toast('Включи звук кнопкой 🔊'); return; }
+  if (!window.speechSynthesis) { toast('Озвучка не поддерживается в этом браузере'); return; }
+  stopSpeak();
+  const run = speechRun;
+  const voices = dialogueVoiceMap(turns);
+  let index = 0;
+  const nextTurn = () => {
+    if (run !== speechRun || index >= turns.length) return;
+    const turn = turns[index++];
+    const u = new SpeechSynthesisUtterance(turn.text);
+    const v = voices.get(turn.speaker) || pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang; }
+    else u.lang = 'en-GB';
+    u.rate = ttsRate;
+    u.pitch = 1;
+    const continueAfterTurn = () => { if (run === speechRun) setTimeout(nextTurn, 420); };
+    u.onend = continueAfterTurn;
+    u.onerror = continueAfterTurn;
+    speechSynthesis.speak(u);
+  };
+  nextTurn();
+}
 $('#voiceSelect').addEventListener('change', e => {
   preferredVoiceURI = e.target.value;
   store.voiceURI = preferredVoiceURI;
@@ -1204,18 +1277,28 @@ function renderTrackTabs() {
     renderTrackTabs(); renderListening();
   }));
 }
+function transcriptMarkup(text, turns) {
+  if (!turns) return esc(text);
+  const roles = [...new Set(turns.map(turn => turn.speaker))];
+  return `<div class="dialogue-note">🎭 Диалог разбит по репликам; разные английские голоса назначаются ролям автоматически, если они доступны в браузере.</div>` +
+    `<div class="dialogue-lines">${turns.map(turn => {
+      const roleIndex = roles.indexOf(turn.speaker);
+      return `<div class="dialogue-turn role-${roleIndex % 2}"><span class="speaker-label">${esc(turn.speaker)}</span><span class="speaker-line">${esc(turn.text)}</span></div>`;
+    }).join('')}</div>`;
+}
 function renderListening() {
   const t = D.listening[listenState.trackIdx];
+  const turns = dialogueTurns(t.transcript);
   const box = $('#listenBox');
   const answered = Object.keys(listenState.answers).length;
   box.innerHTML =
     `<div class="listen-player"><h3>${t.emoji} ${esc(t.title)}</h3><div class="lp-level">${esc(t.level)} · ${t.questions.length} questions · Answered: ${answered}/${t.questions.length}</div>` +
-    `<div class="listen-controls"><button class="play-btn" id="lpPlay">▶ Play</button><button class="play-btn" id="lpStop" style="background:#fff">⏹ Stop</button>` +
+    `<div class="listen-controls"><button class="play-btn" id="lpPlay">▶ ${turns ? 'Play dialogue' : 'Play'}</button><button class="play-btn" id="lpStop" style="background:#fff">⏹ Stop</button>` +
     `<button class="speed-btn ${ttsRate === 0.75 ? 'active' : ''}" data-speed="0.75">0.75×</button>` +
     `<button class="speed-btn ${ttsRate === 0.92 ? 'active' : ''}" data-speed="0.92">0.92×</button>` +
     `<button class="speed-btn ${ttsRate === 1.05 ? 'active' : ''}" data-speed="1.05">1.05×</button>` +
     `<button class="speed-btn" id="lpText">📄 Transcript</button></div>` +
-    `<div class="listen-transcript" id="lpTranscript">${esc(t.transcript)}</div></div>` +
+    `<div class="listen-transcript" id="lpTranscript">${transcriptMarkup(t.transcript, turns)}</div></div>` +
     t.questions.map((q, qi) => {
       const ans = listenState.answers[qi];
       return `<div class="listen-q"><h4>${qi + 1}. ${esc(q.q)}</h4><div class="listen-opts">` +
@@ -1226,7 +1309,7 @@ function renderListening() {
         }).join('') + `</div><div class="listen-why ${ans !== undefined ? 'show' : ''}">${ans !== undefined ? esc(q.why) : ''}</div></div>`;
     }).join('') +
     `<div id="listenFinish"></div>`;
-  $('#lpPlay').addEventListener('click', () => speak(t.transcript));
+  $('#lpPlay').addEventListener('click', () => turns ? speakDialogue(turns) : speak(t.transcript));
   $('#lpStop').addEventListener('click', stopSpeak);
   $('#lpText').addEventListener('click', () => $('#lpTranscript').classList.toggle('show'));
   $$('.speed-btn[data-speed]', box).forEach(b => b.addEventListener('click', () => { ttsRate = +b.dataset.speed; renderListening(); }));

@@ -9,7 +9,7 @@
 | **Start** | Главная с меню: LEARN, WHICH ONE, LISTENING, Open Cloze Reading, OPEN QUESTIONS, Correct or Wrong, TEST, BATTLE ROUND, PDF DOWNLOAD |
 | **Learn** | Таблицы из учебника: формы infinitive/gerund, списки глаголов (29 + 30), глаголы с изменением смысла (forget, need, regret, remember, stop, try), глаголы с одинаковым смыслом, лексика Module 3 (30 слов) с озвучкой |
 | **Which One** | 24 вопроса «to find или finding?» — выбор формы по контексту |
-| **LISTENING** | 3 аудирования × 6 вопросов (At the Police Station, My Rights and Duties, Bernardo's New Life) + Listen & Choose (8) = **26 заданий**, расшифровки, скорость и выбор английского голоса браузера (рекомендуемый natural/UK — по доступности устройства) |
+| **LISTENING** | 3 аудирования × 6 вопросов (At the Police Station, My Rights and Duties, Bernardo's New Life) + Listen & Choose (8) = **26 заданий**; диалоги показаны отдельными репликами и получают разные английские голоса по ролям, если браузер предоставляет несколько; иначе реплики озвучиваются отдельно с паузами. Есть расшифровки, настройка скорости и выбор английского голоса (natural/UK — по доступности устройства) |
 | **Open Cloze Reading** | 3 текста (Bernardo's Diet, Rights and Duties, Pip's Dream) — 29 пропусков |
 | **OPEN QUESTIONS** | 16 устных вопросов с таймером 30 сек и модельными ответами |
 | **Correct or Wrong** | 16 предложений «найди и исправь ошибку» с REVEAL ANSWER |
