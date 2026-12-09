@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinitive vs Gerund · Spotlight 11 Module 3 — Responsibility | Тренажёр</title>
+<meta name="description" content="Интерактивный тренажёр Spotlight 11, Module 3 — Responsibility: Infinitive vs Gerund. Теория, Which One (24), аудирование (26), cloze-чтение, Correct or Wrong (16), тест (20) и Battle Round (24).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="logo"><div class="vs-badge">VS</div><b>Infinitive<br>vs Gerund</b><small>SPOTLIGHT 11 · MODULE 3</small></div>
+    <nav class="nav" id="mainNav">
+      <button data-view="start" class="active"><span class="ic">🏠</span>Start</button>
+      <button data-view="learn"><span class="ic">📖</span>LEARN</button>
+      <button data-view="which"><span class="ic">🎯</span>WHICH ONE</button>
+      <button data-view="speaking"><span class="ic">🗣️</span>OPEN QUESTIONS</button>
+      <button data-view="cloze"><span class="ic">📝</span>Open Cloze Reading</button>
+      <button data-view="listening"><span class="ic">🎧</span>LISTENING</button>
+      <button data-view="correct"><span class="ic">✅</span>Correct or Wrong</button>
+      <button data-view="test"><span class="ic">📋</span>TEST</button>
+      <button data-view="battle"><span class="ic">⚔️</span>Battle Round</button>
+    </nav>
+    <div class="side-note">
+      <b>Learn from the charts.</b><br>Take notes to study later.
+    </div>
+    <div class="side-theatre">
+      <div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="marquee">RESPONSIBILITY</div>
+      <div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+    <header class="topbar">
+      <div class="badge-mod">Spotlight 11 · Module 3</div>
+      <h1 class="title">Infinitive <span>vs</span> Gerund</h1>
+      <div class="top-tools">
+        <div class="trainer-tag">🎬 TRAINER</div>
+        <label class="voice-picker" title="Выбери английский голос озвучки"><span aria-hidden="true">🗣️</span><select id="voiceSelect" aria-label="English voice"><option>Loading voices…</option></select></label>
+        <button class="icon-btn" id="voiceTestBtn" title="Проверить выбранный голос" aria-label="Test voice">▶</button>
+        <div class="stars" id="stars" title="Твои звёзды">⭐ <span>0</span></div>
+        <button class="icon-btn" id="soundBtn" title="Звук вкл/выкл">🔊</button>
+      </div>
+    </header>
+
+    <!-- START -->
+    <section class="view active" id="v-start">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-kicker">Spotlight 11 · Module 3 — Responsibility</div>
+          <div class="hero-title">
+            <span class="ht-inf">INFINITIVES</span>
+            <span class="ht-vs">VS</span>
+            <span class="ht-ger">GERUNDS</span>
+          </div>
+          <p class="hero-sub">to + verb <b>vs</b> verb + -ing — выбери правильную форму, слушай, читай и побеждай в батле!</p>
+          <div class="hero-stats" id="heroStats"></div>
+          <div class="hero-actions">
+            <button class="btn hero-play" data-goto="which">▶ Start Which One · 24</button>
+            <button class="btn hero-battle" data-goto="battle">⚔️ Battle Round · 24</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-card inf-card"><b>to + verb</b><span>to eat · to leave · to run</span><small>want to find</small></div>
+          <div class="hero-card ger-card"><b>verb + -ing</b><span>eating · leaving · running</span><small>enjoy reading</small></div>
+          <div class="hero-card resp-card"><b>⚖️ Responsibility</b><span>rights · duties · law · crime</span><small>Module 3 vocabulary</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="pill"><span class="ico">🎯</span>Activities</div>
+          <span class="hint">Каждый раунд — не меньше 16 вопросов. Выполняй задания и собирай звёзды ⭐</span>
+          <span class="spacer"></span>
+          <button class="btn sm ghost" id="resetProgress">↺ Сбросить прогресс</button>
+        </div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="pill"><span class="ico">🖨️</span>PDF / Print</div>
+          <span class="hint">Распечатай теорию и worksheet без ответов</span>
+          <span class="spacer"></span>
+          <button class="btn sm pk" id="printBtn">⬇ PDF DOWNLOAD</button>
+        </div>
+        <p class="muted">Нажми «PDF DOWNLOAD» — откроется печатная версия: таблицы глаголов, список слов Module 3 и 16 заданий Which One. Сохрани как PDF из диалога печати.</p>
+      </div>
+    </section>
+
+    <!-- LEARN -->
+    <section class="view" id="v-learn">
+      <h2 class="section-title">Learn <small>Learn from the charts · Take notes</small></h2>
+
+      <div class="learn-forms">
+        <div class="form-card inf-form">
+          <h3>INFINITIVE</h3>
+          <div class="form-big">The infinitive form is:<br><b>to + verb</b></div>
+          <p>To eat, to leave, to run</p>
+          <ul>
+            <li>Infinitives are often used when actions are <b>unreal, abstract, or future</b>: “He wants to swim.”</li>
+            <li>Many verbs can only be followed by an infinitive. E.g. <b>agree, decide, fail</b></li>
+            <li>Some verbs can use both. E.g. <b>start, love, like, prefer</b></li>
+            <li>Some change the meaning. E.g. <b>try, stop, forget</b></li>
+          </ul>
+        </div>
+        <div class="form-card ger-form">
+          <h3>GERUND</h3>
+          <div class="form-big">The gerund form is:<br><b>verb + -ing</b></div>
+          <p>eating, leaving, running</p>
+          <ul>
+            <li>Gerunds are often used when actions are <b>real, fixed, or completed</b>: “I enjoy cooking.”</li>
+            <li>Gerunds are used to make a verb the subject. E.g. <b>Running is good exercise.</b></li>
+            <li>Many verbs can only be followed by a gerund. E.g. <b>enjoy, miss, suggest</b></li>
+            <li>Prepositions are followed by gerunds except for “but”. E.g. <b>I’m afraid of going.</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="verb-lists">
+        <div class="verb-box inf-box">
+          <h3>Verbs followed by the infinitive</h3>
+          <div class="verb-grid" id="infVerbs"></div>
+          <p class="verb-note">🔊 Нажми на слово — услышишь произношение</p>
+        </div>
+        <div class="verb-box ger-box">
+          <h3>Verbs followed by the gerund</h3>
+          <div class="verb-grid" id="gerVerbs"></div>
+          <p class="verb-note">🔊 Нажми на слово — услышишь произношение</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div class="pill"><span class="ico">🔀</span>Verbs that change meaning</div><span class="hint">Infinitive vs Gerund — смысл меняется!</span></div>
+        <div class="meaning-table" id="meaningTable"></div>
+        <div class="similar-box">
+          <h4>Verbs with similar meaning in gerund or infinitive:</h4>
+          <div class="similar-list" id="similarVerbs"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div class="pill"><span class="ico">⚖️</span>Module 3 Vocabulary — Responsibility</div><span class="hint">🔊 Нажми, чтобы послушать</span></div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+    </section>
+
+    <!-- WHICH ONE -->
+    <section class="view" id="v-which">
+      <h2 class="section-title">Which One <small>Click the right box to fill in the blank · 24 questions</small></h2>
+      <div class="panel">
+        <div class="round-head">
+          <div class="progress-wrap"><div class="progress-bar"><i id="whichBar"></i></div><span id="whichCount">0 / 24</span></div>
+          <div class="score-chip">Score: <b id="whichScore">0</b></div>
+        </div>
+        <div id="whichBox"></div>
+      </div>
+    </section>
+
+    <!-- LISTENING -->
+    <section class="view" id="v-listening">
+      <h2 class="section-title">Listening <small>Listen and choose · 3 tracks × 6 + Listen &amp; Choose 8 = 26 tasks</small></h2>
+      <div class="subtabs" data-for="listening">
+        <button data-sub="tracks" class="active">🎧 Tracks (18)</button>
+        <button data-sub="choose">👂 Listen &amp; Choose (8)</button>
+      </div>
+      <div class="sub active" data-sub="tracks">
+        <div class="panel">
+          <div class="panel-head"><div class="pill"><span class="ico">🎧</span>Listening Tracks</div><span class="hint">Нажми ▶ — текст озвучится (en-GB). Скорость можно менять.</span></div>
+          <div class="track-tabs" id="trackTabs"></div>
+          <div id="listenBox"></div>
+        </div>
+      </div>
+      <div class="sub" data-sub="choose">
+        <div class="panel">
+          <div class="panel-head"><div class="pill"><span class="ico">👂</span>Listen &amp; Choose</div><span class="hint">Послушай предложение и выбери форму, которую услышал.</span></div>
+          <div class="round-head">
+            <div class="progress-wrap"><div class="progress-bar"><i id="lcBar"></i></div><span id="lcCount">0 / 8</span></div>
+            <div class="score-chip">Score: <b id="lcScore">0</b></div>
+          </div>
+          <div id="lcBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOZE -->
+    <section class="view" id="v-cloze">
+      <h2 class="section-title">Open Cloze Reading <small>Choose infinitive or gerund for the verbs in the boxes</small></h2>
+      <div class="story-tabs" id="clozeTabs"></div>
+      <div class="panel" id="clozeBox"></div>
+    </section>
+
+    <!-- SPEAKING -->
+    <section class="view" id="v-speaking">
+      <h2 class="section-title">Open Questions <small>Try to answer the questions · speak aloud!</small></h2>
+      <div class="panel">
+        <div class="panel-head"><div class="pill"><span class="ico">🗣️</span>Speaking</div><span class="hint">Прочитай вопрос, подумай 30 секунд и ответь вслух. Подсказка покажет нужную форму.</span></div>
+        <div class="open-list" id="openList"></div>
+      </div>
+    </section>
+
+    <!-- CORRECT OR WRONG -->
+    <section class="view" id="v-correct">
+      <h2 class="section-title">Correct or Wrong <small>Find and fix the mistakes · 16 sentences</small></h2>
+      <div class="panel">
+        <div class="round-head">
+          <div class="progress-wrap"><div class="progress-bar"><i id="cwBar"></i></div><span id="cwCount">0 / 16</span></div>
+          <div class="score-chip">Found: <b id="cwScore">0</b></div>
+        </div>
+        <div id="cwBox"></div>
+      </div>
+    </section>
+
+    <!-- TEST -->
+    <section class="view" id="v-test">
+      <h2 class="section-title">Test <small>Infinitive vs. Gerund TEST · 20 questions</small></h2>
+      <div class="panel test-panel" id="testBox"></div>
+    </section>
+
+    <!-- BATTLE -->
+    <section class="view" id="v-battle">
+      <h2 class="section-title">Battle Round <small>Spotlight 11 · Module 3 — Responsibility · 24 questions</small></h2>
+      <div class="panel" id="battleBox"></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="print-area" id="printArea"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

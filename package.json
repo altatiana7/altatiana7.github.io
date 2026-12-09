@@ -5,6 +5,7 @@
   "description": "Interactive OGE/EGE trainers and homework portals (English & Physics)",
   "scripts": {
     "test": "node scripts/verify.mjs",
-    "start": "python3 -m http.server 8000 --bind 0.0.0.0"
+    "start": "python3 -m http.server 8000 --bind 0.0.0.0",
+    "build:spotlight-11": "node scripts/build-spotlight-11-standalone.mjs"
   }
 }
