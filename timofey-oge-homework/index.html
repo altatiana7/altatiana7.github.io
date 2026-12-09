@@ -238,7 +238,17 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
   function build(){
   $("list").innerHTML="";assignments.length=0;
   var recent={};try{recent=JSON.parse(localStorage.getItem("TEH:homework:repair-cafe-20261203")||"{}").results||{}}catch(e){}
+  var dec10={};try{dec10=JSON.parse(localStorage.getItem("timofey.oge.2026-12-10.v1")||"{}")}catch(e){}
+  dec10.results=dec10.results||{};
+  var dec10Sent=!!(dec10.sent||RECEIVED.indexOf("hw:20261210")>=0);
+  var dec10Href="./2026-12-10.html?v=20261210#";
   var DAYS=[
+    {date:"10 December",rows:[
+      ["Warm-up",[{label:"The Trick · Finish the story",href:dec10Href+"story",st:null}]],
+      ["Reading",[{label:"The Umbrella Library · 13–19",href:dec10Href+"reading",st:dec10Sent?"sent":Number.isInteger(dec10.results.reading)?"done":""}]],
+      ["Word formation",[{label:"A Quiet Train Carriage · 29–34",href:dec10Href+"words",st:dec10Sent?"sent":Number.isInteger(dec10.results.words)?"done":""}]],
+      ["Speaking",[{label:"Live performances · Task 3",href:dec10Href+"speaking",st:dec10.results.speaking?"done":""}]]
+    ]},
     {date:"3 December",rows:[
       ["Grammar",[{label:"A Repair Café · 20–28",href:"./2026-12-03.html#grammar",st:Number.isInteger(recent.grammar)?"done":""},{label:"A School Weather Station · 20–28",href:"./2026-12-03.html#grammar2",st:Number.isInteger(recent.grammar2)?"done":""}]],
       ["Speaking",[{label:"Task 3 · Monologue",href:"./2026-12-03.html#speaking",st:recent.speaking?"done":""}]]
@@ -312,13 +322,17 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
     var code=CFG.getTeacherCode?CFG.getTeacherCode():"";
     if(!code||!window.fetch||!CFG.rpcUrl)return;
     fetch(CFG.rpcUrl("get_arina_homework"),{method:"POST",
-      headers:CFG.headers(),
+      headers:Object.assign({},CFG.headers(),{"Content-Profile":"public"}),
       body:JSON.stringify({p_teacher_code:code})})
     .then(function(r){return r.ok?r.json():[];})
     .then(function(rows){
       if(!Array.isArray(rows))return;var changed=false;
       rows.forEach(function(r){
         var id=String(r.test_id||"");
+        if(id==="timofey-oge-20261210"){
+          if(RECEIVED.indexOf("hw:20261210")<0){RECEIVED.push("hw:20261210");changed=true;}
+          return;
+        }
         if(id==="timofey-oge-practice-20261109"){
           (Array.isArray(r.details)?r.details:[]).forEach(function(d){if(d&&d.id&&PRS.indexOf(d.id)<0){PRS.push(d.id);changed=true;}});
           return;
