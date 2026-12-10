@@ -275,11 +275,18 @@ TYPES.headings=function(a,el){
  show();
 };
 
-/* Image (EXPERT page) with optional timers & audio */
+/* Image (EXPERT page) with optional timers & audio; a.text renders as a compact text page */
 TYPES.image=function(a,el){
- el.innerHTML=`<div class="imgAct"><img src="${esc(a.img)}" alt="${esc(a.title)}"><div class="side">${a.audio?`<div class="player" style="flex-direction:column;align-items:stretch"><span>${esc(a.audioLabel||'Audio')}</span><audio controls preload="metadata" src="${esc(a.audio)}"></audio></div>`:''}
- ${a.timers?`<div class="box"><div class="tmr" style="margin:0;flex-wrap:wrap"><span class="clock" id="clk">${fmt(a.timers[0])}</span><button class="main" id="prep">${esc(a.tl?a.tl[0]:'Подготовка')}</button><button id="go">${esc(a.tl?a.tl[1]:'Ответ')}</button><button id="st">Стоп</button></div></div>`:''}
+ const tmr=a.timers?`<div class="tmr" style="margin:0;flex-wrap:wrap"><span class="clock" id="clk">${fmt(a.timers[0])}</span><button class="main" id="prep">${esc(a.tl?a.tl[0]:'Подготовка')}</button><button id="go">${esc(a.tl?a.tl[1]:'Ответ')}</button><button id="st">Стоп</button></div>`:'';
+ if(a.text){
+  el.innerHTML=`<div class="expDoc"><div class="expHead"><h3>${esc(a.text.title||'')}</h3>${tmr}</div>
+ <p class="expTask">${esc(a.text.task||'')}</p>
+ <div class="expBox">${a.text.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>`;
+ }else{
+  el.innerHTML=`<div class="imgAct"><img src="${esc(a.img)}" alt="${esc(a.title)}"><div class="side">${a.audio?`<div class="player" style="flex-direction:column;align-items:stretch"><span>${esc(a.audioLabel||'Audio')}</span><audio controls preload="metadata" src="${esc(a.audio)}"></audio></div>`:''}
+ ${a.timers?`<div class="box">${tmr}</div>`:''}
  ${a.side?`<div class="box">${a.side}</div>`:''}</div></div>`;
+ }
  if(a.timers)clock($('#clk'),{prep:a.timers[0],go:a.timers[1]});
 };
 

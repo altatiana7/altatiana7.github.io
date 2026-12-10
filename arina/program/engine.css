@@ -211,6 +211,13 @@ body.bigOn .shade{display:block}
 .imgAct img{width:100%;border:1px solid var(--line);border-radius:9px;max-height:360px;object-fit:contain;background:#fff}
 .side{display:flex;flex-direction:column;gap:10px}
 .side .box{background:var(--s);border-radius:9px;padding:8px 10px;font-size:13px}
+.expDoc{max-width:820px}
+.expDoc .expHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.expDoc h3{margin:0;font-size:16.5px}
+.expTask{margin:0 0 8px;padding:6px 10px;background:var(--s);border-radius:6px;font-weight:700;font-size:13.5px;line-height:1.45}
+.expBox{border:1px solid #8b9aa8;border-radius:4px;padding:5px 12px 7px;background:#fff}
+.expBox p{margin:0 0 5px;font-size:14px;line-height:1.45;text-indent:18px;text-align:justify}
+.expBox p:last-child{margin:0}
 
 /* sequence / halves */
 .ord{display:grid;grid-template-columns:1fr 1fr;gap:14px}
