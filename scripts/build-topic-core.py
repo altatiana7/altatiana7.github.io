@@ -801,6 +801,40 @@ def bind_answers(part, key_frag, part_n):
                 set_answer(t, it, a)
 
 
+
+# --- Targeted fixups for converter mis-parses (verified against the book text and Answer Keys) ---
+FIXUPS = {
+    ('A', 4, 'TASK 3 WORD CHOICE'): [
+        {'n': 1, 'before': 'We had a friendly', 'after': ' about our holiday plans, simply exchanging information without disagreeing.', 'options': ['argument', 'discussion'], 'a': 'discussion'},
+        {'n': 2, 'before': 'My mother', 'after': ' me to try new things.', 'options': ['supports', 'encourages'], 'a': 'encourages'},
+        {'n': 3, 'before': 'My grandfather is', 'after': ' and makes practical decisions.', 'options': ['sensible', 'sensitive'], 'a': 'sensible'},
+        {'n': 4, 'before': 'I', 'after': ' my teacher for her outstanding achievements.', 'options': ['ignore', 'admire'], 'a': 'admire'},
+        {'n': 5, 'before': 'Can you', 'after': ' me to call Grandma?', 'options': ['remember', 'remind'], 'a': 'remind'},
+    ],
+    ('J', 3, 'TASK 2 CHOOSE'): [
+        {'n': 1, 'before': 'The team worked', 'after': '.', 'options': ['effective', 'effectively'], 'a': 'effectively'},
+        {'n': 2, 'before': 'They reached an', 'after': '.', 'options': ['agreement', 'agreeable'], 'a': 'agreement'},
+        {'n': 3, 'before': 'He behaved', 'after': '.', 'options': ['professional', 'professionally'], 'a': 'professionally'},
+    ],
+    ('D', 6, 'EXERCISE 4 FIND A SOLUTION'): [
+        {'n': 1, 'before': 'Alex: spends eight hours a day using a laptop and smartphone; reports tired eyes and headaches. Problem & solution:', 'after': ''},
+        {'n': 2, 'before': 'Emma: goes to bed after midnight scrolling social media; feels exhausted in morning lessons. Problem & solution:', 'after': ''},
+        {'n': 3, 'before': 'Daniel: rarely exercises because of exam preparation; gets tired quickly during activity. Problem & solution:', 'after': ''},
+        {'n': 4, 'before': 'Olivia: skips breakfast and frequently buys fast food; struggles with regular meals. Problem & solution:', 'after': ''},
+        {'n': 5, 'before': 'Sophie: worries about exams and finds it difficult to relax even at weekends. Problem & solution:', 'after': ''},
+        {'n': 6, 'before': 'Noah: listens to very loud music through headphones and sometimes notices ringing in his ears. Problem & solution:', 'after': ''},
+    ],
+}
+
+
+def apply_fixups(letter, topic):
+    for part in topic['parts']:
+        for task in part['tasks']:
+            items = FIXUPS.get((letter, part['n'], task.get('title', '')))
+            if items is not None:
+                task['items'] = [dict(it) for it in items]
+
+
 def main():
     if not os.path.isdir(SRC):
         sys.exit(f'Source dir not found: {SRC}')
@@ -811,6 +845,7 @@ def main():
             print(f'  ! {letter}.gz missing, skipped')
             continue
         t = build_topic(letter)
+        apply_fixups(letter, t)
         n_tasks = sum(len(p['tasks']) for p in t['parts'])
         n_items = sum(len(task.get('items', [])) for p in t['parts'] for task in p['tasks'])
         print(f"  {letter} {t['title']}: {len(t['parts'])} parts, {n_tasks} tasks, {n_items} items")
