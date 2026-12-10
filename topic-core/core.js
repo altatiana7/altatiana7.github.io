@@ -85,6 +85,50 @@ window.TC = (function () {
     return out.join('');
   }
 
+  /* Remove lines already shown as interactive tasks/prompt cards from raw book text. */
+  function normLine(x) {
+    return String(x == null ? '' : x).toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function dedupText(raw, tasks) {
+    if (!raw) return '';
+    var vocab = {};
+    function put(x) {
+      normLine(x).split(/[^a-z0-9\u0430-\u044f\u0451%']+/).forEach(function (w) {
+        if (w.length > 2) vocab[w] = 1;
+      });
+    }
+    var joined = [];
+    (tasks || []).forEach(function (task) {
+      put(task.title); put(task.text);
+      if (task.text) joined.push(normLine(task.text));
+      (task.items || []).forEach(function (it) {
+        [it.q, it.title, it.a, it.text, it.body, it.before, it.after].forEach(function (x) {
+          if (x) { put(x); joined.push(normLine(x)); }
+        });
+        if (it.before || it.after) joined.push(normLine((it.before || '') + ' ' + (it.after || '')));
+        (it.options || []).forEach(function (o) { put(o); joined.push(normLine(o)); });
+        (it.pairs || []).forEach(function (p) {
+          put(p[0]); put(p[1]);
+          joined.push(normLine(p[0] + ' ' + p[1]));
+        });
+      });
+    });
+    var hay = joined.join(' . ');
+    var kept = String(raw).split('\n').filter(function (line) {
+      var t = line.trim();
+      if (!t) return true;
+      var nb = normLine(t);
+      if (hay && nb.length >= 12 && hay.indexOf(nb) >= 0) return false;
+      if (/^\d+[.)]?\s/.test(t) || /_{3,}/.test(t)) {
+        var stripped = t.replace(/^\d+[.)]\s*/, '').replace(/^\d+\s+/, '');
+        var toks = normLine(stripped).split(/[^a-z0-9\u0430-\u044f\u0451%']+/).filter(function (w) { return w.length > 2; });
+        if (toks.length >= 2 && toks.every(function (w) { return vocab[w]; })) return false;
+      }
+      return true;
+    });
+    return kept.join('\n');
+  }
+
   function el(html) {
     var d = document.createElement('div');
     d.innerHTML = html.trim();
@@ -338,7 +382,7 @@ window.TC = (function () {
     if (pd.reading) {
       readingBox.classList.remove('hidden');
       readingBox.appendChild(el('<h3>Текст для чтения</h3>'));
-      readingBox.appendChild(el('<div class="reading-text">' + reflow(pd.reading) + '</div>'));
+      readingBox.appendChild(el('<div class="reading-text">' + reflow(dedupText(pd.reading, pd.tasks)) + '</div>'));
     }
 
     var tasksBox = document.getElementById('tasks');
@@ -354,9 +398,12 @@ window.TC = (function () {
         tasksBox.appendChild(el('<p class="empty">В этой части книги нет интерактивных заданий — используйте текст и «Ключи».</p>'));
       }
       if (!pd.reading && pd.text) {
-        var raw = el('<details class="prompt raw"><summary>Текст раздела из книги</summary>' +
-          '<div class="p-body">' + reflow(pd.text) + '</div></details>');
-        tasksBox.appendChild(raw);
+        var clean = dedupText(pd.text, pd.tasks);
+        if (clean.replace(/\s+/g, '').length > 40) {
+          var raw = el('<details class="prompt raw"><summary>Текст раздела из книги</summary>' +
+            '<div class="p-body">' + reflow(clean) + '</div></details>');
+          tasksBox.appendChild(raw);
+        }
       }
     }
 
