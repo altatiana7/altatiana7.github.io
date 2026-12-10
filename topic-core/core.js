@@ -16,6 +16,75 @@ window.TC = (function () {
       .replace(/\s+/g, ' ').trim();
   }
 
+  /* Reflow raw book text (hard wraps, leading indents) into clean HTML:
+     spaced/ALL-CAPS/Title-case short lines -> headings; numbered/underscore lines -> list items;
+     everything else merges into justified paragraphs. */
+  function reflow(raw) {
+    var s = String(raw == null ? '' : raw).replace(/\r/g, '');
+    if (!s.trim()) return '';
+    function isSpacedCaps(ln) {
+      if (/\s{2,}/.test(ln)) return false;
+      var bare = ln.replace(/\s+/g, '');
+      if (!/^[A-Z\u0410-\u042f\u04010-9\u00b7]+$/.test(bare) || bare.length < 6) return false;
+      var toks = ln.split(/\s+/).filter(Boolean);
+      if (toks.length < 4) return false;
+      var single = toks.filter(function (t) { return t.length === 1; }).length;
+      return single / toks.length >= 0.55;
+    }
+    function isAllCaps(ln) {
+      if (/\s{2,}/.test(ln)) return false;
+      return /^[A-Z\u0410-\u042f\u04010-9][A-Z\u0410-\u042f\u04010-9\s.,\u00b7:;()\-\u2013\u2014\u2019'!?&+\u2116/\"\u00ab\u00bb]*$/.test(ln) &&
+        /[A-Z\u0410-\u042f\u0401]{2}/.test(ln) && ln.length < 90;
+    }
+    var SMALL = { a:1, an:1, the:1, and:1, or:1, of:1, to:1, in:1, for:1, at:1, on:1, with:1, from:1, by:1, as:1, is:1, are:1, vs:1 };
+    function isTitleCase(ln) {
+      if (ln.length >= 85 || /[.!?]$/.test(ln) || !/^[A-Z\u0410-\u042f\u0401(\"\u00ab]/.test(ln)) return false;
+      var w = ln.split(/\s+/).filter(Boolean);
+      if (w.length < 2 || w.length > 12) return false;
+      var caps = w.filter(function (x, i) {
+        var bare = x.replace(/^[^A-Za-z\u0410-\u042f\u0401\u0430-\u044f\u0451]+/, '');
+        if (!bare) return false;
+        if (bare.length < 2 && !/^[aAI\u0410\u042f\u0430\u044f]$/.test(bare)) return false;
+        if (i > 0 && SMALL[bare.toLowerCase()]) return true;
+        return /^[A-Z\u0410-\u042f\u0401]/.test(bare);
+      }).length;
+      return caps / w.length >= 0.75;
+    }
+    function isList(ln) {
+      return /^\d+[.)]\s+/.test(ln) && ln.length < 130 || /^_{4,}/.test(ln) || /^_{2,}\s*$/.test(ln);
+    }
+    var out = [], buf = [];
+    function flush() {
+      if (buf.length) { out.push('<p class="t-p">' + esc(buf.join(' ')) + '</p>'); buf = []; }
+    }
+    var lines = s.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim();
+      if (!ln) { flush(); continue; }
+      var cells = ln.split(/\s{3,}/).map(function (c) { return c.trim(); }).filter(Boolean);
+      if (cells.length >= 2) {
+        flush();
+        out.push('<div class="t-row" style="grid-template-columns:repeat(' + cells.length + ',minmax(0,1fr))">' +
+          cells.map(function (c) {
+            var t = esc(c.replace(/\s+/g, ' '));
+            return /^\d{1,3}\s*%?$/.test(c) ? '<b>' + t + '</b>' : '<span>' + t + '</span>';
+          }).join('') + '</div>');
+        continue;
+      }
+      if (isList(ln)) { flush(); out.push('<div class="t-li">' + esc(ln) + '</div>'); continue; }
+      var head = isSpacedCaps(ln) || isAllCaps(ln);
+      if (!head) {
+        var nxt = '';
+        for (var j = i + 1; j < lines.length; j++) { nxt = lines[j].trim(); if (nxt) break; }
+        head = isTitleCase(ln) && nxt && /^[A-Z\u0410-\u042f\u0401(\"\u00ab]/.test(nxt);
+      }
+      if (head) { flush(); out.push('<div class="t-h">' + esc(ln) + '</div>'); continue; }
+      buf.push(ln);
+    }
+    flush();
+    return out.join('');
+  }
+
   function el(html) {
     var d = document.createElement('div');
     d.innerHTML = html.trim();
@@ -158,7 +227,7 @@ window.TC = (function () {
     var score = node.querySelector('.score');
     var done = 0;
     if (task.text) {
-      body.appendChild(el('<p class="passage">' + esc(task.text) + '</p>'));
+      body.appendChild(el('<div class="passage">' + reflow(task.text) + '</div>'));
     }
     (task.items || []).forEach(function (it) {
       var opts = it.options || [];
@@ -218,8 +287,8 @@ window.TC = (function () {
       '<h3>' + esc(task.title) + '</h3></div><div class="task-body"></div></div>');
     var body = node.querySelector('.task-body');
     (task.items || []).forEach(function (it) {
-      var d = el('<details class="prompt"><summary>' + esc(it.title || it.body || 'Задание') + '</summary>' +
-        '<div class="p-body">' + esc(it.body || '') + '</div></details>');
+      var d = el('<details class="prompt"><summary>' + esc((it.title || (it.body || 'Задание').split('\n').filter(Boolean)[0] || 'Задание').slice(0, 90)) + '</summary>' +
+        '<div class="p-body">' + reflow(it.body || '') + '</div></details>');
       body.appendChild(d);
     });
     return node;
@@ -269,15 +338,13 @@ window.TC = (function () {
     if (pd.reading) {
       readingBox.classList.remove('hidden');
       readingBox.appendChild(el('<h3>Текст для чтения</h3>'));
-      pd.reading.split(/\n{2,}/).forEach(function (para) {
-        readingBox.appendChild(el('<p>' + esc(para) + '</p>'));
-      });
+      readingBox.appendChild(el('<div class="reading-text">' + reflow(pd.reading) + '</div>'));
     }
 
     var tasksBox = document.getElementById('tasks');
     if (part === 8) {
       tasksBox.appendChild(el('<div class="task"><div class="task-h"><span class="tag tag-key">ключи</span>' +
-        '<h3>Answer Key &amp; Teacher Notes</h3></div><pre class="key-text">' + esc(t.keyText || '—') + '</pre></div>'));
+        '<h3>Answer Key &amp; Teacher Notes</h3></div><div class="key-text">' + reflow(t.keyText || '—') + '</div></div>'));
     } else {
       (pd.tasks || []).forEach(function (task) {
         var r = RENDER[task.type] || promptTask;
@@ -288,7 +355,7 @@ window.TC = (function () {
       }
       if (!pd.reading && pd.text) {
         var raw = el('<details class="prompt raw"><summary>Текст раздела из книги</summary>' +
-          '<div class="p-body pre">' + esc(pd.text) + '</div></details>');
+          '<div class="p-body">' + reflow(pd.text) + '</div></details>');
         tasksBox.appendChild(raw);
       }
     }

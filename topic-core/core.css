@@ -176,8 +176,15 @@ body {
 /* prompts */
 .prompt { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0; background: #fffdf5; }
 .prompt summary { cursor: pointer; font-size: 12.5px; font-weight: 600; }
-.p-body { font-size: 12.5px; padding: 6px 2px 2px; white-space: pre-wrap; }
-.p-body.pre, .key-text { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; white-space: pre-wrap; }
+.p-body { font-size: 12.5px; padding: 6px 2px 2px; }
+.key-text { font-size: 12.5px; padding: 6px 2px 2px; }
+.reading-text { padding: 2px 2px 0; }
+.t-h { margin: 9px 0 4px; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: var(--ink); }
+.t-p { margin: 0 0 6px; font-size: 13px; line-height: 1.5; text-indent: 18px; text-align: justify; }
+.t-li { margin: 0 0 3px; font-size: 13px; line-height: 1.5; }
+.t-row { display: grid; gap: 3px 14px; margin: 0 0 3px; font-size: 12.5px; line-height: 1.45; }
+.t-row b { font-variant-numeric: tabular-nums; }
+.passage .t-p:first-of-type { margin-top: 2px; }
 .key-text {
   background: #faf9f4; border: 1px solid var(--line); border-radius: 8px;
   padding: 10px 12px; max-height: 480px; overflow: auto; margin: 0;
