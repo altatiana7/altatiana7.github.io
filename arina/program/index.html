@@ -57,7 +57,7 @@
 <header class="pTop"><span class="pTag">Teacher</span><div class="pTitle">Arina EGE · Program <span>· подготовка к ЕГЭ 2027 · цель 78</span></div><span class="sp"></span>
  <button class="pBtn" id="rules">Правила и баллы</button>
  <a class="pBtn" href="https://claude.ai/artifact/BKWYtAxXpkVcRpMeB6EdDa" target="_blank" rel="noopener">Печатная версия</a>
- <a class="pBtn" href="../index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7.5 8 2l6 5.5M3.5 6.5V14h9V6.5"/></svg> Dashboard</a></header>
+ <a class="pBtn" href="../../index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7.5 8 2l6 5.5M3.5 6.5V14h9V6.5"/></svg> Dashboard</a></header>
 <div class="wrap"><nav class="tl" id="tl"></nav><section class="rt"><div class="next" id="next"></div><div class="bk" id="bk"></div></section></div>
 <script src="data/program.js?v=20261128"></script>
 <script>
@@ -94,7 +94,7 @@ function block(){
  $('#bk').innerHTML=`<div class="bkH"><h1>${b.n?b.n+'. ':''}${esc(b.full||b.title)}</h1><span>${esc(b.dates)}${b.letters?' · темы ФИПИ '+esc(b.letters):''}${b.write?' · письмо '+esc(b.write):''}</span><span class="sp"></span></div>
  <div class="info">${info.map(x=>`<div><i>${esc(x[0])}</i>${esc(x[1])}</div>`).join('')}</div>
  <div class="ls">${b.lessons.map(l=>{const st=l.date===today?' today':(l.date<today?' past':'');return `<div class="lc${l.id?' ready':''}${st}" ${l.id?`data-id="${l.id}"`:''}><span class="st">${l.date===today?'сегодня':(l.id?'урок готов':'план')}</span><span class="d">${esc(ru(l.date))}</span><b>${esc(l.label)}</b><p>${esc(l.plan)}</p></div>`}).join('')}</div>
- <div class="tools">${b.cheatsheet?`<a class="pBtn" href="${esc(b.cheatsheet)}">Cheatsheet блока</a>`:''}</div>
+ <div class="tools">${b.core?`<a class="pBtn coreBtn" href="../../topic-core/topic.html?T=${esc(b.core)}">TOPIC CORE · вся тема с практикой</a>`:''}</div>
  <div class="ruleBox" id="rb"><b>Правила программы</b><ul>${P.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><b>Где баллы</b><table>${P.points.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('')}</table></div>`;
  document.querySelectorAll('.lc.ready').forEach(c=>c.onclick=()=>{
   const lesson=b.lessons.find(l=>l.id===c.dataset.id);

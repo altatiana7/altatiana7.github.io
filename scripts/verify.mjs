@@ -44,14 +44,23 @@ console.log("Running altatiana7.github.io integrity suite...\n");
 
   const htmlFiles = allFiles.filter(f => f.endsWith(".html"));
   let inlineCount = 0;
+  let jsonCount = 0;
   for (const f of htmlFiles) {
     const html = fs.readFileSync(f, "utf8");
     for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
-      new vm.Script(m[1], { filename: `${rel(f)}#<script>` });
-      inlineCount++;
+      const openTag = m[0].slice(0, m[0].indexOf(">") + 1);
+      const tm = openTag.match(/\btype\s*=\s*["']([^"']+)["']/i);
+      const isJs = !tm || /^(text|application)\/(x-)?(java|ecma)script$|^module$/i.test(tm[1]);
+      if (isJs) {
+        new vm.Script(m[1], { filename: `${rel(f)}#<script>` });
+        inlineCount++;
+      } else if (/json/i.test(tm[1])) {
+        JSON.parse(m[1]);
+        jsonCount++;
+      }
     }
   }
-  pass(`Parsed ${inlineCount} inline <script> blocks across ${htmlFiles.length} HTML files`);
+  pass(`Parsed ${inlineCount} inline <script> blocks and ${jsonCount} JSON data islands across ${htmlFiles.length} HTML files`);
 }
 
 // 2. HTML structural sanity & duplicate static IDs

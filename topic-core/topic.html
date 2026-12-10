@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPIC CORE · тема</title>
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<header class="tc-head slim">
+  <a class="back" href="index.html">← Темы</a>
+  <div>
+    <h1 id="topic-title">…</h1>
+    <p class="sub" id="topic-sub"></p>
+  </div>
+</header>
+
+<nav class="part-tabs" id="part-tabs" aria-label="Части"></nav>
+
+<main class="wrap">
+  <section id="part-head"></section>
+  <section id="reading" class="reading hidden"></section>
+  <section id="tasks"></section>
+  <nav class="part-nav">
+    <button id="prev-part" class="nav-btn">← Назад</button>
+    <button id="next-part" class="nav-btn">Вперёд →</button>
+  </nav>
+</main>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script>TC.renderTopic();</script>
+</body>
+</html>

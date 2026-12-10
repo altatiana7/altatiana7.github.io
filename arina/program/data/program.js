@@ -21,7 +21,7 @@ window.PROGRAM={
    {id:'diag-1',date:'2026-11-23',label:'Аудирование и чтение',plan:'Входная диагностика: аудирование 1–9, чтение 10–18 в экзаменационном времени.'},
    {id:'diag-2',date:'2026-11-25',label:'19–36 и письмо 37',plan:'Грамматика и лексика 19–36, письмо 37; эссе 38 — дома.'},
    {id:'diag-3',page:'diagnostic-2026-11-28.html',date:'2026-11-28',label:'Устная часть и разбор',plan:'Устная часть 1–4 с таймерами, разбор. Баллы по заданиям — в «Диагностику» на сайте.'}]},
- {id:'edu',n:1,file:'edu',kind:'block',title:'Education',full:'Education and learning',letters:'Г, Е',dates:'30.11 – 12.12',start:'2026-11-30',end:'2026-12-12',
+ {id:'edu',n:1,file:'edu',kind:'block',title:'Education',full:'Education and learning',letters:'Г, Е',core:'E',dates:'30.11 – 12.12',start:'2026-11-30',end:'2026-12-12',
   folder:'07 Education and learning',grammar:'степени сравнения, числительные, местоимения + gerund / infinitive (Lesson 1)',write:'37',
   skill:'Чтение 11 — структурно-смысловые связи («Отличный результат», стр. 55–64)',expert:'Education and learning',gromova:'Unit 5',ppt:'9 Education and learning · Gromova Unit 5 · School treasure chest',
   cheatsheet:'cheatsheet-education.html',
@@ -32,7 +32,7 @@ window.PROGRAM={
    {id:'edu-4',date:'2026-12-07',label:'Lesson 3',plan:'Сочетания + устное 2 · чтение 10 · 30–36 · словообразование · эссе 38 (выбор предложения) · устное 3'},
    {id:'edu-5',date:'2026-12-09',label:'Speaking 1–4',plan:'Устная часть EXPERT: чтение вслух, 4 вопроса, интервью, фото-проект «Studying»'},
    {id:'edu-6',date:'2026-12-12',label:'Email 37',plan:'Error hunter по письму · письмо 37 по тренажёру · мини-тест по лексике · план эссе'}]},
- {id:'work',n:2,kind:'block',title:'Work and careers',letters:'Д, К, А',dates:'14.12 – 26.12',start:'2026-12-14',end:'2026-12-26',
+ {id:'work',n:2,kind:'block',title:'Work and careers',letters:'Д, К, А',core:'F',dates:'14.12 – 26.12',start:'2026-12-14',end:'2026-12-26',
   folder:'11 Work and household chores',grammar:'множественное число (исключения) + Past Simple / Present Perfect',write:'38',
   skill:'Устное 3 (интервью) + письмо 37 («Отличный результат», стр. 222–231; 153–179)',expert:'Work and household chores',gromova:'Units 6, 1',ppt:'10 Foreign language and professions · Jobs Careers · 2 Household chores',
   lessons:[
@@ -42,7 +42,7 @@ window.PROGRAM={
    {date:'2026-12-21',label:'Lesson 3',plan:'Чтение 11 · устное 4 · 30–36 · чтение 10 · словообразование'},
    {date:'2026-12-23',label:'Speaking 1–4',plan:'Устная часть EXPERT «Work and household chores» + PPT'},
    {date:'2026-12-26',label:'Essay 38',plan:'Эссе 38 + мини-тест по «Vocabulary work»'}]},
- {id:'food',n:3,kind:'block',title:'Food and health',letters:'В',dates:'28.12 – 16.01',start:'2026-12-28',end:'2027-01-16',
+ {id:'food',n:3,kind:'block',title:'Food and health',letters:'В',core:'D',dates:'28.12 – 16.01',start:'2026-12-28',end:'2027-01-16',
   folder:'09 Food and drink',grammar:'пассив во всех временах; much / many / few / little',write:'37',
   skill:'Аудио 1 + чтение 10 («Отличный результат», стр. 15–22; 43–54)',expert:'Food and drink · Health and Fitness',gromova:'Units 14, 8',ppt:'3 Food habits · 5 Healthy lifestyle',
   lessons:[
@@ -51,7 +51,7 @@ window.PROGRAM={
    {date:'2027-01-11',label:'19–29 ФИПИ',plan:'После каникул: 19–29 ФИПИ — пассив, much / many / few / little + Error Log. На каникулы: письмо 37 + Homework 1–2'},
    {date:'2027-01-13',label:'Lesson 3',plan:'Устное 2 · 19–24 · 30–36 · чтение 12–18 · связки · словообразование'},
    {date:'2027-01-16',label:'Speaking 1–4',plan:'Устная часть EXPERT «Food and drink» + PPT; Homework 3'}]},
- {id:'hobby',n:4,kind:'block',title:'Hobbies and sport',letters:'И, Ж',dates:'18.01 – 30.01',start:'2027-01-18',end:'2027-01-30',
+ {id:'hobby',n:4,kind:'block',title:'Hobbies and sport',letters:'И, Ж',core:'I',dates:'18.01 – 30.01',start:'2027-01-18',end:'2027-01-30',
   folder:'02 Hobbies and sport',grammar:'Past Perfect, согласование времён',write:'38',
   skill:'Чтение 12–18 — полное понимание («Отличный результат», стр. 65–80)',expert:'Hobbies and sport',gromova:'Unit 10',ppt:'4 Sport · Hobbies treasure chest · 6 Entertainment',
   lessons:[
@@ -61,7 +61,7 @@ window.PROGRAM={
    {date:'2027-01-25',label:'Lesson 3',plan:'Аудио Skiing · эссе 38 (вступление) · существительные и числительные · словообразование'},
    {date:'2027-01-27',label:'Speaking 1–4',plan:'Устная часть EXPERT «Hobbies and sport» + PPT'},
    {date:'2027-01-30',label:'Essay 38',plan:'Эссе 38 + мини-тест по «Vocabulary Hobbies and sport»'}]},
- {id:'money',n:5,kind:'block',title:'Money, shopping, fashion',letters:'З',dates:'01.02 – 13.02',start:'2027-02-01',end:'2027-02-13',
+ {id:'money',n:5,kind:'block',title:'Money, shopping, fashion',letters:'З',core:'G',dates:'01.02 – 13.02',start:'2027-02-01',end:'2027-02-13',
   folder:'04 Money and shopping · 12 Fashion',grammar:'условные 0–2, would',write:'37',
   skill:'Письмо 38 — данные, сравнения, структура («Отличный результат», стр. 180–202)',expert:'Money and shopping · Art, Fashion and design',gromova:'Unit 3',ppt:'11 Shopping and fashion',
   lessons:[
@@ -71,7 +71,7 @@ window.PROGRAM={
    {date:'2027-02-08',label:'Money L3',plan:'Аудио 1 · эссе 38 (сравнения) · словообразование · чтение 12–18 · устное 1–3'},
    {date:'2027-02-10',label:'Fashion L1',plan:'30–36 · аудио 1 · письмо 37 · устное 2 + PPT «11 Shopping and fashion»'},
    {date:'2027-02-13',label:'Fashion L3',plan:'Устное 4 · аудио · чтение 12–18 · эссе 38'}]},
- {id:'people',n:6,kind:'block',title:'People and society',letters:'Б, Ж, П',dates:'15.02 – 27.02',start:'2027-02-15',end:'2027-02-27',
+ {id:'people',n:6,kind:'block',title:'People and society',letters:'Б, Ж, П',core:'C',dates:'15.02 – 27.02',start:'2027-02-15',end:'2027-02-27',
   folder:'05 People and society',grammar:'формы будущего, Future in the Past',write:'38',
   skill:'Устное 2 + аудио 2 True / False / Not stated («Отличный результат», стр. 214–221; 23–28)',expert:'People and society',gromova:'Unit 13',ppt:'7 Friendship · Volunteering · Teenagers in big cities',
   lessons:[
@@ -81,7 +81,7 @@ window.PROGRAM={
    {date:'2027-02-22',label:'Lesson 3',plan:'Чтение 10 · Present Perfect / Past Simple / Past Perfect · аудио 3–9 · 30–36 · устное 4 и 2'},
    {date:'2027-02-24',label:'Speaking 1–4',plan:'Устная часть EXPERT «People and society» + PPT'},
    {date:'2027-02-27',label:'Essay 38',plan:'Эссе 38 + мини-тест по «Vocabulary. People and society»'}]},
- {id:'media',n:7,kind:'block',title:'Media',letters:'Н',dates:'01.03 – 13.03',start:'2027-03-01',end:'2027-03-13',
+ {id:'media',n:7,kind:'block',title:'Media',letters:'Н',core:'M',dates:'01.03 – 13.03',start:'2027-03-01',end:'2027-03-13',
   folder:'08 Media',grammar:'косвенная речь, согласование',write:'37',
   skill:'30–36 — лексическая сочетаемость («Отличный результат», стр. 135–152)',expert:'The Media',gromova:'Units 9, 12',ppt:'12 Modern technologies and communication',
   lessons:[
@@ -90,7 +90,7 @@ window.PROGRAM={
    {date:'2027-03-06',label:'19–29 ФИПИ',plan:'19–29 ФИПИ: косвенная речь + Error Log'},
    {date:'2027-03-10',label:'Lesson 3',plan:'08.03 выходной. Аудио · чтение · 30–36 · эссе 38 (проблемы и решения) · устное 3–4'},
    {date:'2027-03-13',label:'Speaking 1–4',plan:'Устная часть EXPERT «The Media» + PPT; письмо 37 в Homework'}]},
- {id:'science',n:8,kind:'block',title:'Science and technology',letters:'О, С',dates:'15.03 – 27.03',start:'2027-03-15',end:'2027-03-27',
+ {id:'science',n:8,kind:'block',title:'Science and technology',letters:'О, С',core:'N',dates:'15.03 – 27.03',start:'2027-03-15',end:'2027-03-27',
   folder:'06 Science and technology',grammar:'пассив и модальные глаголы (повтор); who / which / whose',write:'38',
   skill:'25–29 — словообразование («Отличный результат», стр. 117–134)',expert:'Science and technology',gromova:'Unit 9',ppt:'Science and inventions treasure chest',
   lessons:[
@@ -106,7 +106,7 @@ window.PROGRAM={
    {date:'2027-03-29',label:'Аудирование и чтение',plan:'Вариант Вербицкой 2027: аудирование и чтение.'},
    {date:'2027-03-31',label:'19–38',plan:'Грамматика и лексика 19–36, письмо 37; эссе 38 — дома.'},
    {date:'2027-04-03',label:'Устная часть',plan:'Устная часть с таймерами; сравнить баллы с ноябрьской диагностикой.'}]},
- {id:'russia',n:9,kind:'block',title:'Russia, culture, famous people',letters:'Р, С',dates:'05.04 – 17.04',start:'2027-04-05',end:'2027-04-17',
+ {id:'russia',n:9,kind:'block',title:'Russia, culture, famous people',letters:'Р, С',core:'P',dates:'05.04 – 17.04',start:'2027-04-05',end:'2027-04-17',
   folder:'10 Art and entertainment + Russian Core',grammar:'-ed / -ing, причастия',write:'37',
   skill:'Устное 1 + устное 4 («Отличный результат», стр. 203–213; 232–243)',expert:'Art, Fashion and design · Entertainment',gromova:'Units 11, 12',ppt:'14 Holidays · Art Exhibitions Museums',
   lessons:[
@@ -116,7 +116,7 @@ window.PROGRAM={
    {date:'2027-04-12',label:'Lesson 3',plan:'Чтение 11 · устное 4 · 30–36 · аудио 2 · словообразование'},
    {date:'2027-04-14',label:'Speaking · Russia',plan:'Устная часть по России — тренажёр Russian Core + PPT'},
    {date:'2027-04-17',label:'Email 37',plan:'Письмо 37 + мини-тест по «Vocabulary Entertainment»'}]},
- {id:'env',n:10,kind:'block',title:'Environment, city and country',letters:'М, П',dates:'19.04 – 01.05',start:'2027-04-19',end:'2027-05-01',
+ {id:'env',n:10,kind:'block',title:'Environment, city and country',letters:'М, П',core:'L',dates:'19.04 – 01.05',start:'2027-04-19',end:'2027-05-01',
   folder:'03 Weather and environment',grammar:'условные 3, wish',write:'38',
   skill:'19–24 — грамматические навыки («Отличный результат», стр. 81–116)',expert:'Weather and environment',gromova:'Units 4, 2',ppt:'15 Environment · 13 City and country life',
   lessons:[
@@ -125,7 +125,7 @@ window.PROGRAM={
    {date:'2027-04-24',label:'19–29 ФИПИ',plan:'19–29 ФИПИ: условные 3, wish + Error Log'},
    {date:'2027-04-26',label:'Lesson 3',plan:'Аудио 2 (видео) · 3rd Conditional · словообразование · аудио 3–9'},
    {date:'2027-04-28',label:'Speaking 1–4',plan:'Устная часть EXPERT «Weather and environment» + PPT; эссе 38 в Homework (01.05 выходной)'}]},
- {id:'travel',n:11,kind:'block',title:'Travelling',letters:'Л',dates:'03.05 – 15.05',start:'2027-05-03',end:'2027-05-15',
+ {id:'travel',n:11,kind:'block',title:'Travelling',letters:'Л',core:'K',dates:'03.05 – 15.05',start:'2027-05-03',end:'2027-05-15',
   folder:'01 Travelling + Exam Set «Путешествие 2026»',grammar:'used to; общее повторение',write:'37',
   skill:'Аудио 3–9 — полное понимание («Отличный результат», стр. 29–42)',expert:'Travelling',gromova:'Unit 7',ppt:'16 Travelling',
   lessons:[
