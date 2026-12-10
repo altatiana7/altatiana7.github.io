@@ -184,16 +184,28 @@ body.bigOn .shade{display:block}
 .tmr .clock{font:700 21px/1 "Segoe UI",Arial,sans-serif;color:var(--k);min-width:84px}
 .tmr button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font:600 12.5px/1.2 "Segoe UI",Arial,sans-serif;color:var(--k)}
 .tmr button.main{background:var(--k);color:#fff;border-color:var(--k)}
-.s2{display:grid;grid-template-columns:270px 1fr;gap:12px;align-items:start}
-.s2 img{width:100%;max-height:250px;object-fit:contain;object-position:left top;border-radius:10px}
-.pts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pt{border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;text-align:left}
-.pt b{display:block;font-size:15px}
-.pt em{display:none;font-style:normal;color:var(--ok);font-size:13px;margin-top:4px}
+/* Speaking 2: compact rows — no full-screen cards */
+.s2{display:grid;grid-template-columns:1fr;gap:8px;align-items:start}
+.s2 img{width:auto;max-width:100%;max-height:132px;object-fit:contain;object-position:left top;border-radius:8px}
+.s2 .qbox{min-height:0;padding:9px 12px;border-radius:8px}
+.s2 .qtext{font-size:14.5px}
+.pts{display:grid;grid-template-columns:1fr;gap:5px;max-width:640px}
+.pt{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;text-align:left}
+.pt b{display:block;font-size:14.5px;line-height:1.35}
+.pt em{display:none;font-style:normal;color:var(--ok);font-size:12.5px;margin-top:3px}
 .pt.on{border-color:var(--k)}
 .pt.show em{display:block}
-.pt .bar{height:6px;background:#e9edf3;border-radius:3px;margin-top:8px;overflow:hidden}
+.pt .bar{height:4px;background:#e9edf3;border-radius:2px;margin-top:5px;overflow:hidden}
 .pt .bar i{display:block;height:100%;width:0;background:var(--k)}
+
+/* Combined Устное 2 + Устное 3 screen */
+.qc{display:flex;flex-direction:column;gap:12px}
+.qcSec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.qcHead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qcEge{background:var(--s);color:var(--k);border-radius:6px;padding:2px 8px;font:700 11px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.qcHead b{font-size:16px}
+.qcHead small{color:var(--muted);font-size:12px}
+.qcKeys{margin-top:8px}
 
 /* headings */
 .hd{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}

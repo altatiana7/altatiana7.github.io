@@ -261,6 +261,13 @@ TYPES.speak2=function(a,el){
  });
 };
 
+/* Combined screen: Устное 2 + Устное 3 — compact sections on one act */
+TYPES.qcombo=function(a,el){
+ el.innerHTML=`<div class="qc">${a.parts.map((p,k)=>`<section class="qcSec"><div class="qcHead"><span class="qcEge">${esc(p.ege||'')}</span><b>${esc(p.title)}</b>${p.note?`<small>${esc(p.note)}</small>`:''}</div><div class="qcBody" data-part="${k}"></div>${p.keys?`<div class="qcKeys"><button class="keysBtn" data-keys="${k}">Ключи</button><div class="keys" id="qcKeys${k}">${p.keys}</div></div>`:''}</section>`).join('')}</div>`;
+ a.parts.forEach((p,k)=>{const host=$('.qcBody[data-part="'+k+'"]',el);const fn=TYPES[p.type];if(fn)fn(p,host);else host.textContent='Тип задания не найден: '+p.type});
+ $$('.qcKeys .keysBtn',el).forEach(b=>b.onclick=()=>$('#qcKeys'+b.dataset.keys,el).classList.toggle('on'));
+};
+
 /* Headings (reading 10): heads [], texts [{label,text}], key {A:n} */
 TYPES.headings=function(a,el){
  let t=0,score=0;const got={};
