@@ -218,47 +218,15 @@ console.log("Running altatiana7.github.io integrity suite...\n");
   pass(`Verified OGE.TF/GR/WF (n=1..7), 32 practice keys, and ${totalGaps} Speed Game gap sentences`);
 }
 
-// 7. Physics trainer (physics-on-fingers/index.html) integrity — kept SEPARATE from the English hub
+// 7. Physics stays out of this site entirely (it lives in the user's own repo)
 {
-  const indexHtml = fs.readFileSync(path.join(ROOT, "physics-on-fingers", "index.html"), "utf8");
-  assert.ok(!indexHtml.includes("cdn.tailwindcss.com"), "physics-on-fingers/index.html must not rely on runtime cdn.tailwindcss.com");
-  assert.ok(indexHtml.includes('id="tailwind-compiled"'), "physics-on-fingers/index.html must include compiled Tailwind CSS");
-  const script = indexHtml.match(/<script>([\s\S]*?)<\/script>/)[1];
-  const ctx = vm.createContext({
-    console, Math, Object, Array, String, Number, Boolean, parseInt, encodeURIComponent,
-    document: { getElementById: () => ({ style: {}, classList: { toggle() {}, contains: () => false } }), querySelectorAll: () => [], addEventListener: () => {} }
-  });
-  vm.runInContext(script + "\nthis.__phys = { sections, images, svgFallbacks };", ctx);
-  const { sections, svgFallbacks } = ctx.__phys;
-  assert.equal(sections.length, 8);
-  for (const s of sections) {
-    assert.ok(s.image && s.image !== "undefined", `Missing image on physics section ${s.id}`);
-    assert.ok(svgFallbacks[s.id]?.startsWith("data:image/svg+xml"), `Missing SVG fallback on ${s.id}`);
-    for (const d of ["easy", "medium", "hard"]) {
-      for (const q of s.questions[d]) {
-        assert.equal(q.opts.length, 4);
-        assert.ok(q.correct >= 0 && q.correct < 4);
-      }
-    }
-    for (const m of s.matching) {
-      assert.equal(m.left.length, m.right.length);
-      assert.equal(new Set(m.correct).size, m.left.length, `Duplicate/invalid permutation in ${s.id}.matching`);
-    }
-  }
-  assert.equal(sections[0].questions.hard[1].correct, 1);
-  assert.deepEqual(Array.from(sections[0].matching[0].correct), [0, 1, 2, 3]);
-  assert.equal(sections[1].questions.hard[7].correct, 1);
-  assert.deepEqual(Array.from(sections[5].matching[1].correct), [1, 2, 0, 3]);
-  assert.deepEqual(Array.from(sections[7].matching[1].correct), [1, 3, 0, 2]);
-  pass("Verified Physics trainer (8 sections, 174 MCQs, 16 matching blocks, SVG fallbacks, compiled CSS)");
-
-  // The English hub at the site root must stay physics-free (standing requirement)
   const rootHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.ok(!/\u0444\u0438\u0437\u0438\u043a/i.test(rootHtml), "root index.html must not contain physics content");
   assert.ok(rootHtml.includes("Tatyana English Hub"), "root index.html must be the English hub landing");
   const speakHtml = fs.readFileSync(path.join(ROOT, "speaking-topics", "index.html"), "utf8");
   assert.ok(!/\u0444\u0438\u0437\u0438\u043a|physics-on-fingers/i.test(speakHtml), "speaking-topics catalog must not contain physics");
-  pass("Confirmed physics stays separated from the English hub root and catalogs");
+  assert.ok(!fs.existsSync(path.join(ROOT, "physics-on-fingers")), "no physics section may exist in this repo");
+  pass("Confirmed physics-free site (physics lives in its own repository)");
 }
 
 console.log(`\nAll ${checks} verification suites passed!`);
