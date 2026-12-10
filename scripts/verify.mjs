@@ -218,11 +218,11 @@ console.log("Running altatiana7.github.io integrity suite...\n");
   pass(`Verified OGE.TF/GR/WF (n=1..7), 32 practice keys, and ${totalGaps} Speed Game gap sentences`);
 }
 
-// 7. Root Physics trainer (index.html) integrity
+// 7. Physics trainer (physics-on-fingers/index.html) integrity — kept SEPARATE from the English hub
 {
-  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert.ok(!indexHtml.includes("cdn.tailwindcss.com"), "index.html must not rely on runtime cdn.tailwindcss.com");
-  assert.ok(indexHtml.includes('id="tailwind-compiled"'), "index.html must include compiled Tailwind CSS");
+  const indexHtml = fs.readFileSync(path.join(ROOT, "physics-on-fingers", "index.html"), "utf8");
+  assert.ok(!indexHtml.includes("cdn.tailwindcss.com"), "physics-on-fingers/index.html must not rely on runtime cdn.tailwindcss.com");
+  assert.ok(indexHtml.includes('id="tailwind-compiled"'), "physics-on-fingers/index.html must include compiled Tailwind CSS");
   const script = indexHtml.match(/<script>([\s\S]*?)<\/script>/)[1];
   const ctx = vm.createContext({
     console, Math, Object, Array, String, Number, Boolean, parseInt, encodeURIComponent,
@@ -251,6 +251,14 @@ console.log("Running altatiana7.github.io integrity suite...\n");
   assert.deepEqual(Array.from(sections[5].matching[1].correct), [1, 2, 0, 3]);
   assert.deepEqual(Array.from(sections[7].matching[1].correct), [1, 3, 0, 2]);
   pass("Verified Physics trainer (8 sections, 174 MCQs, 16 matching blocks, SVG fallbacks, compiled CSS)");
+
+  // The English hub at the site root must stay physics-free (standing requirement)
+  const rootHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(!/\u0444\u0438\u0437\u0438\u043a/i.test(rootHtml), "root index.html must not contain physics content");
+  assert.ok(rootHtml.includes("Tatyana English Hub"), "root index.html must be the English hub landing");
+  const speakHtml = fs.readFileSync(path.join(ROOT, "speaking-topics", "index.html"), "utf8");
+  assert.ok(!/\u0444\u0438\u0437\u0438\u043a|physics-on-fingers/i.test(speakHtml), "speaking-topics catalog must not contain physics");
+  pass("Confirmed physics stays separated from the English hub root and catalogs");
 }
 
 console.log(`\nAll ${checks} verification suites passed!`);

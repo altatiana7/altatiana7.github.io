@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mini button{width:30px;height:30px;border-radius:7px;border:2px solid transparent;background:var(--s);color:var(--k);font:700 13px/1 "Segoe UI",Arial,sans-serif}
 .mini button.on{border-color:var(--k)}
 
-main.pMain{padding:12px 16px 16px;max-width:1340px;margin:0 auto}
+main.pMain{padding:12px 16px 16px;max-width:960px;margin:0 auto}
 
 /* lesson home: tiles */
 .lHead{display:flex;align-items:baseline;gap:12px;margin:2px 2px 10px}
@@ -64,7 +64,7 @@ main.pMain{padding:12px 16px 16px;max-width:1340px;margin:0 auto}
 .keysBtn{font:600 11.5px/1 "Segoe UI",Arial,sans-serif;border:1px dashed var(--line);background:#fff;border-radius:7px;padding:5px 9px;color:var(--muted)}
 .keys{display:none;margin-top:10px;background:#fbf8ef;border:1px solid #eadfbf;border-radius:10px;padding:8px 12px;font-size:13px;max-height:190px;overflow:auto}
 .keys.on{display:block}
-.act.big{position:fixed;inset:50px 3% 3%;z-index:20;overflow:auto;font-size:16px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.act.big{position:fixed;top:50px;bottom:2%;left:50%;transform:translateX(-50%);width:min(1040px,94%);z-index:20;overflow:auto;font-size:16px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .shade{display:none;position:fixed;inset:0;background:rgba(20,35,55,.35);z-index:19}
 body.bigOn .shade{display:block}
 
@@ -237,7 +237,7 @@ body.bigOn .shade{display:block}
   .pTop{height:44px}
   main.pMain{padding:8px 12px 10px}
   .act{padding:10px 14px 12px}
-  .act.big{inset:50px 1% 1%}
+  .act.big{width:98%}
   .aHead{margin-bottom:6px}.aHead h2{font-size:15.5px}
   .pred{padding:5px 10px;margin-bottom:6px;font-size:13px}
   .qbox{min-height:64px;padding:10px 14px}.qtext{font-size:16px}.opt{font-size:13.5px;padding:7px 10px}.opts{margin-top:8px;gap:8px}
