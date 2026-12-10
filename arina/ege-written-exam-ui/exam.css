@@ -932,3 +932,6 @@ body.ege-written.listening-screen .ege-written .listen-timer{grid-area:1/2}
 .ege-written .exam-main .gwcol>.inst{min-height:32px}
 
 html:has(.fp-overlay:not([hidden]) .ege-written){zoom:1!important}
+
+/* Listening 3-9 in the lesson player: one question per row (single column) */
+.listening39 .kimgrid{grid-template-columns:1fr;gap:8px}

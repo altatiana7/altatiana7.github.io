@@ -5,7 +5,7 @@
    Ничего не сохраняется: урок всегда открывается с начала. */
 window.LESSONS=window.LESSONS||{};
 (function(){
-const A='https://altatiana7.github.io/EGE-train-for-teacher/program/audio/',I='img/';
+const A='audio/',I='img/';
 const INT=[
  {name:'Interview 1 · Education',intro:A+'edu-int1-intro.mp3',qs:[
   {audio:A+'edu-int1-q1.mp3',text:'What is your favourite subject at school? Why?'},
