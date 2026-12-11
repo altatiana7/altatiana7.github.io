@@ -1,0 +1,111 @@
+diff --git a/program/engine.css b/program/engine.css
+index fb45eaf..8e12c00 100644
+--- a/program/engine.css
++++ b/program/engine.css
+@@ -184,17 +184,29 @@ body.bigOn .shade{display:block}
+ .tmr .clock{font:700 26px/1 "Segoe UI",Arial,sans-serif;color:var(--k);min-width:84px}
+ .tmr button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font:600 14.5px/1.2 "Segoe UI",Arial,sans-serif;color:var(--k)}
+ .tmr button.main{background:var(--k);color:#fff;border-color:var(--k)}
+-.s2{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
+-.s2 img{width:100%;max-height:330px;object-fit:contain;object-position:left top;border-radius:10px}
+-.pts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+-.pt{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;text-align:left}
+-.pt b{display:block;font-size:19px}
+-.pt em{display:none;font-style:normal;color:var(--ok);font-size:16.5px;margin-top:4px}
++/* Speaking 2: compact rows — no full-screen cards */
++.s2{display:grid;grid-template-columns:1fr;gap:9px;align-items:start}
++.s2 img{width:auto;max-width:100%;max-height:150px;object-fit:contain;object-position:left top;border-radius:8px}
++.s2 .qbox{min-height:0;padding:10px 14px;border-radius:10px}
++.s2 .qtext{font-size:17px}
++.pts{display:grid;grid-template-columns:1fr;gap:6px;max-width:720px}
++.pt{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff;text-align:left}
++.pt b{display:block;font-size:17px;line-height:1.35}
++.pt em{display:none;font-style:normal;color:var(--ok);font-size:14.5px;margin-top:3px}
+ .pt.on{border-color:var(--k)}
+ .pt.show em{display:block}
+-.pt .bar{height:6px;background:#e9edf3;border-radius:3px;margin-top:8px;overflow:hidden}
++.pt .bar{height:4px;background:#e9edf3;border-radius:2px;margin-top:6px;overflow:hidden}
+ .pt .bar i{display:block;height:100%;width:0;background:var(--k)}
+ 
++/* Combined Устное 2 + Устное 3 screen */
++.qc{display:flex;flex-direction:column;gap:12px}
++.qcSec{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff}
++.qcHead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
++.qcEge{background:var(--s);color:var(--k);border-radius:6px;padding:2px 9px;font:700 11.5px/1.6 "Segoe UI",Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase}
++.qcHead b{font-size:18px}
++.qcHead small{color:var(--muted);font-size:13px}
++.qcKeys{margin-top:8px}
++
+ /* headings */
+ .hd{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+ .hdText{background:var(--s);border-radius:12px;padding:14px 18px;font-size:18px;line-height:1.55;min-height:240px}
+diff --git a/program/engine.js b/program/engine.js
+index 801d081..98f6e90 100644
+--- a/program/engine.js
++++ b/program/engine.js
+@@ -418,6 +418,13 @@ TYPES.speak2=function(a,el){
+  });
+ };
+ 
++/* Combined screen: Устное 2 + Устное 3 — compact sections on one act */
++TYPES.qcombo=function(a,el){
++ el.innerHTML=`<div class="qc">${a.parts.map((p,k)=>`<section class="qcSec"><div class="qcHead"><span class="qcEge">${esc(p.ege||'')}</span><b>${esc(p.title)}</b>${p.note?`<small>${esc(p.note)}</small>`:''}</div><div class="qcBody" data-part="${k}"></div>${p.keys?`<div class="qcKeys"><button class="keysBtn" data-keys="${k}">Ключи</button><div class="keys" id="qcKeys${k}">${p.keys}</div></div>`:''}</section>`).join('')}</div>`;
++ a.parts.forEach((p,k)=>{const host=$('.qcBody[data-part="'+k+'"]',el);const fn=TYPES[p.type];if(fn)fn(p,host);else host.textContent='Тип задания не найден: '+p.type});
++ $$('.qcKeys .keysBtn',el).forEach(b=>b.onclick=()=>$('#qcKeys'+b.dataset.keys,el).classList.toggle('on'));
++};
++
+ /* Headings (reading 10): heads [], texts [{label,text}], key {A:n} */
+ TYPES.headings=function(a,el){
+  let t=0,score=0;const got={};
+diff --git a/program/lesson.html b/program/lesson.html
+index a231cd8..4d1fb9c 100644
+--- a/program/lesson.html
++++ b/program/lesson.html
+@@ -4,10 +4,10 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Lesson · Arina EGE - Teacher</title>
+-<link rel="stylesheet" href="engine.css?v=20261210workspace4">
++<link rel="stylesheet" href="engine.css?v=20261210qcombo">
+ </head>
+ <body>
+-<link rel="stylesheet" href="../ege-written-exam-ui/exam.css?v=20261201master"><script src="../ege-written-exam-ui/exam.js"></script><script src="engine.js?v=20261210workspace4"></script>
++<link rel="stylesheet" href="../ege-written-exam-ui/exam.css?v=20261201master"><script src="../ege-written-exam-ui/exam.js"></script><script src="engine.js?v=20261210qcombo"></script>
+ <script src="data/program.js?v=20261210education"></script>
+ <script>
+ (function(){
+@@ -35,7 +35,7 @@
+   return;
+  }
+  const script=document.createElement('script');
+- script.src='lessons/'+block.file+'.js?v='+(block.id==='edu'?'20261210workspace4':'20261118a');
++ script.src='lessons/'+block.file+'.js?v='+(block.id==='edu'?'20261210qcombo':'20261118a');
+  script.onload=function(){
+   const lesson=Object.hasOwn(window.LESSONS||{},id)?window.LESSONS[id]:null;
+   if(!lesson||typeof renderLesson!=='function'){
+diff --git a/program/lessons/edu.js b/program/lessons/edu.js
+index 93b1d4f..1054cdc 100644
+--- a/program/lessons/edu.js
++++ b/program/lessons/edu.js
+@@ -328,8 +328,10 @@ LESSONS['edu-5']={date:'2026-12-09',title:'Education · Speaking 1–4',sub:'с
+  acts:[
+  {kind:'warm',type:'cards',mech:'Flashcards',title:'Speaking toolkit · Learning methods',note:'12 новых речевых сочетаний',items:[['learn at your own pace','учиться в своём темпе','Online courses let students learn at their own pace.'],['receive immediate feedback','получать немедленную обратную связь','A tutor can help you receive immediate feedback.'],['develop independent learning skills','развивать навыки самостоятельного обучения','Individual projects develop independent learning skills.'],['exchange ideas with peers','обмениваться идеями со сверстниками','Group work allows students to exchange ideas with peers.'],['stay focused on a task','сохранять концентрацию на задании','A quiet room helps students stay focused on a task.'],['tailor lessons to individual needs','адаптировать уроки к индивидуальным потребностям','Private tutors can tailor lessons to individual needs.'],['benefit from face-to-face interaction','получать пользу от личного общения','Young learners benefit from face-to-face interaction.'],['manage your workload','распределять учебную нагрузку','A planner helps you manage your workload.'],['gain hands-on experience','приобретать практический опыт','Laboratory lessons help students gain hands-on experience.'],['overcome learning difficulties','преодолевать трудности в обучении','Regular feedback helps learners overcome learning difficulties.'],['take responsibility for your learning','брать ответственность за своё обучение','Older students should take responsibility for their learning.'],['build confidence in speaking','развивать уверенность в устной речи','Pair work can build confidence in speaking.']]},
+  {kind:'speak',type:'image',mech:'Reading aloud',ege:'Устное 1',title:'Education in Russia',note:'1,5 минуты на подготовку · 1,5 на чтение',img:I+'edu-exp-reading.jpg',timers:[90,90],tl:['Подготовка 1:30','Чтение 1:30']},
+- {kind:'speak',type:'speak2',mech:'Four questions',ege:'Устное 2',title:'Summer Science Workshops',note:'новое авторское объявление · 4 вопроса',ad:'SUMMER SCIENCE WORKSHOPS · Explore, experiment and discover! · Join our practical sessions for teenagers.',task:'You are considering joining a summer science workshop. Ask four direct questions to find out about the following.',points:['location','equipment provided','maximum group size','discounts for school students'],model:['Where are the workshops held?','What equipment is provided?','What is the maximum group size?','Are there any discounts for school students?']},
+- {kind:'speak',type:'interview',mech:'Interview',ege:'Устное 3',title:'Interview · Future of education',note:'новые 5 вопросов · 40 секунд · синтез речи',variants:[{name:'Future of education · Author practice',qs:[{text:'What skills do you think school students need for their future careers?'},{text:'How do digital tools help you learn new things?'},{text:'Would you like to study abroad? Why or why not?'},{text:'What changes would you make to your school timetable?'},{text:'Do you think practical lessons are as important as theoretical lessons? Why?'}]}]},
++ {kind:'speak',type:'qcombo',mech:'Four questions + Interview',ege:'Устное 2–3',title:'Вопросы: задай 4 и ответь на 5',note:'два задания на одном экране · 20 и 40 секунд',parts:[
++  {kind:'speak',type:'speak2',mech:'Four questions',ege:'Устное 2',title:'Summer Science Workshops',note:'новое авторское объявление · 4 вопроса',ad:'SUMMER SCIENCE WORKSHOPS · Explore, experiment and discover! · Join our practical sessions for teenagers.',task:'You are considering joining a summer science workshop. Ask four direct questions to find out about the following.',points:['location','equipment provided','maximum group size','discounts for school students'],model:['Where are the workshops held?','What equipment is provided?','What is the maximum group size?','Are there any discounts for school students?']},
++  {kind:'speak',type:'interview',mech:'Interview',ege:'Устное 3',title:'Interview · Future of education',note:'новые 5 вопросов · 40 секунд · синтез речи',variants:[{name:'Future of education · Author practice',qs:[{text:'What skills do you think school students need for their future careers?'},{text:'How do digital tools help you learn new things?'},{text:'Would you like to study abroad? Why or why not?'},{text:'What changes would you make to your school timetable?'},{text:'Do you think practical lessons are as important as theoretical lessons? Why?'}]}]}
++ ]},
+  {kind:'speak',type:'speak4',mech:'Photo project',ege:'Устное 4',title:'Studying',note:'EXPERT · Speaking Part 4 Task 1',img:I+'edu-photos-studying.jpg',
+   task:'You and your friend are doing a school project “Studying”. Leave a voice message explaining your choice of the photos. In 2.5 minutes be ready to:',
+   plan:['explain the choice of the illustrations by briefly describing them and noting the differences','mention the advantages (1–2) of the two ways of studying','mention the disadvantages (1–2) of the two ways of studying','express your opinion: which way of studying you preferred when you were a child and why'],
+@@ -401,7 +403,7 @@ LESSONS['edu-5'].acts.push({kind:'warm',type:'link',mech:'Practice',ege:'3–9 
+     "I would add more practical lessons and leave more time for independent study. This could help students develop useful skills and manage their workload.",
+     "Yes, I think practical lessons are just as important as theoretical ones. They allow students to apply their knowledge and understand how things work in real life."
+   ]
+-};for(const [id,models] of Object.entries(answers)){const interview=window.LESSONS[id].acts.find(a=>a.type==='interview');if(!interview||interview.variants.length!==1||interview.variants[0].qs.length!==models.length)throw new Error('Interview answer count: '+id);interview.variants[0].qs.forEach((question,i)=>question.model=models[i]);}})();
++};for(const [id,models] of Object.entries(answers)){const interview=window.LESSONS[id].acts.flatMap(a=>a.type==='qcombo'?(a.parts||[]):[a]).find(a=>a.type==='interview');if(!interview||interview.variants.length!==1||interview.variants[0].qs.length!==models.length)throw new Error('Interview answer count: '+id);interview.variants[0].qs.forEach((question,i)=>question.model=models[i]);}})();
+ 
+ /* Compact Education workspace: extra independent practice. */
+ window.LESSONS['edu-1'].acts.push({"kind":"vocab","type":"kahoot","mech":"Practice","title":"Study routines · Collocations","note":"10 новых заданий · авторская практика","items":[{"q":"Before the exam, we need to ___ the main topics.","a":"revise","d":["attend","teach"]},{"q":"Our teacher asked us to ___ notes during the lecture.","a":"take","d":["make up","hold"]},{"q":"You should ___ a deadline for each stage of the project.","a":"set","d":["put","do"]},{"q":"Working with a partner can help you ___ new skills.","a":"develop","d":["rise","perform"]},{"q":"The tutor gave us useful ___ on our essays.","a":"feedback","d":["degree","attendance"]},{"q":"It takes time to ___ progress in a foreign language.","a":"make","d":["do","take"]},{"q":"The students had to ___ their assignments by Friday.","a":"submit","d":["attend","enrol"]},{"q":"I want to ___ my pronunciation before the oral exam.","a":"improve","d":["achieve","pass"]},{"q":"To remember new words, try to ___ them in context.","a":"use","d":["reach","earn"]},{"q":"Our class will ___ part in a science competition.","a":"take","d":["make","do"]}]});

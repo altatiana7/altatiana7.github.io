@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesson · Arina EGE - Teacher</title>
-<link rel="stylesheet" href="engine.css?v=20261130gaps">
+<link rel="stylesheet" href="engine.css?v=20261210onecol">
 </head>
 <body>
-<link rel="stylesheet" href="../ege-written-exam-ui/exam.css"><script src="../ege-written-exam-ui/exam.js"></script><script src="engine.js?v=20261130gaps"></script>
+<link rel="stylesheet" href="../ege-written-exam-ui/exam.css?v=20261210onecol"><script src="../ege-written-exam-ui/exam.js?v=20261210onecol"></script><script src="engine.js?v=20261210onecol"></script>
 <script src="data/program.js?v=20261118a"></script>
 <script>
 (function(){
@@ -35,7 +35,7 @@
   return;
  }
  const script=document.createElement('script');
- script.src='lessons/'+block.file+'.js?v=20261118a';
+ script.src='lessons/'+block.file+'.js?v=20261210onecol';
  script.onload=function(){
   const lesson=Object.hasOwn(window.LESSONS||{},id)?window.LESSONS[id]:null;
   if(!lesson||typeof renderLesson!=='function'){
