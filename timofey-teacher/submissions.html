@@ -127,6 +127,7 @@ function msg(t,error){$("info").className="notice"+(error?" error":"");$("info")
 function uniqueKey(r){return safe(r.id||r.test_id+"|"+r.created_at)}
 function details(r){return Array.isArray(r.details)?r.details:[]}
 function calc(r){
+ if(r.test_id==="timofey-oge-exam26-oral")return {correct:0,max:0,manual:3};
  const tid=safe(r.test_id), ds=details(r), hw=kindOf(tid)==="homework", keyed=hw&&tid.startsWith("timofey-oge-hw-");
  let correct=0,max=0,manual=0;
  if(keyed){for(const d of ds){if(d.id&&Object.prototype.hasOwnProperty.call(KEYS,d.id)){max++;if(checkAnswer(d.id,safe(d.chosen)))correct++}else manual++}
@@ -191,6 +192,13 @@ function answerRow(d,r){
 }
 function bodyFor(r){
  const wrap=node("div","content"),ds=details(r);
+ if(safe(r.test_id)==='timofey-oge-exam26-oral'){
+ for(const d of ds){
+ if(typeof d.voice!=='string'||!/^data:audio\/(webm|mp4|ogg)(;codecs=[a-z0-9.,-]+)?;base64,/i.test(d.voice))continue;
+ const player=document.createElement('audio');player.controls=true;player.preload='none';player.src=d.voice;player.style.width='100%';
+ const link=document.createElement('a');link.download='Speaking-'+(d.id||'OGE')+'.'+d.voice.split('/')[1].split(';')[0];link.href=d.voice;link.textContent='Скачать запись';
+ wrap.append(node('h3','',d.question),player,link);
+ }}
  if(ds.length){const grid=node("div","grid-answers");ds.forEach(d=>grid.append(answerRow(d,r)));wrap.append(grid)}
  else{
    const data=r.answers===undefined?r.p_answers:r.answers;

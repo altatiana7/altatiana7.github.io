@@ -242,7 +242,13 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
   dec10.results=dec10.results||{};
   var dec10Sent=!!(dec10.sent||RECEIVED.indexOf("hw:20261210")>=0);
   var dec10Href="./2026-12-10.html?v=20261209storyart#";
+  var mock=['1','2','oral'].map(function(id,i){
+ var key='timofey-oge-exam26-'+id;
+ var m=JSON.parse(localStorage.getItem(key)||'{}');
+ return {label:['Вариант 01 · 120 мин','Вариант 02 · 120 мин','Устная часть · 15 мин'][i],href:'./exam.html?v=exam1&part='+id,st:m.sent||RECEIVED.includes(key)?'sent':''}
+});
   var DAYS=[
+    {date:"Пробный ОГЭ",rows:[["Письменная",mock.slice(0,2)],["Устная",[mock[2]]]]},
     {date:"10 December",rows:[
       ["Warm-up",[{label:"Finish the story",href:dec10Href+"story",st:null}]],
       ["Reading",[{label:"The Umbrella Library · 13–19",href:dec10Href+"reading",st:dec10Sent?"sent":Number.isInteger(dec10.results.reading)?"done":""}]],
@@ -283,7 +289,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
       var lab=document.createElement("div");lab.className="lab";lab.textContent=r[0];
       var chips=document.createElement("div");chips.className="chips";
       r[1].forEach(function(c){
-        var a=document.createElement("a");a.href=c.href;a.className="chip"+(c.st?" "+c.st:"");
+        var a=document.createElement("a");a.href=c.href;if(c.href.includes("exam.html"))a.target="_top";a.className="chip"+(c.st?" "+c.st:"");
         a.textContent=c.label;
         if(c.st){var i=document.createElement("i");i.textContent=c.st==="sent"?"sent ✓":"done ✓";a.appendChild(i);}
         if(c.st!==null){all++;if(c.st)ok++;}
@@ -329,6 +335,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
       if(!Array.isArray(rows))return;var changed=false;
       rows.forEach(function(r){
         var id=String(r.test_id||"");
+        if(id.startsWith("timofey-oge-exam26-")&&!RECEIVED.includes(id)){RECEIVED.push(id);changed=true;}
         if(id==="timofey-oge-20261210"){
           if(RECEIVED.indexOf("hw:20261210")<0){RECEIVED.push("hw:20261210");changed=true;}
           return;
