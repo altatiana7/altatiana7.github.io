@@ -132,7 +132,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
 
   <p class="teacher-note">Учительские отметки «Выдано» хранятся в этом браузере. Они не отправляют задания ученику и не изменяют статусы Done / Sent.</p>
   <section class="panel hw">
-    <div class="tab"><b>//</b> homework</div>
+    <div class="tab"><b>//</b> homework　<a class="chip" style="background:#17634d;color:white" target="_top" href="./exam.html?v=classic2">Пробный ОГЭ →</a></div>
     <div class="list" id="list"></div>
   </section>
 </div>
@@ -245,7 +245,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
   var mock=['1','2','oral'].map(function(id,i){
  var key='timofey-oge-exam26-'+id;
  var m=JSON.parse(localStorage.getItem(key)||'{}');
- return {label:['Вариант 01 · 120 мин','Вариант 02 · 120 мин','Устная часть · 15 мин'][i],href:'./exam.html?v=exam1&part='+id,st:m.sent||RECEIVED.includes(key)?'sent':''}
+ return {label:['Вариант 01 · 120 мин','Вариант 02 · 120 мин','Устная часть · 15 мин'][i],href:'./exam.html?v=classic2&part='+id,st:m.sent||RECEIVED.includes(key)?'sent':''}
 });
   var DAYS=[
     {date:"Пробный ОГЭ",rows:[["Письменная",mock.slice(0,2)],["Устная",[mock[2]]]]},
@@ -280,6 +280,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
     {date:"8 October",one:true,rows:trainerRows([3]).concat([["Book 2026",[{label:"Variant 3",href:T+"bks/3",st:trainer("bks",3)}]]])}
   ];
 
+  if(!teacher)DAYS.shift();
   DAYS.forEach(function(d){
     var day=document.createElement("article");day.className="day";
     var all=0,ok=0;
@@ -310,7 +311,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
     var h2=document.createElement("h2");h2.textContent=d.date;
     var cnt=document.createElement("div");cnt.className="cnt"+(ok===all?" all":"");cnt.textContent=ok===all?"all done ✓":ok+" / "+all+" done";
     h.append(h2,cnt);day.append(h,rows);
-    var expanded=d===DAYS[0];
+    var expanded=d===DAYS[teacher?1:0];
     if(!expanded)day.classList.add("collapsed");
     h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-expanded",String(expanded));
     h.setAttribute("aria-label",d.date+" — "+cnt.textContent+"; expand or collapse");
