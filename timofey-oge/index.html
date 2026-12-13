@@ -153,7 +153,13 @@
   const buttons=[...document.querySelectorAll('[data-memo-tab]')],pages=[...document.querySelectorAll('[data-memo-page]')];
   const oralOnly=new URLSearchParams(location.search).get('section')==='speaking';
   if(oralOnly){
-    launch.textContent='Speaking · 15 баллов';
+    launch.hidden=true;
+    launch.style.display='none';
+    const criteriaPractice=document.createElement('a');
+    criteriaPractice.href='../timofey-teacher/oge-speaking.html?v=20261213';
+    criteriaPractice.target='_blank';criteriaPractice.rel='noopener';criteriaPractice.className='btn';
+    criteriaPractice.textContent='Тренировка критериев · задания и игры ↗';
+    document.querySelector('[data-memo-page="speaking"]').append(criteriaPractice);
     document.getElementById('memoTitle').textContent='ОГЭ · Устная часть · 15 баллов';
     buttons.forEach(b=>{if(b.dataset.memoTab!=='speaking')b.hidden=true;});
     const link=document.getElementById('hubLink');if(link){if(window.self!==window.top)link.hidden=true;else link.href='../timofey-teacher/';}
