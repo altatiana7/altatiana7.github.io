@@ -61,7 +61,7 @@
 <script src="../shared/supabase-config.js?v=20261129"></script>
 <script src="./oge-data.js?v=20261129"></script>
 <script src="./oge-book.js?v=20261129"></script>
-<script src="./oge.js?v=20261129"></script>
+<script src="./oge.js?v=20261213-speaking"></script>
 <script src="../timofey-homework/fit.js?v=20261024"></script>
 <script>
 /* Homework layouts: keep the compact source size rather than re-enlarging it. */
@@ -151,16 +151,23 @@
 (function(){
   const launch=document.getElementById('memoLaunch'),overlay=document.getElementById('memoOverlay'),close=document.getElementById('memoClose');
   const buttons=[...document.querySelectorAll('[data-memo-tab]')],pages=[...document.querySelectorAll('[data-memo-page]')];
+  const oralOnly=new URLSearchParams(location.search).get('section')==='speaking';
+  if(oralOnly){
+    launch.textContent='Speaking · 15 баллов';
+    document.getElementById('memoTitle').textContent='ОГЭ · Устная часть · 15 баллов';
+    buttons.forEach(b=>{if(b.dataset.memoTab!=='speaking')b.hidden=true;});
+    const link=document.getElementById('hubLink');if(link){if(window.self!==window.top)link.hidden=true;else link.href='../timofey-teacher/';}
+  }
   let previousFocus=null;
   function select(name){buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.memoTab===name)));pages.forEach(p=>p.hidden=p.dataset.memoPage!==name);}
-  function show(){previousFocus=document.activeElement;select('structure');overlay.hidden=false;close.focus();}
+  function show(){previousFocus=document.activeElement;select(oralOnly?'speaking':'structure');overlay.hidden=false;close.focus();}
   function hide(){overlay.hidden=true;if(previousFocus&&previousFocus.focus)previousFocus.focus();}
   launch.addEventListener('click',show);close.addEventListener('click',hide);
   const sidebar=document.getElementById('nav');
   if(sidebar){
     const btn=document.createElement('button');
-    btn.type='button';btn.className='memo-nav-button';btn.textContent='Баллы ОГЭ · 68 / 68';
-    btn.setAttribute('aria-label','Открыть памятку: баллы и критерии ОГЭ');
+    btn.type='button';btn.className='memo-nav-button';btn.textContent=oralOnly?'Speaking · 15 баллов':'Баллы ОГЭ · 68 / 68';
+    btn.setAttribute('aria-label',oralOnly?'Критерии устной части ОГЭ':'Открыть памятку: баллы и критерии ОГЭ');
     btn.addEventListener('click',show);sidebar.prepend(btn);
   }
   /* When entered from the hub specifically for exam criteria, open the score table immediately. */
