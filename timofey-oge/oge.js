@@ -3,6 +3,7 @@
 function hasTeacherCode(){if(typeof TIMOFEY_CONFIG!=="undefined"&&TIMOFEY_CONFIG.hasTeacherCode)return TIMOFEY_CONFIG.hasTeacherCode();try{return Boolean(localStorage.getItem("arina-teacher-code"));}catch(e){return false;}}
 const TEACHER=/[?&]teacher=1\b/.test(location.search)&&hasTeacherCode(); // режим учителя: ничего не отправляется, свой прогресс
 const FROM_HW=/[?&]from=hw\b/.test(location.search);
+const SPEAKING_ONLY=new URLSearchParams(location.search).get("section")==="speaking";
 const KEY=TEACHER?"timofey-oge.teacher.v1":"timofey-oge.v2";
 let S={res:{},audio:[]};
 let storageOK=true;
@@ -36,7 +37,7 @@ const PAGES=[
   {id:"s2",grp:"Speaking",label:"2 · Interview",data:OGE.SP2,kind:"s2"},
   {id:"s3",grp:"Speaking",label:"3 · Talk",data:OGE.SP3,kind:"s3"},
   {id:"wr",grp:"Writing",label:"Email (35)",data:OGE.WR,kind:"wr"}
-];
+].filter(p=>!SPEAKING_ONLY||p.grp==="Speaking");
 const INSTR={
   bks:"Speaking: 1 — read aloud, 2 — interview (listen to a question, 40 seconds to answer), 3 — talk. You can record your answer.",
   tf:"Read the text. For each statement choose True, False or Not stated (the text does not say).",
@@ -138,8 +139,8 @@ PAGES.forEach(p=>{
   b.append(el("b","",p.label),el("span","",p.data?"":""));
   b.onclick=()=>open(p.id);nav.append(b);
 });
-nav.append(el("hr"));
-{const b=el("button");b.type="button";b.dataset.page="results";b.append(el("b","","Results"),el("span",""));b.onclick=()=>open("results");nav.append(b);}
+if(!SPEAKING_ONLY){nav.append(el("hr"));
+const b=el("button");b.type="button";b.dataset.page="results";b.append(el("b","","Results"),el("span",""));b.onclick=()=>open("results");nav.append(b);}
 
 function open(id,n){
   if(media&&media.state==="recording"){toast("Stop the recording first.");return;}
@@ -168,7 +169,7 @@ function listPage(p){
   const intro=el("div","intro");
   intro.append(el("div","",INSTR[p.id]||""));
   if(todo){const b=button("Start: "+String(todo.n).padStart(2,"0")+" · "+todo.title,()=>open(p.id,todo.n),"primary");intro.append(b);}
-  else{intro.append(el("div","verdict ok","✓ All tasks in this section are done."),button("Download results for Tatyana →",()=>open("results"),"primary"));}
+  else{intro.append(el("div","verdict ok","✓ All tasks in this section are done."));if(!SPEAKING_ONLY)intro.append(button("Download results for Tatyana →",()=>open("results"),"primary"));}
   box.append(intro);
   shown.forEach(it=>{
     if(it.topic!==undefined&&it.topic!==lastTopic){box.append(el("h4","",it.topic));cards=null;lastTopic=it.topic;}
@@ -631,7 +632,8 @@ window.addEventListener("beforeunload",e=>{if(media&&media.state==="recording"){
 {
   const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
   const [a,b]=h.split("/");
-  const id=byId(a)?a:ALIAS[a]||"tf";
+  const requested=byId(a)?a:ALIAS[a];
+  const id=byId(requested)?requested:(SPEAKING_ONLY?"s1":"tf");
   const n=b&&Number(b)?Number(b):null;
   open(id,byId(id).data&&byId(id).data.some(x=>x.n===n)?n:null);
 }
