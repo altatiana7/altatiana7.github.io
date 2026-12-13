@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     b.addEventListener('click',()=>{if(url==='./game-arena.html'){location.assign(url);return;}openFrame(kind,name,url);});
     $(box).appendChild(b);
   }
-  const LES=[['OGE Interactive','Тренажёр Тимофея · ОГЭ и On Screen',I.book,'#20575b,#16808a','Урок · ','../timofey/'],['OGE Speaking · 19.11.2026','Баллы и рекомендации · урок',I.chat,'#4f7467,#47657f','Урок · ','./oge-speaking.html?v='+V],['Young Sheldon','Episode 1 · урок',I.film,'#d9632c,#f39a5b','Урок · ','./young-sheldon.html?v='+V]];
+  const LES=[['OGE Speaking · 19.11.2026','Баллы и рекомендации · урок',I.chat,'#4f7467,#47657f','Урок · ','./oge-speaking.html?v='+V],['Young Sheldon','Episode 1 · урок',I.film,'#d9632c,#f39a5b','Урок · ','./young-sheldon.html?v='+V]];
   OS.forEach(c=>add('g-os',c));LES.forEach(c=>add('g-les',c));OGE.forEach(c=>add('g-oge',c));
   /* Метка «✓ В ДЗ» на карточке Homework: что выдано Тимофею сейчас (из базы) */
   (async()=>{
