@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     b.addEventListener('click',()=>{if(url==='./game-arena.html'){location.assign(url);return;}openFrame(kind,name,url);});
     $(box).appendChild(b);
   }
-  const LES=[['Young Sheldon','Episode 1 · урок',I.film,'#d9632c,#f39a5b','Урок · ','./young-sheldon.html?v='+V],['The Trick','Vocabulary · Story · Video & listening',I.film,'#4f7467,#47657f','Урок · ','../timofey-oge-homework/2026-12-10.html?lesson=trick&v=20261213#tricklex']];
+  const LES=[['Урок · 17 декабря','Interview · Reading · Use of English',I.read,'#0b5fe0,#1d8cf0','Урок · ','./oge-lesson-2026-12-17.html?v=inline1'],['Young Sheldon','Episode 1 · урок',I.film,'#d9632c,#f39a5b','Урок · ','./young-sheldon.html?v='+V],['The Trick','Vocabulary · Story · Video & listening',I.film,'#4f7467,#47657f','Урок · ','../timofey-oge-homework/2026-12-10.html?lesson=trick&v=20261213#tricklex']];
   OS.forEach(c=>add('g-os',c));LES.forEach(c=>add('g-les',c));OGE.forEach(c=>add('g-oge',c));
   /* Метка «✓ В ДЗ» на карточке Homework: что выдано Тимофею сейчас (из базы) */
   (async()=>{
