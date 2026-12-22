@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 9 · Module 4 — Technology | Тренажёр</title>
+<meta name="description" content="Интерактивный тренажёр Spotlight 9, Module 4: Technology — гаджеты, компьютер, интернет, проблемы, роботы, будущее время, чтение, аудирование и игры.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="logo"><div class="clap">📱</div><b>Module 4</b><small>TRAINER</small></div>
+    <nav class="nav">
+      <button data-view="start" class="active"><span class="ic">🏠</span>Start</button>
+      <button data-view="vocab"><span class="ic">📖</span>Vocabulary</button>
+      <button data-view="reading"><span class="ic">📚</span>Reading</button>
+      <button data-view="listening"><span class="ic">🎧</span>Listening</button>
+      <button data-view="grammar"><span class="ic">🎓</span>Grammar</button>
+      <button data-view="practice"><span class="ic">🎮</span>Games</button>
+      <button data-view="speaking"><span class="ic">🗣️</span>Speaking</button>
+      <button data-view="final"><span class="ic">🏆</span>Final Game</button>
+    </nav>
+    <div class="side-status">
+      <div class="dot-row"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="sys">SYSTEM ONLINE</div>
+      <div class="dot-row"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <small>Wi-Fi · robots · future</small>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+    <header class="topbar">
+      <div class="badge-mod">Spotlight 9 · Module 4</div>
+      <h1 class="title">Tech<span>nology</span></h1>
+      <div class="top-tools">
+        <a class="trainer-tag" href="../hubs.html" title="Все хабы" style="text-decoration:none">← Хабы</a>
+        <div class="stars" id="stars" title="Твои звёзды">⭐ <span>0</span></div>
+        <button class="icon-btn" id="soundBtn" title="Звук вкл/выкл">🔊</button>
+      </div>
+    </header>
+
+    <!-- START -->
+    <section class="view active" id="v-start">
+      <div class="scroll-banner"><button class="play" id="introPlay">▶</button>Meet Your Gadgets <small>– Read, Listen, Learn</small></div>
+      <div class="chars" id="profiles"></div>
+
+      <div class="panel" style="margin-top:22px">
+        <div class="panel-head">
+          <div class="pill"><span class="ico">🔌</span>Key Words – Gadgets &amp; Technology</div>
+          <span class="hint">Нажми на карточку — услышишь слово</span>
+        </div>
+        <div class="kw" id="keywords"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="pill"><span class="ico">🎯</span>Activities</div>
+          <span class="hint">Выполняй задания и собирай звёзды ⭐</span>
+          <span class="spacer"></span>
+          <button class="btn sm ghost" id="resetProgress">↺ Сбросить прогресс</button>
+        </div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </section>
+
+    <!-- VOCABULARY -->
+    <section class="view" id="v-vocab">
+      <h2 class="section-title">Vocabulary <small>Technology · Module 4</small></h2>
+      <div class="subtabs" data-for="vocab">
+        <button data-sub="words" class="active">🗂️ Word Bank</button>
+        <button data-sub="cards">🃏 Quizlet Cards</button>
+      </div>
+      <div class="sub active" data-sub="words">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="filters" id="vfilters">
+              <button data-f="all" class="active">All</button>
+              <button data-f="devices">🔌 Devices</button>
+              <button data-f="computer">💻 Computer</button>
+              <button data-f="problems">🛠️ Problems</button>
+              <button data-f="robots">🤖 Robots</button>
+            </div>
+            <span class="spacer"></span><span class="hint">🔊 Нажми, чтобы послушать</span>
+          </div>
+          <div id="vocabList"></div>
+        </div>
+      </div>
+      <div class="sub" data-sub="cards">
+        <div class="fc-wrap">
+          <div class="fc-meta" id="fcMeta"></div>
+          <div class="fc-progress"><i id="fcBar"></i></div>
+          <div class="fc" id="fc"><div class="fc-in">
+            <div class="fc-face fc-front" id="fcFront"></div>
+            <div class="fc-face fc-back" id="fcBack"></div>
+          </div></div>
+          <div class="btn-row">
+            <button class="round-btn" id="fcPrev">◀</button>
+            <button class="btn pk" id="fcAgain">🔁 Ещё повторю</button>
+            <button class="btn g" id="fcKnow">✓ Знаю!</button>
+            <button class="round-btn" id="fcNext">▶</button>
+          </div>
+          <div class="btn-row" style="margin-top:0">
+            <button class="btn sm y" id="fcSay">🔊 Послушать</button>
+            <button class="btn sm ghost" id="fcShuffle">🔀 Перемешать</button>
+            <button class="btn sm ghost" id="fcMode">🇷🇺 → 🇬🇧</button>
+          </div>
+          <div class="btn-row" style="margin-top:0">
+            <button class="btn sm ghost" data-fcdeck="all">Все слова</button>
+            <button class="btn sm ghost" data-fcdeck="devices">🔌 Devices</button>
+            <button class="btn sm ghost" data-fcdeck="computer">💻 Computer</button>
+            <button class="btn sm ghost" data-fcdeck="problems">🛠️ Problems</button>
+            <button class="btn sm ghost" data-fcdeck="robots">🤖 Robots</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- READING -->
+    <section class="view" id="v-reading">
+      <h2 class="section-title">Reading Stories <small>3 texts · 15 questions</small></h2>
+      <div class="story-tabs" id="storyTabs"></div>
+      <div class="panel" id="storyBox"></div>
+    </section>
+
+    <!-- LISTENING -->
+    <section class="view" id="v-listening">
+      <h2 class="section-title">Listening <small>Listen and choose · 10 tasks</small></h2>
+      <div class="panel"><div class="q-card" id="listenBox"></div></div>
+    </section>
+
+    <!-- GRAMMAR -->
+    <section class="view" id="v-grammar">
+      <h2 class="section-title">Grammar Lab</h2>
+      <div class="subtabs" data-for="grammar">
+        <button data-sub="future" class="active">⏳ Future Tenses</button>
+        <button data-sub="purpose">🎯 so that / in case</button>
+      </div>
+      <div class="sub active" data-sub="future">
+        <div class="panel">
+          <div class="panel-head"><div class="pill"><span class="ico">⏳</span>Future Tenses</div><span class="hint">Choose the correct form.</span></div>
+          <div class="rule">
+            <div class="ed"><h4>⚡ will / be going to / present simple</h4><b>will</b> — решение сейчас, обещание, предсказание<br><i>I'll help you. The phone is ringing — I'll get it!</i><br><b>be going to</b> — план или <b>видимая причина</b><br><i>It is going to rain. The printer is going to break down.</i><br><b>present simple / continuous</b> — расписание и договорённости<br><i>The lecture starts at 6. Mr Higgins is giving a demo tomorrow.</i></div>
+            <div class="ing"><h4>🚀 Future Continuous / Future Perfect</h4><b>will be + V-ing</b> — действие <b>в момент</b> в будущем<br><i>At 11:00 she will be having her haircut.</i><br><b>will have + V3</b> — действие <b>закончится к</b> моменту<br><i>By 15:30 she will have had lunch.</i><br><b>will have been + V-ing</b> — длится <b>уже</b> какое-то время<br><i>By the end of the year he will have been working for seven months.</i></div>
+          </div>
+          <div id="futureList"></div>
+          <div class="feedback" id="futureFb"></div>
+          <div class="btn-row"><button class="btn ghost" id="futureReset">↺ Заново</button></div>
+        </div>
+      </div>
+      <div class="sub" data-sub="purpose">
+        <div class="panel">
+          <div class="panel-head"><div class="pill"><span class="ico">🎯</span>Clauses of Purpose</div><span class="hint">Choose the correct link word.</span></div>
+          <div class="rule">
+            <div class="ed"><h4>🎯 цель</h4><b>to / so as to / in order to</b> + инфинитив<br><i>Anne called Frank <b>to</b> ask about her computer.</i><br><b>so that / in order that</b> + clause (can / could / would)<br><i>Reboot the computer <b>so that</b> the screen stops freezing.</i><br><b>so as not to / in order not to</b> + инфинитив<br><i>He bought a used PC <b>so as not to</b> spend all his money.</i><br><b>in case</b> — «на случай, если»<br><i>Save your files <b>in case</b> something goes wrong.</i></div>
+            <div class="ing"><h4>🔗 time &amp; result</h4><b>until</b> — до тех пор, пока не<br><i>I won't download the file <b>until</b> I have installed anti-virus.</i><br><b>when</b> + present simple о будущем<br><i>I will call you <b>when</b> I arrive in London.</i><br><b>so / such … that</b> — настолько … что<br><i>He is <b>so</b> hooked on the Internet <b>that</b> he shops online.</i></div>
+          </div>
+          <div id="purposeList"></div>
+          <div class="feedback" id="purposeFb"></div>
+          <div class="btn-row"><button class="btn ghost" id="purposeReset">↺ Заново</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section class="view" id="v-practice">
+      <h2 class="section-title">Games &amp; Practice</h2>
+      <div class="subtabs" data-for="practice">
+        <button data-sub="match" class="active">🧩 Match It</button>
+        <button data-sub="lab">🧪 Sentence Lab</button>
+        <button data-sub="wall">⏱️ Word Wall</button>
+      </div>
+      <div class="sub active" data-sub="match">
+        <div class="panel">
+          <div class="panel-head"><div class="pill"><span class="ico">🧩</span>Match It</div><span class="hint" id="matchHint">Match the words.</span></div>
+          <div id="matchBox"></div>
+        </div>
+      </div>
+      <div class="sub" data-sub="lab">
+        <div class="panel"><div class="panel-head"><div class="pill"><span class="ico">🧪</span>Sentence Lab</div><span class="hint">Put the words in the correct order.</span></div>
+          <div id="labBox"></div></div>
+      </div>
+      <div class="sub" data-sub="wall">
+        <div class="panel"><div class="panel-head"><div class="pill"><span class="ico">⏱️</span>Word Wall (45 sec)</div><span class="hint">Remember as many words as you can!</span></div>
+          <div id="wallBox"></div></div>
+      </div>
+    </section>
+
+    <!-- SPEAKING -->
+    <section class="view" id="v-speaking">
+      <h2 class="section-title">Speaking <small>Technology &amp; gadgets</small></h2>
+      <div class="panel" id="speakBox"></div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="view" id="v-final">
+      <h2 class="section-title">Final Game</h2>
+      <div class="subtabs" data-for="final">
+        <button data-sub="shop" class="active">🛍️ Gadget Shop</button>
+        <button data-sub="jeopardy">🏆 Jeopardy (teams)</button>
+      </div>
+      <div class="sub active" data-sub="shop"><div class="panel" id="shopBox"></div></div>
+      <div class="sub" data-sub="jeopardy">
+        <div class="panel" style="background:linear-gradient(135deg,#081226,#122a5c); border-color:rgba(34,211,238,.35)">
+          <div class="panel-head" style="justify-content:center">
+            <span class="hint" style="color:#fff">Команды:</span>
+            <div class="filters" id="teamCount"><button data-n="2" class="active">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+            <button class="btn sm y" id="jReset">↺ Новая игра</button>
+          </div>
+          <div class="teams" id="teams"></div>
+          <div class="board" id="board"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Spotlight 9 · Module 4 · Technology — interactive trainer 📱✨</div>
+  </main>
+</div>
+
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
