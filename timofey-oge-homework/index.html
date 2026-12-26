@@ -251,6 +251,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
 });
   var DAYS=[
     {date:"Пробный ОГЭ",rows:[["Письменная",mock.slice(0,2)],["Устная",[mock[2]]]]},
+    {date:"26 December",rows:[["Holiday Lab",[{label:"Interview · Vocabulary · Reading · Use of English · Monologue",href:"./2026-12-26.html?v=20261226-holiday",st:(read("timofey.oge.holiday.20261226.v1")||{}).sent||RECEIVED.includes("hw:20261226")?"sent":""}]]]},
     {date:"10 December",rows:[
       ["Warm-up",[{label:"Finish the story",href:dec10Href+"story",st:null}]],
       ["Reading",[{label:"The Umbrella Library · 13–19",href:dec10Href+"reading",st:dec10Sent?"sent":Number.isInteger(dec10.results.reading)?"done":""}]],
@@ -339,6 +340,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;fo
       rows.forEach(function(r){
         var id=String(r.test_id||"");
         if(id.startsWith("timofey-oge-exam26-")&&!RECEIVED.includes(id)){RECEIVED.push(id);changed=true;}
+        if(id==="timofey-oge-holiday-20261226"){if(!RECEIVED.includes("hw:20261226")){RECEIVED.push("hw:20261226");changed=true;}return;}
         if(id==="timofey-oge-20261210"){
           if(RECEIVED.indexOf("hw:20261210")<0){RECEIVED.push("hw:20261210");changed=true;}
           return;
